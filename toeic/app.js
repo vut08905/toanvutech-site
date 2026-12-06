@@ -536,7 +536,7 @@
           <span style="font-size: 13px; font-weight: 700; flex: 1;">
             Audio nghe: Part ${currentPart.partNumber} (Câu ${group.questions[0].qNum}${group.questions.length > 1 ? ' - ' + group.questions[group.questions.length - 1].qNum : ''})
           </span>
-          <span class="audio-shortcut-hint" style="font-size: 11px; color: var(--text-muted);">Phím Space để phát/dừng</span>
+          <span class="audio-shortcut-hint" style="font-size: 11px; color: var(--text-secondary);">Phím Space để phát/dừng</span>
         `;
 
         audioBar.querySelector('button').addEventListener('click', (e) => {
@@ -561,6 +561,8 @@
         const img = document.createElement('img');
         img.src = imgSrc;
         img.alt = `Reading Passage Q${group.questions[0].qNum}`;
+        img.loading = 'lazy'; img.decoding = 'async';
+        { const _d = (window.IMG_DIMS||{})[imgSrc.split('/').pop()]; if (_d) { img.width = _d[0]; img.height = _d[1]; } }
         img.onerror = () => { img.src = group.imageCdn; };
         img.addEventListener('click', () => openLightbox(img.src));
 
@@ -604,6 +606,8 @@
           img.className = 'group-image';
           img.src = imgSrc;
           img.alt = `Question ${group.questions[0].qNum}`;
+          img.fetchPriority = 'high'; img.decoding = 'async';
+          { const _d = (window.IMG_DIMS||{})[imgSrc.split('/').pop()]; if (_d) { img.width = _d[0]; img.height = _d[1]; } }
           img.onerror = () => { img.src = group.imageCdn; };
           img.addEventListener('click', () => openLightbox(img.src));
 
@@ -925,6 +929,7 @@
   // --- LIGHTBOX IMAGE VIEWER ---
   function openLightbox(src) {
     dom.lightboxImg.src = src;
+    dom.lightboxImg.onload = () => { dom.lightboxImg.width = dom.lightboxImg.naturalWidth; dom.lightboxImg.height = dom.lightboxImg.naturalHeight; };
     dom.lightboxModal.classList.add('open');
   }
 

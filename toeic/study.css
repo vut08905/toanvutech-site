@@ -3,7 +3,6 @@
    Designed for foundational learners (Mất gốc -> 100% Mastery)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
   --primary: #2563eb;
@@ -33,7 +32,7 @@
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-muted: #64748b;
 
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
@@ -57,7 +56,7 @@
 
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #94a3b8;
 }
 
 *, *::before, *::after {
@@ -137,7 +136,7 @@ body {
 }
 
 .mastery-progress-pill .val {
-  color: var(--success);
+  color: #047857;
 }
 
 /* Study Exam Selection Bar */
@@ -287,7 +286,7 @@ body {
 }
 
 .part-indicator-tag {
-  background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+  background: linear-gradient(135deg, #1d4ed8, #6d28d9);
   color: #fff;
   font-weight: 800;
   font-size: 12.5px;
@@ -331,7 +330,7 @@ body {
 
 .btn-speed-slow {
   background: var(--accent-orange-light);
-  color: var(--accent-orange);
+  color: #c2410c;
   border: 1px solid rgba(249, 115, 22, 0.3);
   font-size: 12px;
   font-weight: 700;
@@ -370,9 +369,14 @@ body {
 }
 
 .study-section-title.vocab { color: var(--primary); }
-.study-section-title.trans { color: var(--accent-purple); }
-.study-section-title.explain { color: var(--success); }
-.study-section-title.trap { color: var(--danger); }
+.study-section-title.trans { color: #6d28d9; }
+.study-section-title.explain { color: #047857; }
+.study-section-title.trap { color: #b91c1c; }
+[data-theme="dark"] .study-section-title.trans { color: #a78bfa; }
+[data-theme="dark"] .study-section-title.explain { color: #34d399; }
+[data-theme="dark"] .study-section-title.trap { color: #f87171; }
+[data-theme="dark"] .study-section-title.vocab { color: #60a5fa; }
+[data-theme="dark"] .btn-speed-slow { color: #fdba74; }
 
 /* Vocabulary Chip / Tags */
 .vocab-chips-container {
@@ -1484,3 +1488,7 @@ body {
 }
 
 
+
+/* Skip link (a11y) */
+.skip-link { position: absolute; left: -9999px; top: 0; background: #1e1b4b; color: #fff; padding: 10px 16px; z-index: 3000; font-weight: 700; border-radius: 0 0 8px 0; }
+.skip-link:focus { left: 0; top: 0; }

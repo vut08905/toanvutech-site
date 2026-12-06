@@ -12,25 +12,31 @@
 <meta property="og:description" content="Chính sách bảo mật của vuxuantoan.me — trang cá nhân của Vũ Xuân Toàn." />
 <meta property="og:url" content="https://vuxuantoan.me/privacy.html" />
 <meta property="og:image" content="https://vuxuantoan.me/og-image.png" />
-<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,800" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet" />
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts-montserrat-lato.css" />
 <style>
-  :root { --primary: #02aab0; --secondary: #00cdac; --heading: #272341; --body: #333333; --muted: #6c757d; --line: #e9ecef; }
+  :root { --primary: #02aab0;
+    --primary-text: #00707a; --secondary: #00cdac; --heading: #272341; --body: #333333; --muted: #595959; --line: #e9ecef; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  .skip-link { position: absolute; left: -9999px; top: 0; background: #272341; color: #fff; padding: 10px 16px; z-index: 100; font-weight: 700; }
+  .skip-link:focus { left: 8px; top: 8px; }
+
   body { font-family: 'Lato', -apple-system, sans-serif; color: var(--body); font-size: 1.05rem; line-height: 1.7; background: #fff; }
   h1, h2 { font-family: 'Montserrat', sans-serif; color: var(--heading); font-weight: 800; line-height: 1.2; }
-  a { color: var(--primary); text-decoration: none; }
+  a { color: var(--primary-text); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
   nav { padding: 20px 0; border-bottom: 1px solid var(--line); }
   nav .wrap { max-width: 1140px; display: flex; align-items: center; justify-content: space-between; }
   nav .brand { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--heading); text-decoration: none; }
-  nav .links a { color: var(--body); font-weight: 700; font-size: .95rem; margin-left: 28px; text-decoration: none; }
-  nav .links a:hover { color: var(--primary); }
+  nav .links a { color: var(--body); font-weight: 700; font-size: .95rem; margin-left: 28px; padding: 6px 2px; text-decoration: none; }
+  nav .links a:hover { color: var(--primary-text); }
   main { padding: 70px 0 80px; }
   main h1 { font-size: 2.2rem; margin-bottom: 8px; }
   main h2 { font-size: 1.35rem; margin: 32px 0 10px; }
   main p { margin-bottom: 12px; }
+  main p a { text-decoration: underline; }
   footer { border-top: 1px solid var(--line); padding: 40px 0; color: var(--muted); font-size: .95rem; }
   footer .wrap { max-width: 1140px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
   footer a { color: var(--body); font-weight: 700; }
@@ -38,7 +44,8 @@
 </style>
 </head>
 <body>
-<nav>
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<nav aria-label="Điều hướng chính">
   <div class="wrap">
     <a class="brand" href="/">Vũ Xuân Toàn</a>
     <div class="links">
@@ -48,7 +55,7 @@
     </div>
   </div>
 </nav>
-<main>
+<main id="main">
   <div class="wrap">
     <h1>Chính sách bảo mật</h1>
     <p>Cập nhật lần cuối: <span id="d"></span></p>

@@ -12,21 +12,26 @@
 <meta property="og:description" content="Các dự án của Vũ Xuân Toàn — Telegram shop, Mầm Văn, DocConvert, SAOKE, Shopee Affiliate, Vĩnh Giang WMS và các công cụ khác." />
 <meta property="og:url" content="https://vuxuantoan.me/projects.html" />
 <meta property="og:image" content="https://vuxuantoan.me/og-image.png" />
-<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,800" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet" />
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts-montserrat-lato.css" />
 <style>
   :root {
     --primary: #02aab0;
+    --primary-text: #00707a;
     --secondary: #00cdac;
     --heading: #272341;
     --body: #333333;
-    --muted: #6c757d;
+    --muted: #595959;
     --line: #e9ecef;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  .skip-link { position: absolute; left: -9999px; top: 0; background: #272341; color: #fff; padding: 10px 16px; z-index: 100; font-weight: 700; }
+  .skip-link:focus { left: 8px; top: 8px; }
+
   body { font-family: 'Lato', -apple-system, sans-serif; color: var(--body); font-size: 1.05rem; line-height: 1.7; background: #fff; }
   h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; color: var(--heading); font-weight: 800; line-height: 1.2; }
-  a { color: var(--primary); text-decoration: none; }
+  a { color: var(--primary-text); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
@@ -34,8 +39,8 @@
   nav { padding: 20px 0; border-bottom: 1px solid var(--line); }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; }
   nav .brand { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--heading); text-decoration: none; }
-  nav .links a { color: var(--body); font-weight: 700; font-size: .95rem; margin-left: 28px; text-decoration: none; }
-  nav .links a:hover { color: var(--primary); }
+  nav .links a { color: var(--body); font-weight: 700; font-size: .95rem; margin-left: 28px; padding: 6px 2px; text-decoration: none; }
+  nav .links a:hover { color: var(--primary-text); }
 
   /* Hero */
   header.hero { padding: 90px 0 60px; }
@@ -44,7 +49,7 @@
   header.hero p { font-size: 1.25rem; color: var(--muted); max-width: 640px; }
   .filters { margin-top: 36px; }
   .filters button { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .85rem; padding: 8px 16px; margin: 0 6px 6px 0; border: 1px solid var(--line); background: #fff; color: var(--body); border-radius: 999px; cursor: pointer; }
-  .filters button:hover { border-color: var(--primary); color: var(--primary); }
+  .filters button:hover { border-color: var(--primary-text); color: var(--primary-text); }
   .filters button.active { background: var(--heading); color: #fff; border-color: var(--heading); }
 
   /* Featured projects — alternating rows */
@@ -52,13 +57,13 @@
   .feat { display: flex; gap: 48px; align-items: center; margin-bottom: 80px; }
   .feat:nth-child(even) { flex-direction: row-reverse; }
   .feat .shot { flex: 1.15; }
-  .feat .shot img { width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  .feat .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
   .feat .info { flex: 1; }
-  .feat .info .kicker { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); margin-bottom: 10px; }
+  .feat .info .kicker { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--primary-text); margin-bottom: 10px; }
   .feat .info h2 { font-size: 1.9rem; margin-bottom: 12px; }
   .feat .info p { margin-bottom: 12px; }
   .feat .info .tech { font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
-  .btn { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .9rem; padding: 12px 28px; border-radius: 4px; text-decoration: none; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; }
+  .btn { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .9rem; padding: 12px 28px; border-radius: 4px; text-decoration: none; background: linear-gradient(135deg, #006d75, #00838f); color: #fff; }
   .btn:hover { text-decoration: none; opacity: .9; }
   .btn.ghost { background: #fff; color: var(--heading); border: 2px solid var(--heading); }
   .btn.ghost:hover { background: var(--heading); color: #fff; }
@@ -66,8 +71,9 @@
   /* All projects */
   section.all { padding: 20px 0 80px; }
   section.all h2 { font-size: 2rem; margin-bottom: 8px; }
+  section.all p a { text-decoration: underline; }
   section.all .sub { color: var(--muted); margin-bottom: 40px; }
-  .cat { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); margin: 48px 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .cat { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--primary-text); margin: 48px 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   .plist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .proj { border-top: 3px solid var(--heading); padding-top: 16px; }
   .proj h3 { font-size: 1.15rem; margin-bottom: 8px; }
@@ -88,9 +94,10 @@
 </style>
 </head>
 <body>
-<nav>
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<nav aria-label="Điều hướng chính">
   <div class="wrap">
-    <a class="brand" href="/">Vũ Xuân Toàn</a>
+    <a class="brand" href="/">Vũ Xuân Toàn — lập trình viên</a>
     <div class="links">
       <a href="/">Trang chủ</a>
       <a href="/about.html">Giới thiệu</a>
@@ -102,23 +109,35 @@
 <header class="hero">
   <div class="wrap">
     <h1>Dự án <span class="grad">của tôi</span></h1>
-    <p>27 dự án đã làm — từ shop Telegram, nền tảng giáo dục đến hệ thống quản lý kho. Ảnh dưới đây chụp từ ứng dụng thật đang chạy.</p>
-    <div class="filters" id="filters">
-      <button class="active" data-filter="all">Tất cả</button>
-      <button data-filter="shop">Bán hàng</button>
-      <button data-filter="edu">Giáo dục</button>
-      <button data-filter="web">Web</button>
-      <button data-filter="aff">Shopee Affiliate</button>
-      <button data-filter="study">Học tập</button>
-      <button data-filter="tool">Tool khác</button>
+    <p>28 dự án đã làm — từ game hầm ngục, shop Telegram, nền tảng giáo dục đến hệ thống quản lý kho. Ảnh dưới đây chụp từ ứng dụng thật đang chạy.</p>
+    <div class="filters" id="filters" role="group" aria-label="Lọc dự án theo nhóm">
+      <button class="active" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button data-filter="game" aria-pressed="false">Game</button>
+      <button data-filter="shop" aria-pressed="false">Bán hàng</button>
+      <button data-filter="edu" aria-pressed="false">Giáo dục</button>
+      <button data-filter="web" aria-pressed="false">Web</button>
+      <button data-filter="aff" aria-pressed="false">Shopee Affiliate</button>
+      <button data-filter="study" aria-pressed="false">Học tập</button>
+      <button data-filter="tool" aria-pressed="false">Tool khác</button>
     </div>
   </div>
 </header>
 
+<main id="main">
 <section class="featured" id="projects">
   <div class="wrap">
+    <div class="feat" data-cat="game">
+      <div class="shot"><img src="projects-img/dungeon.webp" alt="Dungeon V1 — sprite pixel art: kiếm sĩ, goblin, kobold và tile hầm ngục" width="1240" height="899" fetchpriority="high" decoding="async" /></div>
+      <div class="info">
+        <div class="kicker">Game 2D · Đang phát triển</div>
+        <h2>Dungeon V1 — Game hầm ngục 2D</h2>
+        <p>Game đánh quái góc nhìn từ trên xuống, lấy cảm hứng DanMachi: 71 tầng hầm ngục, pixel art, màn hình ngang, joystick + nút đánh/skill, lên cấp theo chỉ số Falna, chết mất hết về tầng 1. Co-op tối đa 4 người + PvP đang phát triển. Chơi thử ngay trên web.</p>
+        <p class="tech">Godot · Pixel art · Cloudflare Workers + D1</p>
+        <a class="btn" href="https://play.vuxuantoan.me/" target="_blank" rel="noopener">Chơi thử</a>
+      </div>
+    </div>
     <div class="feat" data-cat="web">
-      <div class="shot"><img src="projects-img/wms.png" alt="Vĩnh Giang WMS — màn hình đăng nhập thật" /></div>
+      <div class="shot"><img src="projects-img/wms.webp" alt="Vĩnh Giang WMS — màn hình đăng nhập thật" width="1280" height="900" loading="lazy" decoding="async" /></div></div>
       <div class="info">
         <div class="kicker">Hệ thống quản lý kho · Thực tập Lam Phong Tech</div>
         <h2>Vĩnh Giang WMS</h2>
@@ -127,7 +146,7 @@
       </div>
     </div>
     <div class="feat" data-cat="edu">
-      <div class="shot"><img src="projects-img/mamvan.png" alt="Mầm Văn — trang đăng nhập" /></div>
+      <div class="shot"><img src="projects-img/mamvan.webp" alt="Mầm Văn — trang đăng nhập" width="1280" height="900" loading="lazy" decoding="async" /></div>
       <div class="info">
         <div class="kicker">Nền tảng giáo dục</div>
         <h2>Mầm Văn</h2>
@@ -137,7 +156,7 @@
       </div>
     </div>
     <div class="feat" data-cat="web">
-      <div class="shot"><img src="projects-img/toeic.png" alt="TOEIC Master — giao diện luyện thi" /></div>
+      <div class="shot"><img src="projects-img/toeic.webp" alt="TOEIC Master — giao diện luyện thi" width="1280" height="900" loading="lazy" decoding="async" /></div>
       <div class="info">
         <div class="kicker">Luyện thi tiếng Anh</div>
         <h2>TOEIC Master</h2>
@@ -153,6 +172,11 @@
   <div class="wrap">
     <h2>Tất cả dự án</h2>
     <p class="sub">Nhấn vào tên dự án để mở link (nếu có).</p>
+
+    <div class="cat" data-cat="game">Game</div>
+    <div class="plist" data-cat="game">
+      <div class="proj"><h3><a href="https://play.vuxuantoan.me/" target="_blank" rel="noopener">Dungeon V1 — Game hầm ngục 2D</a></h3><p>Game đánh quái top-down lấy cảm hứng DanMachi: 71 tầng, pixel art, màn hình ngang, joystick + nút đánh/skill, lên cấp theo chỉ số Falna, chết mất hết về tầng 1. Co-op tối đa 4 người + PvP (đang phát triển), tài khoản lưu trên Cloudflare Workers + D1. Chơi thử trên web.</p><p class="tech">Godot · Pixel art · Cloudflare Workers + D1</p></div>
+    </div>
 
     <div class="cat" data-cat="shop">Bán hàng</div>
     <div class="plist" data-cat="shop">
@@ -208,6 +232,7 @@
     <p style="margin-top:56px; color:var(--muted);">Muốn xem code hoặc hợp tác? Liên hệ qua <a href="https://github.com/vut08905" target="_blank" rel="noopener">GitHub</a> hoặc <a href="mailto:vut08905@vuxuantoan.me">vut08905@vuxuantoan.me</a>.</p>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -224,7 +249,7 @@
       var c = el.getAttribute('data-cat');
       el.style.display = (f === 'all' || c === f) ? '' : 'none';
     });
-    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-filter') === f); });
+    btns.forEach(function(b){ var on = b.getAttribute('data-filter') === f; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-filter')); }); });
 })();

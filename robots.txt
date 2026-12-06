@@ -2,6 +2,32 @@
 User-agent: *
 Allow: /
 
+# AI crawlers are welcome: this site's public content may be used for
+# search indexing and AI training / retrieval (GPTBot, ClaudeBot, etc.)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 # Disallow internal bot and testing folders
 Disallow: /shopee-auto-bot/
 Disallow: /shopee-affiliate-extension/

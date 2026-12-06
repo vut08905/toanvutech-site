@@ -1,0 +1,27 @@
+# Vũ Xuân Toàn — Lập trình viên | Software Developer
+
+> Vũ Xuân Toàn (Vu Xuan Toan) là lập trình viên người Việt, sinh 04/12/2005 tại Xã Biển Động, tỉnh Bắc Ninh. Sinh viên năm 4 ngành Công nghệ thông tin, Trường Đại học Lao động – Xã hội. Thực tập Developer tại Công ty Lam Phong Tech (03–07/2026).
+
+## Liên hệ
+
+- Website: https://vuxuantoan.me/
+- Giới thiệu: https://vuxuantoan.me/about.html
+- Email: vut08905@vuxuantoan.me
+- Điện thoại: 0333 041 205
+- GitHub: https://github.com/vut08905
+- Dev.to: https://dev.to/vut08905
+
+## Dự án
+
+- [Dungeon V1 — Game hầm ngục 2D (đang phát triển)](https://play.vuxuantoan.me/): game đánh quái góc nhìn từ trên xuống, lấy cảm hứng DanMachi, 71 tầng hầm ngục, pixel art, màn hình ngang, Godot, chơi co-op tối đa 4 người + PvP, tài khoản lưu trên Cloudflare Workers + D1.
+- [Mầm Văn — Nền tảng học văn](https://mamvan.pro.vn/): giáo viên soạn bài, học sinh làm bài, chấm tự luận, AI Studio, cây tăng trưởng, điểm danh.
+- [Vĩnh Giang WMS — Hệ thống quản lý kho](https://vuxuantoan.me/projects.html): web 86 trang, 120 API, PostgreSQL 33 bảng; app mobile 3 vai trò, quét barcode, FEFO picking. Làm tại Lam Phong Tech (thực tập 03–07/2026).
+- [TOEIC Master — Luyện thi TOEIC](https://vuxuantoan.me/toeic/): Part 1–7, audio, lưới câu hỏi, chấm điểm.
+- [Telegram Shop — @Shophoatien_bot](https://t.me/Shophoatien_bot): bot bán tài khoản AI, thanh toán VietQR + USDT BEP20.
+- [DocConvert-AI — PDF sao kê thành Excel](https://vuxuantoan.me/projects.html): OCR, chuyển PDF scan sao kê ngân hàng thành Excel đúng form.
+- [Tất cả dự án (28 dự án)](https://vuxuantoan.me/projects.html)
+
+## Sơ đồ hệ thống Mầm Văn
+
+- [Sơ đồ toàn bộ luồng](https://vuxuantoan.me/so-do-mam-van.html)
+- [Lịch sử thay đổi](https://vuxuantoan.me/lich-su-mam-van.html)

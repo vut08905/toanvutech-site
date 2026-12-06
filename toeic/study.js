@@ -149,7 +149,7 @@
           <span style="font-size: 15px; font-weight: 800;">Câu ${item.qNum} / 200</span>
         </div>
         <div>
-          ${isMastered ? '<span style="color:var(--success); font-weight:800; font-size:13px;">✓ ĐÃ THÔNG THẠO (100%)</span>' : '<span style="color:var(--warning); font-weight:700; font-size:13px;">⚪ Đang học</span>'}
+          ${isMastered ? '<span style="color:#047857; font-weight:800; font-size:13px;">✓ ĐÃ THÔNG THẠO (100%)</span>' : '<span style="color:#92400e; font-weight:700; font-size:13px;">⚪ Đang học</span>'}
         </div>
       </div>
     `;
@@ -169,7 +169,7 @@
         <button class="study-tab-btn" id="btn-replay-3s" style="padding: 6px 12px; font-size: 12px;">
           ↺ Lùi 3s
         </button>
-        <span class="audio-shortcut-hint" style="font-size: 11px; color: var(--text-muted); margin-left: auto; display: flex; align-items: center; gap: 4px;">
+        <span class="audio-shortcut-hint" style="font-size: 11px; color: var(--text-secondary); margin-left: auto; display: flex; align-items: center; gap: 4px;">
           ⌨️ Phím Space để phát/dừng
         </span>
       `;
@@ -237,7 +237,9 @@
       const img = document.createElement('img');
       img.src = item.imageLocal || item.imageCdn;
       img.alt = `Question ${qNum}`;
-      img.style.cssText = 'max-width: 100%; max-height: 400px; object-fit: contain; border-radius: 6px; cursor: zoom-in;';
+      img.fetchPriority = 'high'; img.decoding = 'async';
+      { const _d = (window.IMG_DIMS||{})[(item.imageLocal || item.imageCdn).split('/').pop()]; if (_d) { img.width = _d[0]; img.height = _d[1]; } }
+      img.style.cssText = 'max-width: 100%; height: auto; max-height: 400px; object-fit: contain; border-radius: 6px; cursor: zoom-in;';
       img.onerror = () => { img.src = item.imageCdn; };
       img.addEventListener('click', () => openLightbox(img.src));
 
@@ -350,7 +352,7 @@
       <div style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 8px; white-space: pre-line;">
         ${item.explanation || 'Xem xét kỹ ngữ cảnh ngữ pháp và từ khóa then chốt.'}
       </div>
-      <div style="font-size: 13.5px; color: var(--accent-orange); font-weight: 700; border-top: 1px dashed var(--border-subtle); padding-top: 8px; white-space: pre-line;">
+      <div style="font-size: 13.5px; color: #c2410c; font-weight: 700; border-top: 1px dashed var(--border-subtle); padding-top: 8px; white-space: pre-line;">
         ${item.trapNote || ''}
       </div>
     `;
@@ -994,6 +996,7 @@
   // --- LIGHTBOX ---
   function openLightbox(src) {
     dom.lightboxImg.src = src;
+    dom.lightboxImg.onload = () => { dom.lightboxImg.width = dom.lightboxImg.naturalWidth; dom.lightboxImg.height = dom.lightboxImg.naturalHeight; };
     dom.lightbox.style.display = 'flex';
   }
 

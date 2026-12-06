@@ -2,19 +2,23 @@
 <html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Luyện Thi TOEIC Online - ULSA Practice Test 4 (200 Câu Kèm Audio & Lời Thoại)</title>
   <meta name="description" content="Nền tảng ôn thi TOEIC trực tuyến chuẩn format IIG 200 câu hỏi. Hỗ trợ Audio nghe, transcript lời thoại chi tiết, đáp án tức thì và chấm điểm tự động.">
   <link rel="canonical" href="https://vuxuantoan.me/toeic/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Luyện Thi TOEIC Online - ULSA Practice Test 4">
+  <meta property="og:title" content="Luyện Thi TOEIC Online - ULSA Practice Test 4 — Vũ Xuân Toàn">
   <meta property="og:description" content="Nền tảng ôn thi TOEIC trực tuyến chuẩn format IIG 200 câu hỏi. Hỗ trợ Audio nghe, transcript lời thoại chi tiết, đáp án tức thì và chấm điểm tự động.">
   <meta property="og:url" content="https://vuxuantoan.me/toeic/">
   <meta property="og:image" content="https://vuxuantoan.me/og-image.png">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts-toeic.css" />
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 
   <!-- APP HEADER / TOP BAR -->
   <header class="app-header">
@@ -82,7 +86,7 @@
       </button>
 
       <!-- Submit Test Button -->
-      <button class="btn-submit" id="submit-exam-btn">
+      <button class="btn-submit" id="submit-exam-btn" aria-label="Nộp bài thi">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         <span>Nộp bài</span>
       </button>
@@ -114,7 +118,7 @@
   </div>
 
   <!-- MAIN APP CONTAINER -->
-  <main class="app-main">
+  <main class="app-main" id="main" tabindex="-1">
     
     <!-- LEFT: EXAM AREA (ACTIVE PART QUESTIONS) -->
     <section class="exam-area" id="exam-area">
@@ -124,7 +128,7 @@
     <!-- RIGHT: STICKY QUESTION MATRIX (200 QUESTIONS PALETTE) -->
     <aside class="sidebar-matrix" id="sidebar-matrix">
       <div class="matrix-header">
-        <h3>Bảng câu hỏi</h3>
+        <h2>Bảng câu hỏi</h2>
         <span class="brand-badge" id="completion-badge">0 / 200</span>
       </div>
 
@@ -169,7 +173,7 @@
       <div style="width: 56px; height: 56px; background: var(--accent-orange-light); color: var(--accent-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Xác nhận nộp bài thi?</h3>
+      <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Xác nhận nộp bài thi?</h2>
       <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;" id="confirm-modal-msg">
         Bạn đã hoàn thành 0 / 200 câu hỏi. Bạn có chắc chắn muốn kết thúc bài thi và xem bảng điểm chi tiết?
       </p>
@@ -206,7 +210,7 @@
         </div>
       </div>
 
-      <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 10px;">Thống kê theo từng phần:</h4>
+      <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 10px;">Thống kê theo từng phần:</h4>
       <div class="part-breakdown-list" id="modal-part-breakdown">
         <!-- Injected by app.js -->
       </div>
@@ -225,14 +229,14 @@
   <!-- IMAGE LIGHTBOX MODAL -->
   <div class="lightbox-overlay" id="lightbox-modal">
     <button class="lightbox-close-btn" id="lightbox-close" title="Đóng ảnh">&times;</button>
-    <img src="" alt="Enlarged view" class="lightbox-img" id="lightbox-img">
+    <img src="" alt="Enlarged view" class="lightbox-img" id="lightbox-img" width="1024" height="768">
   </div>
 
   <!-- Hidden HTML5 Audio Element for Playback -->
   <audio id="core-audio-element" preload="auto"></audio>
 
   <!-- SCRIPTS -->
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,6 @@
    Design System & Modern CSS Styles
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
   /* Color Palette - Vibrant Modern Slate / Indigo / Orange */
@@ -34,7 +33,7 @@
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-muted: #64748b;
 
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
@@ -61,7 +60,7 @@
 
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #94a3b8;
 
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 8px -1px rgba(0, 0, 0, 0.5);
@@ -151,7 +150,7 @@ body {
   font-size: 11px;
   font-weight: 600;
   background: var(--accent-orange-light);
-  color: var(--accent-orange);
+  color: #c2410c;
   padding: 2px 8px;
   border-radius: var(--radius-full);
   border: 1px solid rgba(249, 115, 22, 0.25);
@@ -537,7 +536,7 @@ body {
 
 .part-tab.active {
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-hover);
   font-weight: 700;
 }
 
@@ -547,7 +546,7 @@ body {
   padding: 1px 7px;
   border-radius: var(--radius-full);
   background: var(--bg-card-subtle);
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .part-tab.active .part-badge-count {
@@ -691,6 +690,7 @@ body {
 
 .group-image {
   max-width: 100%;
+  height: auto;
   max-height: 440px;
   object-fit: contain;
   border-radius: var(--radius-sm);
@@ -962,7 +962,7 @@ body {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.matrix-header h3 {
+.matrix-header h2, .matrix-header h3 {
   font-size: 15px;
   font-weight: 700;
 }
@@ -984,8 +984,8 @@ body {
 }
 
 .stat-chip.answered { color: var(--primary); }
-.stat-chip.unanswered { color: var(--text-muted); }
-.stat-chip.flagged { color: var(--warning); }
+.stat-chip.unanswered { color: var(--text-secondary); }
+.stat-chip.flagged { color: #92400e; }
 
 .matrix-filter-pills {
   display: flex;
@@ -1505,3 +1505,7 @@ body {
     font-size: 11px;
   }
 }
+
+/* Skip link (a11y) */
+.skip-link { position: absolute; left: -9999px; top: 0; background: #1e1b4b; color: #fff; padding: 10px 16px; z-index: 3000; font-weight: 700; border-radius: 0 0 8px 0; }
+.skip-link:focus { left: 0; top: 0; }

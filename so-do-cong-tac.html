@@ -7,19 +7,22 @@
 <meta name="description" content="Trang sơ đồ luồng Mầm Văn dạng cộng tác: mọi người cùng xem, sửa luồng, gắn ảnh và bình luận — đồng bộ ngay lập tức.">
 <link rel="canonical" href="https://vuxuantoan.me/so-do-cong-tac.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mầm Văn — Sơ đồ cộng tác">
+<meta property="og:title" content="Mầm Văn — Sơ đồ cộng tác — Vũ Xuân Toàn">
 <meta property="og:description" content="Trang sơ đồ luồng Mầm Văn dạng cộng tác: mọi người cùng xem, sửa luồng, gắn ảnh và bình luận — đồng bộ ngay lập tức.">
 <meta property="og:url" content="https://vuxuantoan.me/so-do-cong-tac.html">
 <meta property="og:image" content="https://vuxuantoan.me/og-image.png">
+<link rel="icon" type="image/svg+xml" href="https://vuxuantoan.me/favicon.svg" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; background: #FAF5EB; color: #2F3E6B; overflow: hidden; }
+  .skip-link { position: absolute; left: -9999px; top: 0; background: #2F3E6B; color: #FFF7E8; padding: 10px 16px; z-index: 100; font-weight: 700; }
+  .skip-link:focus { left: 8px; top: 8px; }
   header { height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #FFFDF8; border-bottom: 1px solid #E6DCC8; }
   header h1 { font-size: 15px; margin: 0; white-space: nowrap; }
   header .sp { flex: 1; }
-  .sync { font-size: 12px; color: #8C7E6A; white-space: nowrap; }
+  .sync { font-size: 12px; color: #7A6A53; white-space: nowrap; }
   .hbtn { font-size: 12px; font-weight: 700; color: #2F3E6B; background: #fff; border: 1px solid #E6DCC8; border-radius: 999px; padding: 6px 11px; cursor: pointer; text-decoration: none; white-space: nowrap; }
   .hbtn:hover { background: #FAF5EB; }
   #search { width: 170px; padding: 6px 10px; border: 1px solid #E6DCC8; border-radius: 999px; font-size: 12.5px; outline: none; }
@@ -44,7 +47,7 @@
   #panel h2 { font-size: 13px; margin: 16px 0 8px; color: #B4502A; text-transform: uppercase; letter-spacing: .04em; }
   #panel h2:first-child { margin-top: 0; }
   #pTitle { width: 100%; font-size: 14.5px; font-weight: 700; color: #2F3E6B; border: 1px solid #E6DCC8; border-radius: 10px; padding: 9px; resize: vertical; min-height: 44px; font-family: inherit; }
-  .crumb { font-size: 11.5px; color: #8C7E6A; margin: 6px 0 2px; line-height: 1.5; }
+  .crumb { font-size: 11.5px; color: #7A6A53; margin: 6px 0 2px; line-height: 1.5; }
   .meta { font-size: 11.5px; color: #6B5F49; background: #FAF5EB; border: 1px solid #EFE6D2; border-radius: 10px; padding: 8px 10px; margin-top: 8px; line-height: 1.65; word-break: break-all; }
   .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .btn { font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 8px 12px; border: 1px solid #E6DCC8; background: #fff; color: #2F3E6B; cursor: pointer; }
@@ -60,15 +63,15 @@
   .relitem, .cmt { background: #FAF5EB; border: 1px solid #EFE6D2; border-radius: 10px; padding: 8px 10px; margin-top: 6px; font-size: 12.5px; line-height: 1.5; }
   .relitem .who { font-weight: 700; }
   .cmt .au { font-weight: 700; color: #B4502A; }
-  .cmt .tm { color: #8C7E6A; font-size: 11px; margin-left: 6px; }
+  .cmt .tm { color: #7A6A53; font-size: 11px; margin-left: 6px; }
   .cmt .del, .relitem .del { float: right; border: none; background: none; color: #C0392B; cursor: pointer; font-size: 12px; font-weight: 700; }
   select, input[type="text"], textarea.cin { width: 100%; padding: 8px 10px; border: 1px solid #E6DCC8; border-radius: 10px; font-size: 12.5px; font-family: inherit; margin-top: 6px; outline: none; }
   textarea.cin { resize: vertical; min-height: 38px; }
   #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #2F3E6B; color: #FFF7E8; font-size: 13px; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.25); display: none; z-index: 50; max-width: 92vw; text-align: center; }
   #lightbox { position: fixed; inset: 0; background: rgba(20,18,40,.88); display: none; align-items: center; justify-content: center; z-index: 60; cursor: zoom-out; }
   #lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 10px; }
-  #loading { position: absolute; inset: 54px 0 0 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #8C7E6A; background: #FAF5EB; z-index: 4; text-align: center; padding: 20px; }
-  .hint { font-size: 11.5px; color: #8C7E6A; line-height: 1.55; margin-top: 6px; }
+  #loading { position: absolute; inset: 54px 0 0 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #7A6A53; background: #FAF5EB; z-index: 4; text-align: center; padding: 20px; }
+  .hint { font-size: 11.5px; color: #7A6A53; line-height: 1.55; margin-top: 6px; }
   @media (max-width: 720px) {
     header h1 { font-size: 13px; }
     #search { width: 110px; }
@@ -77,17 +80,18 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#stage">Bỏ qua tới sơ đồ chính</a>
 <header>
   <h1>🤝 Mầm Văn — Sơ đồ cộng tác</h1>
   <span class="sync" id="syncState">⏳ đang kết nối…</span>
   <div class="sp"></div>
-  <input id="search" type="text" placeholder="🔎 Tìm mục… (Enter)">
+  <input id="search" type="text" placeholder="🔎 Tìm mục… (Enter)" aria-label="Tìm mục trong sơ đồ">
   <button class="hbtn" id="btnFit" type="button">Tổng quan</button>
   <a class="hbtn" href="so-do-mam-van.html">Sơ đồ chính thức</a>
   <a class="hbtn" href="lich-su-mam-van.html">Lịch sử thay đổi</a>
   <button class="hbtn" id="btnName" type="button">👤 <span id="myNameLbl">Đặt tên</span></button>
 </header>
-<div id="stage">
+<main id="stage" tabindex="-1" aria-label="Sơ đồ cộng tác Mầm Văn">
   <svg id="svg" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D64545"/></marker>
@@ -96,7 +100,7 @@
     <g id="world"></g>
   </svg>
   <div id="loading">Đang tải sơ đồ cộng tác…</div>
-</div>
+</main>
 
 <aside id="panel">
   <div class="crumb" id="pCrumb"></div>
@@ -397,7 +401,7 @@ function fillPanel() {
   if ((n.files || []).length) meta.push('📁 File: ' + n.files.join(' · '));
   if ((n.funcs || []).length) meta.push('ƒ Hàm: ' + n.funcs.join(' · '));
   $('pMeta').style.display = meta.length ? '' : 'none';
-  $('pMeta').innerHTML = meta.map(esc).join('<br>') + (meta.length ? '<br><span style="color:#8C7E6A">(theo sơ đồ chính thức — chỉ để tham chiếu)</span>' : '');
+  $('pMeta').innerHTML = meta.map(esc).join('<br>') + (meta.length ? '<br><span style="color:#7A6A53">(theo sơ đồ chính thức — chỉ để tham chiếu)</span>' : '');
   renderImgs(n); renderRels(n); renderCmts();
   const sel = $('relTarget'); sel.innerHTML = '';
   [...byId.values()].filter(x => x.id !== selectedId && parentOf.get(x.id))
