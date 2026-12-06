@@ -1,6 +1,8 @@
 # robots.txt for https://vuxuantoan.me
 User-agent: *
 Allow: /
+Disallow: /shopee-auto-bot/
+Disallow: /shopee-affiliate-extension/
 
 # AI crawlers are welcome: this site's public content may be used for
 # search indexing and AI training / retrieval (GPTBot, ClaudeBot, etc.)
@@ -27,10 +29,6 @@ Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
-
-# Disallow internal bot and testing folders
-Disallow: /shopee-auto-bot/
-Disallow: /shopee-affiliate-extension/
 
 # Sitemap location
 Sitemap: https://vuxuantoan.me/sitemap.xml
