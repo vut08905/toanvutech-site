@@ -629,5 +629,80 @@ function frame(now){
 requestAnimationFrame(frame);
 })();
 </script>
+<style>
+#heroObj{position:fixed;z-index:0;pointer-events:none;width:min(760px,88vw);aspect-ratio:1;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 30px 80px rgba(34,197,94,.25));will-change:transform,opacity}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#22c55e,#fff);z-index:99;width:0}
+#cursorGlow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(34,197,94,.13),transparent 65%);transform:translate(-50%,-50%)}
+.marquee{overflow:hidden;border-block:1px solid #1f1f1f;padding:22px 0;white-space:nowrap;position:relative;z-index:1;background:rgba(0,0,0,.55)}
+.marquee div{display:inline-block;animation:mq 26s linear infinite;font-family:ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:#8a8a8a;font-size:.8rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.proj img{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.proj:hover img{transform:perspective(900px) rotateY(var(--tilt,0deg)) scale(1.02);box-shadow:0 50px 120px rgba(34,197,94,.16)}
+.pill{position:relative;overflow:hidden}
+.pill::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35),transparent 70%);transform:translateX(-120%);transition:.6s}
+.pill:hover::after{transform:translateX(120%)}
+h2 .w{display:inline-block;opacity:0;transform:translateY(36px) rotate(2deg);transition:.7s cubic-bezier(.2,.8,.2,1)}
+h2.in .w{opacity:1;transform:none}
+.agent,.mode,.log{transition:transform .35s,border-color .35s}
+.agent:hover{border-color:rgba(34,197,94,.6)}
+</style>
+<script>
+(function(){
+const old=document.getElementById('gl2');if(old)old.remove();
+const img=document.createElement('img');img.id='heroObj';img.src='hero-object.webp';img.alt='';img.setAttribute('aria-hidden','true');
+document.body.prepend(img);
+const bar=document.createElement('div');bar.id='progress';document.body.append(bar);
+const glow=document.createElement('div');glow.id='cursorGlow';document.body.append(glow);
+const mq=document.createElement('div');mq.className='marquee';
+mq.innerHTML='<div>'+('WEB ✦ MOBILE ✦ AI AGENTS ✦ GAME ✦ TELEGRAM BOT ✦ GIÁO DỤC ✦ TỰ ĐỘNG HÓA ✦ '.repeat(4))+'</div>';
+const hero=document.querySelector('.hero');hero.after(mq);
+// headline word reveal
+document.querySelectorAll('section h2').forEach(h=>{
+ h.innerHTML=h.innerHTML.replace(/>([^<]+)</g,(m,t)=>'>'+t.split(' ').map(w=>w?`<span class="w">${w}</span>`:'').join(' ')+'<');
+ h.querySelectorAll('.w').forEach((w,i)=>w.style.transitionDelay=(i*55)+'ms');
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.3});
+document.querySelectorAll('section h2').forEach(h=>io.observe(h));
+// magnetic pills + tilt
+document.querySelectorAll('.pill').forEach(p=>{
+ p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();p.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
+ p.addEventListener('pointerleave',()=>p.style.transform='');
+});
+document.querySelectorAll('.proj').forEach((p,i)=>p.style.setProperty('--tilt',(i%2?2.2:-2.2)+'deg'));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+const steps=[...document.querySelectorAll('.step')];
+let stage=0,target=0,x=innerWidth*.62,y=innerHeight*.5;
+const caps=['01 · Ý tưởng','02 · Đội ngũ AI','03 · Xây dựng','04 · Phê duyệt','05 · Chạy thật'];
+addEventListener('scroll',()=>{
+ const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%';
+ const mid=innerHeight/2;let best=0,bd=1e9;
+ if(hero.getBoundingClientRect().bottom<=mid)steps.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=i}});
+ target=best;
+ const cap=document.getElementById('storyCap');if(cap)cap.textContent=caps[best];
+ document.querySelectorAll('.rail i').forEach((r,j)=>r.classList.toggle('on',j===best));
+},{passive:true});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){
+ const t=reduced?0:now/1000;
+ stage+=(target-stage)*.05;
+ const story=document.getElementById('how'),sr=story.getBoundingClientRect();
+ const inStory=sr.top<innerHeight*.6&&sr.bottom>0;
+ const mobile=innerWidth<980;
+ const tx=mobile?innerWidth*.72:(inStory?innerWidth*.24:innerWidth*.72);
+ const ty=mobile?innerHeight*.24:innerHeight*.5;
+ x+=(tx-x)*.055;y+=(ty-y)*.055;
+ const size=mobile?300:(inStory?470:700);
+ const rot=Math.sin(t*.5)*4+mx*10+stage*7;
+ const sc=1+Math.sin(t*1.2)*.02;
+ img.style.width=size+'px';
+ img.style.left='0';img.style.top='0';
+ img.style.transform=`translate(${x-size/2}px,${y-size/2+Math.sin(t*1.1)*14}px) perspective(900px) rotateY(${mx*16+stage*5}deg) rotateX(${-my*12}deg) rotate(${rot}deg) scale(${sc})`;
+ img.style.opacity=sr.bottom<0?0:1;
+ img.style.filter=`drop-shadow(0 30px 80px rgba(34,197,94,${.2+stage*.05})) hue-rotate(${stage*6}deg)`;
+ if(!reduced)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
