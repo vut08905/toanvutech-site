@@ -847,5 +847,93 @@ function frame(now){
 requestAnimationFrame(frame);
 })();
 </script>
+<script>
+(function(){
+if(!window.THREE)return;
+const old=document.getElementById('gl3');if(old)old.remove();
+const cv=document.createElement('canvas');cv.id='gl4';cv.setAttribute('aria-hidden','true');
+cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none';
+document.body.prepend(cv);
+const renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);cam.position.set(0,0,17);
+function gradTex(c1,c2){const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,c1);gr.addColorStop(.5,c2);gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,256,256);g.fillStyle='rgba(255,255,255,.98)';g.fillRect(28,16,76,128);g.fillStyle='rgba(120,255,180,.9)';g.fillRect(184,36,24,168);return new THREE.CanvasTexture(c)}
+const env=new THREE.CubeTexture([gradTex('#fff','#333'),gradTex('#888','#111'),gradTex('#fff','#555'),gradTex('#222','#000'),gradTex('#ddd','#222'),gradTex('#666','#111')]);env.needsUpdate=true;
+function roundedRect(w,h,r){
+ const s=new THREE.Shape(),x=-w/2,y=-h/2;
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ return s;
+}
+function tPath(scale){
+ const p=new THREE.Path();
+ const pts=[[-1.55,1.25],[1.55,1.25],[1.55,.45],[.48,.45],[.48,-1.55],[-.48,-1.55],[-.48,.45],[-1.55,.45]];
+ pts.forEach(([x,y],i)=>i?p.lineTo(x*scale,y*scale):p.moveTo(x*scale,y*scale));
+ p.closePath();return p;
+}
+const shape=roundedRect(5.6,5.6,1.15);
+shape.holes.push(tPath(1));
+const geo=new THREE.ExtrudeGeometry(shape,{depth:1.55,bevelEnabled:true,bevelThickness:.42,bevelSize:.38,bevelSegments:10,curveSegments:36});
+geo.center();
+const white=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:.15,roughness:.08,envMap:env,envMapIntensity:1.35,clearcoat:1,clearcoatRoughness:.06});
+const tile=new THREE.Mesh(geo,white);
+// green T core inside hole
+const tShape=new THREE.Shape();
+[[-1.55,1.25],[1.55,1.25],[1.55,.45],[.48,.45],[.48,-1.55],[-.48,-1.55],[-.48,.45],[-1.55,.45]].forEach(([x,y],i)=>i?tShape.lineTo(x,y):tShape.moveTo(x,y));
+tShape.closePath();
+const tGeo=new THREE.ExtrudeGeometry(tShape,{depth:1.1,bevelEnabled:true,bevelThickness:.16,bevelSize:.14,bevelSegments:6});
+tGeo.center();
+const core=new THREE.Mesh(tGeo,new THREE.MeshPhysicalMaterial({color:0x16a34a,metalness:.35,roughness:.12,emissive:0x064e1f,envMap:env,envMapIntensity:1.2,clearcoat:1}));
+core.position.z=-.25;
+const group=new THREE.Group();group.add(tile);group.add(core);scene.add(group);
+// subtle floor glow disc
+const glow=new THREE.Mesh(new THREE.CircleGeometry(3.4,48),new THREE.MeshBasicMaterial({color:0x22c55e,transparent:true,opacity:.13}));
+glow.rotation.x=-Math.PI/2;glow.position.y=-3.6;group.add(glow);
+// stars
+const sg=new THREE.BufferGeometry();const sp=[];
+for(let i=0;i<650;i++)sp.push((Math.random()-.5)*36,(Math.random()-.5)*22,-7-Math.random()*8);
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0x888888,size:.04})));
+scene.add(new THREE.AmbientLight(0xffffff,.6));
+const key=new THREE.DirectionalLight(0xffffff,1.7);key.position.set(6,9,9);scene.add(key);
+const rim=new THREE.DirectionalLight(0x88ffbb,1.25);rim.position.set(-9,2,-4);scene.add(rim);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+resize();addEventListener('resize',resize);
+const steps=[...document.querySelectorAll('.step')],hero=document.querySelector('.hero');
+let stage=0,target=0;
+const caps=['01 · Ý tưởng','02 · Đội ngũ AI','03 · Xây dựng','04 · Phê duyệt','05 · Chạy thật'];
+addEventListener('scroll',()=>{
+ const mid=innerHeight/2;let best=0,bd=1e9;
+ if(hero.getBoundingClientRect().bottom<=mid)steps.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=i}});
+ target=best;
+ const cap=document.getElementById('storyCap');if(cap)cap.textContent=caps[best];
+ document.querySelectorAll('.rail i').forEach((r,j)=>r.classList.toggle('on',j===best));
+ const story=document.getElementById('how');
+ cv.style.opacity=story.getBoundingClientRect().bottom<0?0:1;
+},{passive:true});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){
+ const t=reduced?0:now/1000;
+ stage+=(target-stage)*.05;
+ const mobile=innerWidth<980;
+ const story=document.getElementById('how');
+ const inStory=story.getBoundingClientRect().top<innerHeight*.6;
+ const tx=mobile?1.9:(inStory?-4.25:4.55),ty=mobile?3.3:0;
+ group.position.x+=(tx-group.position.x)*.055;
+ group.position.y+=(ty-group.position.y)*.055;
+ group.scale.setScalar(mobile?.5:(inStory?.72:.94));
+ group.rotation.y=-.42+Math.sin(t*.35)*.22+mx*.65+stage*.38;
+ group.rotation.x=.12+my*.35+Math.sin(t*.28)*.06;
+ group.rotation.z=Math.sin(t*.3)*.035;
+ group.position.y+=Math.sin(t*1.05)*.012;
+ core.position.z=-.25+Math.sin(t*1.4)*.08;
+ renderer.render(scene,cam);
+ if(!reduced)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
