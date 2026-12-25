@@ -527,7 +527,7 @@ function frame(now){
  blend=Math.min(1,blend+.05);
  const e=blend*blend*(3-2*blend);
  const mobile=innerWidth<980;
- const inStory=document.getElementById('how').getBoundingClientRect().top<innerHeight*.6;const offX=mobile?2.2:(inStory?-4.3:4.6), offY=mobile?3.4:0, sc=mobile?.42:.74;
+ const inStory=document.getElementById('how').getBoundingClientRect().top<innerHeight*.6;const offX=mobile?2.2:(inStory?-4.3:4.6), offY=mobile?3.4:0, sc=mobile?.42:(inStory?.56:.74);
  let gi=0;
  for(let i=0;i<N;i++){
    for(let k=0;k<3;k++)cur[i][k]=from[i][k]+(to[i][k]-from[i][k])*e;
