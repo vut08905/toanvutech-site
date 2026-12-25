@@ -468,7 +468,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);cam.position.set(0,0,17);
 scene.add(new THREE.AmbientLight(0xffffff,.55));
-const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(6,9,8);scene.add(key);
+const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(6,9,8);scene.add(key);
 const rim=new THREE.DirectionalLight(0x88ffbb,.9);rim.position.set(-8,3,-6);scene.add(rim);
 const fill=new THREE.PointLight(0xffffff,.8,40);fill.position.set(-6,-4,8);scene.add(fill);
 // build voxel T positions
@@ -489,7 +489,7 @@ function targets(kind){
 }
 const shapes=[0,1,2,3,4].map(targets);
 const geo=new THREE.BoxGeometry(.86,.86,.86);
-const mat=new THREE.MeshStandardMaterial({color:0xf4f4f4,roughness:.22,metalness:.55});
+const mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.12,metalness:.85});
 const mesh=new THREE.InstancedMesh(geo,mat,N);scene.add(mesh);
 const green=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0x22c55e,roughness:.3,metalness:.3,emissive:0x0a3d1e}),Math.ceil(N/9));
 scene.add(green);
@@ -524,10 +524,10 @@ addEventListener('scroll',()=>{
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(now){
  const t=reduced?0:now/1000;
- blend=Math.min(1,blend+.022);
+ blend=Math.min(1,blend+.05);
  const e=blend*blend*(3-2*blend);
  const mobile=innerWidth<980;
- const inStory=document.getElementById('how').getBoundingClientRect().top<innerHeight*.6;const offX=mobile?0:(inStory?-4.3:4.6), offY=mobile?2.6:0, sc=mobile?.55:.74;
+ const inStory=document.getElementById('how').getBoundingClientRect().top<innerHeight*.6;const offX=mobile?2.2:(inStory?-4.3:4.6), offY=mobile?3.4:0, sc=mobile?.42:.74;
  let gi=0;
  for(let i=0;i<N;i++){
    for(let k=0;k<3;k++)cur[i][k]=from[i][k]+(to[i][k]-from[i][k])*e;
@@ -537,7 +537,7 @@ function frame(now){
    else mesh.setMatrixAt(i,dummy.matrix);
  }
  mesh.instanceMatrix.needsUpdate=true;green.instanceMatrix.needsUpdate=true;
- const groupRotY=Math.sin(t*.4)*.5+mx*.8, groupRotX=.18+my*.3;
+ const groupRotY=Math.sin(t*.28)*.38+mx*.6, groupRotX=.14+my*.22;
  mesh.rotation.set(groupRotX,groupRotY,0);green.rotation.copy(mesh.rotation);
  mesh.position.x+=(offX-mesh.position.x)*.06;mesh.position.y=offY;green.position.copy(mesh.position);
  // rotate around object center offset: shift via rotation pivot compensation
