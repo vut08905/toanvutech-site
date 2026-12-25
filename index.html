@@ -174,7 +174,7 @@ footer a{color:var(--muted);font-weight:700}
 /* v2 cinematic upgrade */
 body{font-family:'Inter',-apple-system,sans-serif;background:#030303}
 h1,h2,h3,.brand{font-family:'Inter',sans-serif;font-weight:600;letter-spacing:-.045em}
-.hero{min-height:108svh;padding-top:150px;background:radial-gradient(1100px 640px at 80% 38%,rgba(255,255,255,.13),transparent 62%),radial-gradient(700px 420px at 12% 88%,rgba(34,197,94,.07),transparent 60%),#030303}
+.hero{min-height:108svh;padding-top:150px;background:radial-gradient(1100px 640px at 80% 38%,rgba(255,255,255,.13),transparent 62%),radial-gradient(700px 420px at 12% 88%,rgba(34,197,94,.07),transparent 60%)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,#030303);pointer-events:none}
 .hero h1{font-size:clamp(2.9rem,5.4vw,5.2rem);line-height:1.02}
 .hero p.lead{font-size:1.28rem;color:#b5b5b5}
@@ -527,7 +527,7 @@ function frame(now){
  blend=Math.min(1,blend+.022);
  const e=blend*blend*(3-2*blend);
  const mobile=innerWidth<980;
- const offX=mobile?0:4.6, offY=mobile?2.6:0, sc=mobile?.62:.92;
+ const inStory=document.getElementById('how').getBoundingClientRect().top<innerHeight*.6;const offX=mobile?0:(inStory?-4.3:4.6), offY=mobile?2.6:0, sc=mobile?.55:.74;
  let gi=0;
  for(let i=0;i<N;i++){
    for(let k=0;k<3;k++)cur[i][k]=from[i][k]+(to[i][k]-from[i][k])*e;
@@ -539,7 +539,7 @@ function frame(now){
  mesh.instanceMatrix.needsUpdate=true;green.instanceMatrix.needsUpdate=true;
  const groupRotY=Math.sin(t*.4)*.5+mx*.8, groupRotX=.18+my*.3;
  mesh.rotation.set(groupRotX,groupRotY,0);green.rotation.copy(mesh.rotation);
- mesh.position.set(offX,offY,0);green.position.set(offX,offY,0);
+ mesh.position.x+=(offX-mesh.position.x)*.06;mesh.position.y=offY;green.position.copy(mesh.position);
  // rotate around object center offset: shift via rotation pivot compensation
  renderer.render(scene,cam);
  if(!reduced)requestAnimationFrame(frame);
