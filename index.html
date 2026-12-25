@@ -66,246 +66,265 @@
 <link rel="preload" href="fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="fonts-montserrat-lato.css" />
 <style>
-  :root {
-    --primary: #02aab0;
-    --primary-text: #00707a;
-    --secondary: #00cdac;
-    --heading: #272341;
-    --body: #333333;
-    --muted: #595959;
-    --line: #e9ecef;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  .skip-link { position: absolute; left: -9999px; top: 0; background: #272341; color: #fff; padding: 10px 16px; z-index: 100; font-weight: 700; }
-  .skip-link:focus { left: 8px; top: 8px; }
-
-  body { font-family: 'Lato', -apple-system, sans-serif; color: var(--body); font-size: 1.05rem; line-height: 1.7; background: #fff; }
-  h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; color: var(--heading); font-weight: 800; line-height: 1.2; }
-  a { color: var(--primary-text); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-
-  nav { padding: 20px 0; border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; }
-  nav .brand { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--heading); text-decoration: none; }
-  nav .links a { color: var(--body); font-weight: 700; font-size: .95rem; margin-left: 28px; padding: 6px 2px; text-decoration: none; }
-  nav .links a:hover { color: var(--primary-text); }
-
-  header.hero { padding: 90px 0 70px; }
-  header.hero h1 { font-size: 3.2rem; margin-bottom: 16px; }
-  header.hero h1 .grad { background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  header.hero p { font-size: 1.25rem; color: var(--muted); max-width: 680px; margin-bottom: 28px; }
-  .btn { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .9rem; padding: 12px 28px; border-radius: 4px; text-decoration: none; background: linear-gradient(135deg, #006d75, #00838f); color: #fff; margin-right: 12px; }
-  .btn:hover { text-decoration: none; opacity: .9; }
-  .btn.ghost { background: #fff; color: var(--heading); border: 2px solid var(--heading); }
-  .btn.ghost:hover { background: var(--heading); color: #fff; }
-
-  section { padding: 60px 0; }
-  section h2 { font-size: 2rem; margin-bottom: 12px; }
-  section .sub { color: var(--muted); margin-bottom: 36px; max-width: 720px; }
-  section.alt { background: #f8f9fa; }
-
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-  .about-grid p { margin-bottom: 14px; }
-  .facts { list-style: none; }
-  .facts li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
-  .facts li span:first-child { font-weight: 700; color: var(--heading); }
-
-  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-  .skills span { font-size: .9rem; font-weight: 700; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--heading); }
-
-  .feat { display: flex; gap: 48px; align-items: center; margin-bottom: 80px; }
-  .feat:nth-child(even) { flex-direction: row-reverse; }
-  .feat .shot { flex: 1.15; }
-  .feat .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
-  .feat .info { flex: 1; }
-  .feat .info .kicker { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--primary-text); margin-bottom: 10px; }
-  .feat .info h3 { font-size: 1.9rem; margin-bottom: 12px; }
-  .feat .info p { margin-bottom: 12px; }
-  .feat .info .tech { font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
-
-  .exp { border-left: 3px solid var(--primary); padding: 4px 0 4px 24px; margin-bottom: 32px; }
-  .exp h3 { font-size: 1.25rem; margin-bottom: 4px; }
-  .exp .meta { color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
-  .faq-item { margin-bottom: 24px; }
-  .faq-item h3 { font-size: 1.15rem; margin-bottom: 6px; }
-
-  footer { border-top: 1px solid var(--line); padding: 40px 0; color: var(--muted); font-size: .95rem; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-  footer a { color: var(--body); font-weight: 700; }
-
-  @media (max-width: 860px) {
-    header.hero h1 { font-size: 2.2rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 24px; }
-    .feat { flex-direction: column !important; gap: 20px; margin-bottom: 56px; }
-    nav .links a { margin-left: 16px; }
-  }
+:root{--bg:#050505;--panel:#0d0d0d;--line:#262626;--text:#f5f5f5;--muted:#a8a8a8;--dim:#737373;--green:#22c55e;--red:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Lato',-apple-system,sans-serif;font-size:1.05rem;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Montserrat',sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.03em}
+a{color:var(--text);text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:10px 16px;z-index:100;font-weight:700}
+.skip-link:focus{left:8px;top:8px}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--green);font-weight:700}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(5,5,5,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;white-space:nowrap}
+.brand i{display:inline-block;width:12px;height:12px;background:#fff;border-radius:3px;margin-right:10px;transform:rotate(45deg)}
+.navlinks{display:flex;gap:34px;font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.navlinks a{color:var(--muted)}.navlinks a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #404040;border-radius:999px;padding:10px 20px;font-weight:700;font-size:.9rem;white-space:nowrap;transition:.2s}
+.pill:hover{border-color:#fff}
+.pill.solid{background:#fff;color:#000;border-color:#fff}
+.pill.solid:hover{opacity:.88}
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;position:relative;background:radial-gradient(1px 1px at 12% 22%,#666 50%,transparent 51%),radial-gradient(1px 1px at 82% 14%,#555 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 78%,#444 50%,transparent 51%),radial-gradient(1px 1px at 34% 86%,#555 50%,transparent 51%),radial-gradient(900px 520px at 78% 42%,rgba(255,255,255,.09),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;width:100%}
+.hero h1{font-size:clamp(3rem,6.2vw,5.6rem);margin:22px 0 24px}
+.hero h1 span{color:var(--dim)}
+.hero p.lead{color:var(--muted);font-size:1.22rem;max-width:560px;margin-bottom:34px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-note{margin-top:26px;color:var(--dim);font-size:.92rem}
+.hero-note b{color:var(--muted)}
+.cube-scene{height:520px;display:grid;place-items:center;perspective:1100px}
+.cube{width:250px;height:250px;position:relative;transform-style:preserve-3d;animation:spin 22s linear infinite}
+.face{position:absolute;inset:0;border:1px solid rgba(255,255,255,.35);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.55));border-radius:26px;display:grid;place-items:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:6rem;color:#050505;box-shadow:inset 0 0 80px rgba(0,0,0,.18)}
+.face:nth-child(1){transform:translateZ(125px)}
+.face:nth-child(2){transform:rotateY(90deg) translateZ(125px);opacity:.82}
+.face:nth-child(3){transform:rotateY(180deg) translateZ(125px);opacity:.65}
+.face:nth-child(4){transform:rotateY(-90deg) translateZ(125px);opacity:.82}
+.face:nth-child(5){transform:rotateX(90deg) translateZ(125px);opacity:.9}
+.face:nth-child(6){transform:rotateX(-90deg) translateZ(125px);opacity:.55}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+section{padding:130px 0;border-top:1px solid rgba(255,255,255,.05)}
+section h2{font-size:clamp(2.4rem,4.6vw,4.2rem);max-width:900px;margin:20px 0 18px}
+section h2 span{color:var(--dim)}
+.sub{color:var(--muted);font-size:1.15rem;max-width:680px;margin-bottom:64px}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+.story-visual{position:sticky;top:120px;height:560px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(600px 400px at 50% 40%,rgba(255,255,255,.1),transparent 65%),var(--panel);display:grid;place-items:center;overflow:hidden}
+.story-visual .big{font-family:'Montserrat',sans-serif;font-size:9rem;font-weight:800;letter-spacing:-.06em}
+.story-visual .cap{position:absolute;bottom:26px;left:30px;right:30px;color:var(--muted);font-size:.95rem}
+.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);padding:48px 0}
+.step .num{font-family:ui-monospace,monospace;color:var(--dim);letter-spacing:.2em;font-size:.8rem;margin-bottom:18px}
+.step h3{font-size:clamp(2rem,3.4vw,3.2rem);margin-bottom:16px}
+.step p{color:var(--muted);font-size:1.12rem;max-width:560px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
+.agent{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--panel)}
+.agent b{font-family:'Montserrat',sans-serif;display:block;margin-bottom:6px}
+.agent span{color:var(--muted);font-size:.88rem;line-height:1.45;display:block}
+.agent .done{color:var(--green);font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;margin-top:14px}
+.proj{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;margin-bottom:110px}
+.proj:nth-child(even){direction:rtl}.proj:nth-child(even)>*{direction:ltr}
+.proj img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);display:block;background:#111}
+.proj h3{font-size:clamp(1.9rem,3vw,2.8rem);margin:14px 0}
+.proj p{color:var(--muted);margin-bottom:14px}
+.tech{font-family:ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em;color:var(--dim);text-transform:uppercase;margin-bottom:24px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mode{border:1px solid var(--line);border-radius:26px;padding:42px;background:var(--panel);transition:.35s;cursor:pointer;text-align:left;color:var(--text);font:inherit;width:100%}
+.mode h3{font-size:2.2rem;margin:16px 0 12px}
+.mode p{color:var(--muted)}
+.mode .ring{width:74px;height:74px;border-radius:50%;border:10px solid #333;display:grid;place-items:center;font-size:1.5rem}
+.mode.active{border-color:rgba(34,197,94,.65)}
+.mode.active .ring{border-color:var(--green);box-shadow:0 0 44px rgba(34,197,94,.35)}
+.mode:not(.active){opacity:.55}
+.trust{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.rules{list-style:none}
+.rules li{padding:22px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.rules b{color:#fff;display:block;font-size:1.1rem;margin-bottom:4px}
+.log{border:1px solid var(--line);border-radius:24px;background:var(--panel);overflow:hidden}
+.log-head{display:flex;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);font-family:ui-monospace,monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.live{color:var(--green)}
+.log-row{display:flex;justify-content:space-between;gap:18px;padding:17px 24px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted);font-size:.96rem}
+.log-row b{color:#fff}
+.badge{color:var(--green);font-family:ui-monospace,monospace;font-size:.7rem;white-space:nowrap}
+.badge.red{color:var(--red)}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{border:1px solid var(--line);border-radius:999px;padding:9px 17px;color:var(--muted);font-weight:700;font-size:.9rem}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:26px;border:1px solid var(--line);filter:grayscale(1)}
+.facts{list-style:none;margin-top:8px}
+.facts li{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.facts b{color:#fff}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--dim)}
+details[open ] summary::after{content:"×"}
+details p{color:var(--muted);margin-top:14px;max-width:820px}
+.closing{text-align:left;padding:150px 0}
+.closing h2{font-size:clamp(2.8rem,6vw,5.4rem)}
+footer{border-top:1px solid var(--line);padding:42px 0 54px;color:var(--dim);font-size:.94rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--muted);font-weight:700}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){.navlinks{display:none}.hero-grid,.story,.proj,.trust,.about{grid-template-columns:1fr}.cube-scene{height:380px}.cube{width:190px;height:190px}.face{transform:none}.face:nth-child(1){transform:translateZ(95px)}.face:nth-child(2){transform:rotateY(90deg) translateZ(95px)}.face:nth-child(3){transform:rotateY(180deg) translateZ(95px)}.face:nth-child(4){transform:rotateY(-90deg) translateZ(95px)}.face:nth-child(5){transform:rotateX(90deg) translateZ(95px)}.face:nth-child(6){transform:rotateX(-90deg) translateZ(95px)}.story-visual{position:relative;top:0;height:380px}.step{min-height:auto}.cards{grid-template-columns:repeat(2,1fr)}.modes{grid-template-columns:1fr}section{padding:90px 0}}
+@media(prefers-reduced-motion:reduce){.cube{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
-<nav aria-label="Điều hướng chính">
-  <div class="wrap">
-    <a class="brand" href="/">Vũ Xuân Toàn</a>
-    <div class="links">
-      <a href="/">Trang chủ</a>
-      <a href="/about.html">Giới thiệu</a>
-      <a href="/projects.html">Dự án</a>
-    </div>
-  </div>
-</nav>
+<nav aria-label="Điều hướng chính"><div class="wrap">
+<a class="brand" href="/"><i></i>Vũ Xuân Toàn</a>
+<div class="navlinks"><a href="#how">Cách làm</a><a href="#projects">Dự án</a><a href="#modes">Chế độ</a><a href="#trust">Nguyên tắc</a><a href="#about">Về tôi</a><a href="#faq">FAQ</a></div>
+<a class="pill" href="mailto:vut08905@vuxuantoan.me">Liên hệ</a>
+</div></nav>
 
-<header class="hero">
-  <div class="wrap">
-    <h1>Xin chào, tôi là <span class="grad">Vũ Xuân Toàn</span></h1>
-    <p>Developer người Việt. Tôi làm web, app mobile, bot Telegram, nền tảng giáo dục và tool tự động hóa — từ ý tưởng đến sản phẩm chạy thật.</p>
-    <a class="btn" href="/projects.html">Xem dự án</a>
-    <a class="btn ghost" href="mailto:vut08905@vuxuantoan.me">Liên hệ</a>
-  </div>
-</header>
+<header class="hero"><div class="wrap hero-grid">
+<div>
+<div class="eyebrow"><b>●</b> Developer · Bắc Ninh, Việt Nam</div>
+<h1>Ý tưởng không khó. <span>Làm ra sản phẩm mới khó.</span></h1>
+<p class="lead">Tôi là Vũ Xuân Toàn. Tôi làm web, app mobile, bot Telegram, nền tảng giáo dục và game — từ ý tưởng đến sản phẩm chạy thật, với AI agents hỗ trợ.</p>
+<div class="hero-cta"><a class="pill solid" href="#projects">Xem dự án</a><a class="pill" href="https://github.com/vut08905" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="hero-note"><b>Sinh 04/12/2005</b> tại Xã Biển Động, Bắc Ninh · CNTT, ĐH Lao động – Xã hội</p>
+</div>
+<div class="cube-scene" aria-hidden="true"><div class="cube"><div class="face">T</div><div class="face">T</div><div class="face">T</div><div class="face">T</div><div class="face">T</div><div class="face">T</div></div></div>
+</div></header>
 
 <main id="main">
-<section id="about">
-  <div class="wrap">
-    <h2>Giới thiệu</h2>
-    <p class="sub">Tôi là ai, đang làm gì.</p>
-    <div class="about-grid">
-      <div>
-        <p>Tôi tên <strong>Vũ Xuân Toàn</strong>, sinh ngày 04/12/2005 tại Xã Biển Động, tỉnh Bắc Ninh. Hiện là sinh viên năm 4 ngành Công nghệ thông tin, Trường Đại học Lao động – Xã hội.</p>
-        <p>Tôi phát triển phần mềm với sự hỗ trợ của AI: từ ý tưởng đến sản phẩm chạy thật — tự test, tự debug, tự deploy. Các dự án đã triển khai gồm shop Telegram, nền tảng học văn Mầm Văn, tool chuyển đổi sao kê ngân hàng, và hệ thống quản lý kho.</p>
-        <p>Năm 2026 tôi thực tập Developer tại Công ty Lam Phong Tech (03–07/2026), làm dev cả phần web và mobile cho hệ thống quản lý kho Vĩnh Giang.</p>
-      </div>
-      <ul class="facts">
-        <li><span>Họ tên</span><span>Vũ Xuân Toàn</span></li>
-        <li><span>Ngày sinh</span><span>04/12/2005</span></li>
-        <li><span>Quê quán</span><span>Xã Biển Động, tỉnh Bắc Ninh</span></li>
-        <li><span>Học vấn</span><span>CNTT, ĐH Lao động – Xã hội (năm 4)</span></li>
-        <li><span>Email</span><span><a href="mailto:vut08905@vuxuantoan.me">vut08905@vuxuantoan.me</a></span></li>
-        <li><span>Điện thoại</span><span>0333 041 205</span></li>
-        <li><span>GitHub</span><span><a href="https://github.com/vut08905" target="_blank" rel="noopener">vut08905</a></span></li>
-      </ul>
-    </div>
-  </div>
-</section>
+<section id="how"><div class="wrap">
+<div class="eyebrow">Cách làm việc</div>
+<h2>Một người. <span>Một đội AI agents. Sản phẩm thật.</span></h2>
+<p class="sub">Không dừng ở bản demo. Mỗi dự án đi qua đủ năm bước, và chỉ lên sóng khi kiểm chứng được.</p>
+<div class="story">
+<div class="story-visual" aria-hidden="true"><div class="big">01–05</div><div class="cap">Ý tưởng → đội ngũ → xây dựng → phê duyệt → chạy thật</div></div>
+<div>
+<article class="step reveal"><div class="num">01 · Ý TƯỞNG</div><h3>Bắt đầu bằng một câu.</h3><p>Mô tả vấn đề trong một câu. Chưa rõ thì đào sâu: ai dùng, đau ở đâu, vì sao họ sẽ trả tiền hoặc quay lại.</p></article>
+<article class="step reveal"><div class="num">02 · ĐỘI NGŨ</div><h3>AI agents vào vị trí.</h3><p>Mỗi agent một vai: chiến lược, kỹ thuật, tài chính, vận hành, marketing. Tôi giữ quyền quyết định cuối.</p>
+<div class="cards">
+<div class="agent"><b>CEO</b><span>Định vị, người dùng</span><div class="done">Done</div></div>
+<div class="agent"><b>CTO</b><span>Kiến trúc, code</span><div class="done">Done</div></div>
+<div class="agent"><b>CFO</b><span>Chi phí, giá bán</span><div class="done">Done</div></div>
+<div class="agent"><b>COO</b><span>Vận hành, hỗ trợ</span><div class="done">Done</div></div>
+<div class="agent"><b>CMO</b><span>Ra mắt, bán hàng</span><div class="done">Done</div></div>
+</div></article>
+<article class="step reveal"><div class="num">03 · XÂY DỰNG</div><h3>Nó được xây thật.</h3><p>Code, test, deploy. Web, mobile, bot hay game — chọn công nghệ theo bài toán, không theo trào lưu.</p></article>
+<article class="step reveal"><div class="num">04 · PHÊ DUYỆT</div><h3>Quyết định lớn qua tay tôi.</h3><p>Chi tiền, xóa dữ liệu, đăng bài, gửi cho khách — không tự ý. Mọi thứ còn lại chạy liên tục.</p></article>
+<article class="step reveal"><div class="num">05 · CHẠY THẬT</div><h3>Sản phẩm sống ngoài đời.</h3><p>Người dùng thật, số liệu thật, lỗi thật. Đo, sửa, lặp lại — mỗi hành động đều có dấu vết kiểm chứng.</p></article>
+</div></div>
+</div></section>
 
-<section class="alt" id="skills">
-  <div class="wrap">
-    <h2>Kỹ năng &amp; công nghệ</h2>
-    <p class="sub">Các công nghệ tôi đã sử dụng trong các dự án đã triển khai.</p>
-    <div class="skills">
-      <span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>Expo / React Native</span><span>PostgreSQL</span><span>Prisma</span><span>Python</span><span>.NET / C#</span><span>Avalonia</span><span>Telegram Bot API</span><span>Supabase</span><span>MySQL</span><span>Docker</span><span>Git</span>
-    </div>
-  </div>
-</section>
+<section id="projects"><div class="wrap">
+<div class="eyebrow">Dự án nổi bật</div>
+<h2>Đã xây. <span>Đang chạy.</span></h2>
+<p class="sub">Ảnh chụp từ ứng dụng thật. Bấm vào để mở bản live nếu có.</p>
 
-<section id="featured">
-  <div class="wrap">
-    <h2>Dự án nổi bật</h2>
-    <p class="sub">Bốn dự án tiêu biểu — ảnh chụp từ ứng dụng thật đang chạy.</p>
-    <div class="feat">
-      <div class="shot"><img src="projects-img/dungeon.webp" alt="Dungeon V1 — sprite pixel art: kiếm sĩ, goblin, kobold và tile hầm ngục" width="1240" height="899" loading="lazy" decoding="async" /></div>
-      <div class="info">
-        <div class="kicker">Game 2D · Đang phát triển</div>
-        <h3>Dungeon V1 — Game hầm ngục 2D</h3>
-        <p>Game đánh quái góc nhìn từ trên xuống, lấy cảm hứng DanMachi: 71 tầng hầm ngục, pixel art, màn hình ngang, joystick + nút đánh/skill, lên cấp theo chỉ số Falna, chết mất hết về tầng 1. Co-op tối đa 4 người + PvP đang phát triển. Chơi thử ngay trên web.</p>
-        <p class="tech">Godot · Pixel art · Cloudflare Workers + D1</p>
-        <a class="btn" href="https://play.vuxuantoan.me/" target="_blank" rel="noopener">Chơi thử</a>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="shot"><img src="projects-img/wms.webp" alt="Vĩnh Giang WMS — màn hình đăng nhập thật" width="1280" height="900" loading="lazy" decoding="async" /></div></div>
-      <div class="info">
-        <div class="kicker">Hệ thống quản lý kho · Thực tập Lam Phong Tech</div>
-        <h3>Vĩnh Giang WMS</h3>
-        <p>Hệ thống quản lý kho full-stack: web 86 trang, 120 API, PostgreSQL 33 bảng; app mobile 3 vai trò (Thủ kho / Xe nâng / Kiểm kê), quét barcode, FEFO picking. Tôi làm dev cả phần web và mobile trong kỳ thực tập 03–07/2026.</p>
-        <p class="tech">Next.js 16 · React 19 · PostgreSQL · Prisma 7 · Expo 51</p>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="shot"><img src="projects-img/mamvan.webp" alt="Mầm Văn — trang đăng nhập" width="1280" height="900" loading="lazy" decoding="async" /></div>
-      <div class="info">
-        <div class="kicker">Nền tảng giáo dục</div>
-        <h3>Mầm Văn</h3>
-        <p>Nền tảng dạy học văn: giáo viên soạn bài, học sinh làm bài, chấm tự luận, AI Studio, cây tăng trưởng, điểm danh. Đang chạy live tại mamvan.pro.vn.</p>
-        <p class="tech">React · Node.js · MySQL · Supabase · AI (Groq/Gemini)</p>
-        <a class="btn" href="https://mamvan.pro.vn" target="_blank" rel="noopener">Mở Mầm Văn</a>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="shot"><img src="projects-img/toeic.webp" alt="TOEIC Master — giao diện luyện thi" width="1280" height="900" loading="lazy" decoding="async" /></div>
-      <div class="info">
-        <div class="kicker">Luyện thi tiếng Anh</div>
-        <h3>TOEIC Master</h3>
-        <p>Luyện thi TOEIC: Part 1–7, audio, lưới câu hỏi, chấm điểm.</p>
-        <p class="tech">HTML · JavaScript</p>
-        <a class="btn" href="https://vuxuantoan.me/toeic/" target="_blank" rel="noopener">Mở TOEIC</a>
-      </div>
-    </div>
-    <p><a class="btn ghost" href="/projects.html">Xem tất cả 28 dự án</a></p>
-  </div>
-</section>
+<article class="proj reveal"><img src="projects-img/dungeon.webp" alt="Dungeon V1 — sprite pixel art: kiếm sĩ, goblin, kobold và tile hầm ngục" width="1240" height="899" loading="lazy" decoding="async"><div>
+<div class="eyebrow">Game 2D · Đang phát triển</div><h3>Dungeon V1</h3>
+<p>Game đánh quái góc nhìn từ trên xuống, cảm hứng DanMachi: 71 tầng hầm ngục, pixel art, lên cấp theo chỉ số Falna, chết mất hết về tầng 1. Co-op tối đa 4 người + PvP đang phát triển.</p>
+<div class="tech">Godot · Pixel art · Cloudflare Workers + D1</div>
+<a class="pill solid" href="https://play.vuxuantoan.me/" target="_blank" rel="noopener">Chơi thử ↗</a></div></article>
 
-<section class="alt" id="experience">
-  <div class="wrap">
-    <h2>Kinh nghiệm</h2>
-    <p class="sub">Quá trình làm việc.</p>
-    <div class="exp">
-      <h3>Thực tập sinh Developer — Công ty Lam Phong Tech</h3>
-      <p class="meta">03/2026 – 07/2026</p>
-      <p>Làm dev cả phần web và mobile cho hệ thống quản lý kho Vĩnh Giang: app mobile (Expo/React Native, 3 vai trò Thủ kho – Xe nâng – Kiểm kê, quét QR/barcode bằng camera, FEFO picking) và web (Next.js, 86 trang, 120 API, PostgreSQL 33 bảng). Build và phân phối app mobile qua Codemagic.</p>
-    </div>
-    <div class="exp">
-      <h3>Freelance / Dự án cá nhân</h3>
-      <p class="meta">2025 – nay</p>
-      <p>Shop Telegram bán tài khoản AI, nền tảng học văn Mầm Văn, tool chuyển đổi sao kê ngân hàng DocConvert-AI, tool phân tích sao kê SAOKE, và các tool tự động hóa khác.</p>
-    </div>
-  </div>
-</section>
+<article class="proj reveal"><img src="projects-img/wms.webp" alt="Vĩnh Giang WMS — màn hình đăng nhập thật" width="1280" height="900" loading="lazy" decoding="async"><div>
+<div class="eyebrow">Quản lý kho · Lam Phong Tech</div><h3>Vĩnh Giang WMS</h3>
+<p>Hệ thống quản lý kho full-stack: web 86 trang, 120 API, PostgreSQL 33 bảng; app mobile 3 vai trò Thủ kho / Xe nâng / Kiểm kê, quét barcode, FEFO picking. Tôi làm dev cả web và mobile, thực tập 03–07/2026.</p>
+<div class="tech">Next.js 16 · React 19 · PostgreSQL · Prisma 7 · Expo 51</div></div></article>
 
-<section id="faq">
-  <div class="wrap">
-    <h2>Câu hỏi thường gặp</h2>
-    <p class="sub">Những câu hỏi hay gặp về Vũ Xuân Toàn — lập trình viên.</p>
-    <div class="faq-item">
-      <h3>Vũ Xuân Toàn là ai?</h3>
-      <p>Vũ Xuân Toàn sinh ngày 04/12/2005 tại Xã Biển Động, tỉnh Bắc Ninh. Anh là lập trình viên người Việt, sinh viên năm 4 ngành Công nghệ thông tin, Trường Đại học Lao động – Xã hội.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Vũ Xuân Toàn là lập trình viên làm gì?</h3>
-      <p>Anh làm web, app mobile, bot Telegram, nền tảng giáo dục và tool tự động hóa — từ ý tưởng đến sản phẩm chạy thật. Anh phát triển phần mềm với sự hỗ trợ của AI: tự test, tự debug, tự deploy.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Vũ Xuân Toàn học ở đâu?</h3>
-      <p>Anh đang học năm 4 ngành Công nghệ thông tin tại Trường Đại học Lao động – Xã hội, và thực tập Developer tại Công ty Lam Phong Tech từ 03–07/2026, làm dev cả phần web và mobile cho hệ thống quản lý kho Vĩnh Giang.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Dự án nổi bật của Vũ Xuân Toàn là gì?</h3>
-      <p>Mầm Văn (nền tảng học văn tại mamvan.pro.vn), Vĩnh Giang WMS (hệ thống quản lý kho), game hầm ngục 2D Dungeon V1 (đang phát triển, chơi thử tại play.vuxuantoan.me), shop Telegram @Shophoatien_bot và tool chuyển đổi sao kê DocConvert-AI.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Liên hệ Vũ Xuân Toàn như thế nào?</h3>
-      <p>Email vut08905@vuxuantoan.me, điện thoại 0333 041 205, GitHub github.com/vut08905.</p>
-    </div>
-  </div>
-</section>
+<article class="proj reveal"><img src="projects-img/mamvan.webp" alt="Mầm Văn — trang đăng nhập" width="1280" height="900" loading="lazy" decoding="async"><div>
+<div class="eyebrow">Nền tảng giáo dục</div><h3>Mầm Văn</h3>
+<p>Nền tảng dạy học văn: giáo viên soạn bài, học sinh làm bài, chấm tự luận, AI Studio, cây tăng trưởng, điểm danh. Đang chạy live.</p>
+<div class="tech">React · Node.js · MySQL · Supabase · AI</div>
+<a class="pill solid" href="https://mamvan.pro.vn" target="_blank" rel="noopener">Mở Mầm Văn ↗</a></div></article>
 
-<section id="contact">
-  <div class="wrap">
-    <h2>Liên hệ</h2>
-    <p class="sub">Muốn xem code, hợp tác hoặc trao đổi về dự án — liên hệ với tôi.</p>
-    <p><strong>Email:</strong> <a href="mailto:vut08905@vuxuantoan.me">vut08905@vuxuantoan.me</a><br />
-    <strong>Điện thoại:</strong> 0333 041 205<br />
-    <strong>GitHub:</strong> <a href="https://github.com/vut08905" target="_blank" rel="noopener">github.com/vut08905</a><br />
-    <strong>Telegram:</strong> <a href="https://t.me/Shophoatien_bot" target="_blank" rel="noopener">@Shophoatien_bot</a></p>
-  </div>
-</section>
+<article class="proj reveal"><img src="projects-img/toeic.webp" alt="TOEIC Master — giao diện luyện thi" width="1280" height="900" loading="lazy" decoding="async"><div>
+<div class="eyebrow">Luyện thi tiếng Anh</div><h3>TOEIC Master</h3>
+<p>Luyện thi TOEIC Part 1–7, audio, lưới câu hỏi, chấm điểm.</p>
+<div class="tech">HTML · JavaScript</div>
+<a class="pill solid" href="https://vuxuantoan.me/toeic/" target="_blank" rel="noopener">Mở TOEIC ↗</a></div></article>
+
+<a class="pill" href="/projects.html">Xem tất cả 28 dự án</a>
+</div></section>
+
+<section id="modes"><div class="wrap">
+<div class="eyebrow">Hai chế độ</div>
+<h2>Bạn chọn mức tham gia. <span>Tôi chọn mức tự động.</span></h2>
+<p class="sub">Bấm để chuyển chế độ — giống cách tôi vận hành agents mỗi ngày.</p>
+<div class="modes">
+<button class="mode active" type="button" data-mode aria-pressed="true"><div class="ring">◐</div><h3>Cockpit</h3><p>Duyệt quyết định lớn từ điện thoại. Agents làm việc, việc quan trọng chờ phê duyệt.</p></button>
+<button class="mode" type="button" data-mode aria-pressed="false"><div class="ring">●</div><h3>Autonomous</h3><p>Đặt giới hạn rõ ràng rồi để hệ thống tự chạy. Vượt giới hạn thì dừng và báo ngay.</p></button>
+</div>
+<p class="sub" style="margin-top:28px">Ở cả hai chế độ, <strong style="color:#fff">ý tưởng và hướng đi luôn do con người duyệt.</strong></p>
+</div></section>
+
+<section id="trust"><div class="wrap">
+<div class="eyebrow">Nguyên tắc</div>
+<h2>Agents hành động thay tôi. <span>Luật phải có trước.</span></h2>
+<div class="trust">
+<ul class="rules">
+<li><b>Giới hạn chi tiêu rõ ràng</b>Không tự chi tiền, không tự mua, không vượt ngân sách đã đặt.</li>
+<li><b>Duyệt việc lớn</b>Xóa dữ liệu, đăng bài, gửi khách hàng, thanh toán — chờ phê duyệt.</li>
+<li><b>Nhật ký kiểm chứng</b>Mỗi kết quả báo cáo kèm bằng chứng: link live, số liệu, ảnh chụp.</li>
+<li><b>Dữ liệu thật, không bịa</b>Không có thì nói không có. Chưa đủ dữ liệu thì nói chưa đủ.</li>
+</ul>
+<div class="log" aria-label="Nhật ký hoạt động minh họa">
+<div class="log-head"><span>Activity</span><span class="live">● Live</span></div>
+<div class="log-row"><span><b>CTO</b> deploy bản mới, kiểm chứng link live</span><span class="badge">DONE</span></div>
+<div class="log-row"><span><b>CMO</b> soạn bài đăng, chờ duyệt trước khi đăng</span><span class="badge">APPROVAL</span></div>
+<div class="log-row"><span><b>CFO</b> đề xuất chi vượt giới hạn</span><span class="badge red">STOPPED</span></div>
+<div class="log-row"><span><b>COO</b> quét việc, nộp hồ sơ đúng hạn</span><span class="badge">DONE</span></div>
+<div class="log-row"><span><b>CEO</b> báo cáo mốc mới, không báo lại trạng thái cũ</span><span class="badge">DONE</span></div>
+</div>
+</div>
+<div style="margin-top:70px"><div class="eyebrow" style="margin-bottom:20px">Kỹ năng &amp; công nghệ</div>
+<div class="skills"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>Expo / React Native</span><span>PostgreSQL</span><span>Prisma</span><span>Python</span><span>.NET / C#</span><span>Avalonia</span><span>Telegram Bot API</span><span>Supabase</span><span>MySQL</span><span>Docker</span><span>Git</span><span>Godot</span></div></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<div class="eyebrow">Về tôi</div>
+<h2>Vũ Xuân Toàn.</h2>
+<div class="about">
+<img src="portrait.jpg" alt="Ảnh thẻ Vũ Xuân Toàn" width="1242" height="1697" loading="lazy" decoding="async">
+<div>
+<p class="sub" style="margin-bottom:24px">Sinh viên năm 4 CNTT, ĐH Lao động – Xã hội. Thực tập Developer tại Lam Phong Tech 03–07/2026. Ngoài giờ học: xây shop Telegram, Mầm Văn, DocConvert-AI và game hầm ngục — bán hàng, ra mắt sản phẩm, học bằng cách làm thật.</p>
+<ul class="facts">
+<li><span>Họ tên</span><b>Vũ Xuân Toàn</b></li>
+<li><span>Ngày sinh</span><b>04/12/2005</b></li>
+<li><span>Quê quán</span><b>Xã Biển Động, tỉnh Bắc Ninh</b></li>
+<li><span>Học vấn</span><b>CNTT, ĐH Lao động – Xã hội (năm 4)</b></li>
+<li><span>Email</span><b><a href="mailto:vut08905@vuxuantoan.me">vut08905@vuxuantoan.me</a></b></li>
+<li><span>Điện thoại</span><b>0333 041 205</b></li>
+<li><span>GitHub</span><b><a href="https://github.com/vut08905" target="_blank" rel="noopener">vut08905</a></b></li>
+</ul>
+</div></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="eyebrow">FAQ</div><h2>Câu hỏi thường gặp</h2>
+<details><summary>Vũ Xuân Toàn là ai?</summary><p>Vũ Xuân Toàn sinh ngày 04/12/2005 tại Xã Biển Động, tỉnh Bắc Ninh. Anh là lập trình viên người Việt, sinh viên năm 4 ngành Công nghệ thông tin, Trường Đại học Lao động – Xã hội.</p></details>
+<details><summary>Vũ Xuân Toàn là lập trình viên làm gì?</summary><p>Anh làm web, app mobile, bot Telegram, nền tảng giáo dục và tool tự động hóa — từ ý tưởng đến sản phẩm chạy thật. Anh phát triển phần mềm với sự hỗ trợ của AI: tự test, tự debug, tự deploy.</p></details>
+<details><summary>Vũ Xuân Toàn học ở đâu?</summary><p>Anh đang học năm 4 ngành Công nghệ thông tin tại Trường Đại học Lao động – Xã hội, và thực tập Developer tại Công ty Lam Phong Tech từ 03–07/2026, làm dev cả phần web và mobile cho hệ thống quản lý kho Vĩnh Giang.</p></details>
+<details><summary>Dự án nổi bật của Vũ Xuân Toàn là gì?</summary><p>Mầm Văn (nền tảng học văn tại mamvan.pro.vn), Vĩnh Giang WMS (hệ thống quản lý kho), game hầm ngục 2D Dungeon V1 (đang phát triển, chơi thử tại play.vuxuantoan.me), shop Telegram @Shophoatien_bot và tool chuyển đổi sao kê DocConvert-AI.</p></details>
+<details><summary>Liên hệ Vũ Xuân Toàn như thế nào?</summary><p>Email vut08905@vuxuantoan.me, điện thoại 0333 041 205, GitHub github.com/vut08905.</p></details>
+</div></section>
+
+<section class="closing"><div class="wrap">
+<div class="eyebrow">Liên hệ</div>
+<h2>Mọi sản phẩm cần một người xây. <span>Bắt đầu thôi.</span></h2>
+<p class="sub">Muốn xem code, hợp tác hoặc trao đổi về dự án — liên hệ với tôi.</p>
+<div class="hero-cta"><a class="pill solid" href="mailto:vut08905@vuxuantoan.me">vut08905@vuxuantoan.me</a><a class="pill" href="https://t.me/Shophoatien_bot" target="_blank" rel="noopener">Telegram ↗</a></div>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Vũ Xuân Toàn</span>
-    <span><a href="https://github.com/vut08905" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:vut08905@vuxuantoan.me">Email</a> · <a href="https://t.me/Shophoatien_bot" target="_blank" rel="noopener">Telegram</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
-  </div>
-</footer>
+<footer><div class="wrap">
+<span>© 2026 Vũ Xuân Toàn</span>
+<span><a href="https://github.com/vut08905" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:vut08905@vuxuantoan.me">Email</a> · <a href="https://t.me/Shophoatien_bot" target="_blank" rel="noopener">Telegram</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+</div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});
+btn.classList.add('active');btn.setAttribute('aria-pressed','true');
+}));
+</script>
 </body>
 </html>
