@@ -704,5 +704,44 @@ function frame(now){
 requestAnimationFrame(frame);
 })();
 </script>
+<style>
+.miniObj{position:fixed;z-index:0;pointer-events:none;width:150px;aspect-ratio:1;object-fit:contain;mix-blend-mode:screen;opacity:.9;will-change:transform}
+@media(max-width:980px){.miniObj{width:84px}}
+</style>
+<script>
+(function(){
+const main=document.getElementById('heroObj');if(!main)return;
+const srcs=['object-1.webp','object-6.webp','object-7.webp','object-3.webp','object-2.webp','object-8.webp'];
+srcs.forEach(s=>{const i=new Image();i.src=s});
+main.src=srcs[0];
+const minis=['object-5.webp','object-4.webp','object-2.webp','object-7.webp'].map(s=>{
+ const i=document.createElement('img');i.className='miniObj';i.src=s;i.alt='';document.body.prepend(i);return i;
+});
+const steps=[...document.querySelectorAll('.step')],hero=document.querySelector('.hero');
+let cur=0;
+addEventListener('scroll',()=>{
+ const mid=innerHeight/2;let idx=0;
+ if(hero.getBoundingClientRect().bottom<=mid){let bd=1e9;steps.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;idx=i+1}})}
+ if(idx!==cur){cur=idx;main.style.transition='opacity .25s';main.style.opacity=0;
+   setTimeout(()=>{main.src=srcs[idx];main.style.opacity=1},240);}
+},{passive:true});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){
+ const t=reduced?0:now/1000;
+ const story=document.getElementById('how'),sr=story.getBoundingClientRect();
+ const show=hero.getBoundingClientRect().bottom>0;
+ minis.forEach((m,i)=>{
+   const a=t*.45+i*Math.PI/2;
+   const cx=innerWidth*(innerWidth<980?.72:.72)+Math.cos(a)*(innerWidth<980?120:330);
+   const cy=innerHeight*.5+Math.sin(a)*(innerWidth<980?130:250);
+   m.style.left='0';m.style.top='0';
+   m.style.transform=`translate(${cx-75}px,${cy-75+Math.sin(t*1.3+i)*10}px) rotate(${Math.sin(t+i)*8}deg)`;
+   m.style.opacity=show?.92:0;
+ });
+ if(!reduced)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
