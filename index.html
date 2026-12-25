@@ -64,7 +64,7 @@
 </script>
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="fonts-montserrat-lato.css" />
+<link rel="stylesheet" href="fonts.css" />
 <style>
 :root{--bg:#050505;--panel:#0d0d0d;--line:#262626;--text:#f5f5f5;--muted:#a8a8a8;--dim:#737373;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -170,6 +170,38 @@ footer a{color:var(--muted);font-weight:700}
 @media(max-width:980px){.navlinks{display:none}.hero-grid,.story,.proj,.trust,.about{grid-template-columns:1fr}.cube-scene{height:380px}.cube{width:190px;height:190px}.face{transform:none}.face:nth-child(1){transform:translateZ(95px)}.face:nth-child(2){transform:rotateY(90deg) translateZ(95px)}.face:nth-child(3){transform:rotateY(180deg) translateZ(95px)}.face:nth-child(4){transform:rotateY(-90deg) translateZ(95px)}.face:nth-child(5){transform:rotateX(90deg) translateZ(95px)}.face:nth-child(6){transform:rotateX(-90deg) translateZ(95px)}.story-visual{position:relative;top:0;height:380px}.step{min-height:auto}.cards{grid-template-columns:repeat(2,1fr)}.modes{grid-template-columns:1fr}section{padding:90px 0}}
 @media(prefers-reduced-motion:reduce){.cube{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<style>
+/* v2 cinematic upgrade */
+body{font-family:'Inter',-apple-system,sans-serif;background:#030303}
+h1,h2,h3,.brand{font-family:'Inter',sans-serif;font-weight:600;letter-spacing:-.045em}
+.hero{min-height:108svh;padding-top:150px;background:radial-gradient(1100px 640px at 80% 38%,rgba(255,255,255,.13),transparent 62%),radial-gradient(700px 420px at 12% 88%,rgba(34,197,94,.07),transparent 60%),#030303}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,#030303);pointer-events:none}
+.hero h1{font-size:clamp(3.4rem,7vw,7rem);line-height:.98}
+.hero p.lead{font-size:1.28rem;color:#b5b5b5}
+#voxel{width:min(640px,92vw);height:min(640px,92vw);display:block}
+.cube-scene{height:auto}
+section{padding:170px 0}
+section h2{font-size:clamp(2.8rem,5.6vw,5.4rem);line-height:1}
+.step h3{font-size:clamp(2.4rem,4vw,4rem)}
+.story-visual{height:640px;border-radius:34px;background:radial-gradient(560px 420px at 50% 42%,rgba(255,255,255,.12),transparent 65%),#080808}
+#storyCanvas{width:100%;height:100%;display:block}
+.story-visual .cap{font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#8a8a8a}
+.rail{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.rail i{width:3px;height:34px;background:#2a2a2a;border-radius:99px;display:block;transition:.3s}
+.rail i.on{background:#fff;box-shadow:0 0 14px rgba(255,255,255,.7)}
+.agent{border-radius:22px;background:linear-gradient(160deg,#141414,#0a0a0a);transform:rotate(var(--r,0deg));transition:.3s}
+.agent:hover{transform:rotate(0) translateY(-6px);border-color:#3a3a3a}
+.cards .agent:nth-child(1){--r:-3deg}.cards .agent:nth-child(2){--r:-1.5deg}.cards .agent:nth-child(3){--r:0deg}.cards .agent:nth-child(4){--r:1.5deg}.cards .agent:nth-child(5){--r:3deg}
+.proj img{border-radius:28px;box-shadow:0 40px 100px rgba(0,0,0,.55)}
+.mode{border-radius:34px;padding:54px;background:linear-gradient(165deg,#121212,#080808)}
+.mode h3{font-size:2.8rem}
+.mode .ring{width:104px;height:104px;border-width:13px;font-size:2rem}
+.log{border-radius:30px;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.closing h2{font-size:clamp(3.2rem,7vw,6.6rem)}
+.pill{padding:13px 26px}
+nav{background:rgba(3,3,3,.72)}
+@media(max-width:980px){section{padding:110px 0}.story-visual{height:440px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
@@ -187,7 +219,7 @@ footer a{color:var(--muted);font-weight:700}
 <div class="hero-cta"><a class="pill solid" href="#projects">Xem dự án</a><a class="pill" href="https://github.com/vut08905" target="_blank" rel="noopener">GitHub ↗</a></div>
 <p class="hero-note"><b>Sinh 04/12/2005</b> tại Xã Biển Động, Bắc Ninh · CNTT, ĐH Lao động – Xã hội</p>
 </div>
-<div class="cube-scene" aria-hidden="true"><div class="cube"><div class="face">T</div><div class="face">T</div><div class="face">T</div><div class="face">T</div><div class="face">T</div><div class="face">T</div></div></div>
+<div class="cube-scene"><canvas id="voxel" aria-hidden="true"></canvas></div>
 </div></header>
 
 <main id="main">
@@ -196,7 +228,7 @@ footer a{color:var(--muted);font-weight:700}
 <h2>Một người. <span>Một đội AI agents. Sản phẩm thật.</span></h2>
 <p class="sub">Không dừng ở bản demo. Mỗi dự án đi qua đủ năm bước, và chỉ lên sóng khi kiểm chứng được.</p>
 <div class="story">
-<div class="story-visual" aria-hidden="true"><div class="big">01–05</div><div class="cap">Ý tưởng → đội ngũ → xây dựng → phê duyệt → chạy thật</div></div>
+<div class="story-visual" aria-hidden="true"><canvas id="storyCanvas"></canvas><div class="rail"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="cap" id="storyCap">01 · Ý tưởng</div></div>
 <div>
 <article class="step reveal"><div class="num">01 · Ý TƯỞNG</div><h3>Bắt đầu bằng một câu.</h3><p>Mô tả vấn đề trong một câu. Chưa rõ thì đào sâu: ai dùng, đau ở đâu, vì sao họ sẽ trả tiền hoặc quay lại.</p></article>
 <article class="step reveal"><div class="num">02 · ĐỘI NGŨ</div><h3>AI agents vào vị trí.</h3><p>Mỗi agent một vai: chiến lược, kỹ thuật, tài chính, vận hành, marketing. Tôi giữ quyền quyết định cuối.</p>
@@ -324,6 +356,98 @@ document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('clic
 document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});
 btn.classList.add('active');btn.setAttribute('aria-pressed','true');
 }));
+</script>
+<script>
+(function(){
+const cv=document.getElementById('voxel');if(!cv)return;
+const ctx=cv.getContext('2d');let W,H,DPR=Math.min(devicePixelRatio||1,2);
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+size();addEventListener('resize',size);
+// voxel letter T, extruded
+const vox=[];
+for(let x=-4;x<=4;x++)for(let z=-1;z<=1;z++){vox.push([x,4,z]);vox.push([x,3,z])}
+for(let y=2;y>=-4;y--)for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++)vox.push([x,y,z]);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawCube(cx,cy,s,shade){
+ const w=s,h=s*.58;
+ const top=[[cx,cy-h],[cx+w,cy-h/2],[cx,cy],[cx-w,cy-h/2]];
+ const left=[[cx-w,cy-h/2],[cx,cy],[cx,cy+h],[cx-w,cy+h/2]];
+ const right=[[cx,cy],[cx+w,cy-h/2],[cx+w,cy+h/2],[cx,cy+h]];
+ const poly=(p,f)=>{ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fillStyle=f;ctx.fill();ctx.strokeStyle='rgba(0,0,0,.25)';ctx.stroke()};
+ const g=v=>`rgb(${v},${v},${v})`;
+ poly(left,g(Math.round(120+shade*60)));
+ poly(right,g(Math.round(165+shade*70)));
+ poly(top,g(Math.round(225+shade*30)));
+}
+let t0=performance.now();
+function frame(now){
+ const t=reduced?0:(now-t0)/1000;
+ ctx.clearRect(0,0,W,H);
+ // glow
+ const grd=ctx.createRadialGradient(W/2,H/2,10,W/2,H/2,W/2);
+ grd.addColorStop(0,'rgba(255,255,255,.16)');grd.addColorStop(1,'rgba(255,255,255,0)');
+ ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+ const ay=Math.sin(t*.45)*.55+mx*.7, ax=.42+my*.25;
+ const s=Math.min(W,H)/15.5;
+ const pts=vox.map(([x,y,z])=>{
+   const X=x*Math.cos(ay)+z*Math.sin(ay), Z=-x*Math.sin(ay)+z*Math.cos(ay);
+   const Y=y*Math.cos(ax)-Z*Math.sin(ax), Z2=y*Math.sin(ax)+Z*Math.cos(ax);
+   return {x:W/2+X*s,y:H/2-Y*s+Math.sin(t*1.1)*8,z:Z2,shade:(Z2+5)/10};
+ }).sort((a,b)=>a.z-b.z);
+ pts.forEach(p=>drawCube(p.x,p.y,s*.52,p.shade));
+ if(!reduced)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// story particle morph
+const sc=document.getElementById('storyCanvas');if(!sc)return;
+const sctx=sc.getContext('2d');let SW,SH;
+function ssize(){const r=sc.getBoundingClientRect();SW=r.width;SH=r.height;sc.width=SW*DPR;sc.height=SH*DPR;sctx.setTransform(DPR,0,0,DPR,0,0)}
+ssize();addEventListener('resize',ssize);
+function shape(kind,n){
+ const pts=[];
+ for(let i=0;i<n;i++){
+  const u=i/n;let x=0,y=0;
+  if(kind===0){ // T
+    if(u<.45){x=-.7+1.4*(u/.45);y=-.62}else{x=(Math.random()-.5)*.22;y=-.62+1.3*((u-.45)/.55)}
+  }else if(kind===1){ // five circles
+    const c=i%5,a=u*Math.PI*10;x=-.72+c*.36+Math.cos(a)*.13;y=Math.sin(a)*.13+(c%2? .18:-.18);
+  }else if(kind===2){ // voxel grid square
+    const g=Math.ceil(Math.sqrt(n));x=-.62+1.24*((i%g)/(g-1));y=-.62+1.24*(Math.floor(i/g)/(g-1));
+  }else if(kind===3){ // phone
+    const p=u*4; if(p<1){x=-.3+.6*p;y=-.75}else if(p<2){x=.3;y=-.75+1.5*(p-1)}else if(p<3){x=.3-.6*(p-2);y=.75}else{x=-.3;y=.75-1.5*(p-3)}
+  }else{ // bars
+    const b=i%5,h=[.35,.55,.45,.8,1.05][b];x=-.64+b*.32+(Math.random()-.5)*.14;y=.68-h*((i/5)%1);
+  }
+  pts.push([x,y]);
+ }
+ return pts;
+}
+const N=420;let cur=shape(0,N),target=shape(0,N),active=0;
+const cap=document.getElementById('storyCap');
+const caps=['01 · Ý tưởng','02 · Đội ngũ AI','03 · Xây dựng','04 · Phê duyệt','05 · Chạy thật'];
+const steps=[...document.querySelectorAll('.step')];
+const rail=[...document.querySelectorAll('.rail i')];
+const io2=new IntersectionObserver(es=>es.forEach(e=>{
+ if(e.isIntersecting){const i=steps.indexOf(e.target);if(i>=0&&i!==active){active=i;target=shape(i,N);if(cap)cap.textContent=caps[i];rail.forEach((r,j)=>r.classList.toggle('on',j===i))}}
+}),{threshold:.55});
+steps.forEach(s=>io2.observe(s));
+function sframe(now){
+ sctx.clearRect(0,0,SW,SH);
+ const t=reduced?0:now/1000;
+ for(let i=0;i<N;i++){
+   cur[i][0]+=(target[i][0]-cur[i][0])*.055;
+   cur[i][1]+=(target[i][1]-cur[i][1])*.055;
+   const x=SW/2+cur[i][0]*Math.min(SW,SH)*.42;
+   const y=SH/2+cur[i][1]*Math.min(SW,SH)*.42+Math.sin(t*1.4+i)*2;
+   sctx.beginPath();sctx.arc(x,y,i%17===0?3:2,0,7);
+   sctx.fillStyle=i%23===0?'#22c55e':'rgba(255,255,255,.88)';sctx.fill();
+ }
+ if(!reduced)requestAnimationFrame(sframe);
+}
+requestAnimationFrame(sframe);
+})();
 </script>
 </body>
 </html>
