@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINH ANH — Mẫu demo portfolio freelancer</title>
+<meta name="description" content="Mẫu demo trang cá nhân / portfolio freelancer. Nhân vật hư cấu, chỉ dùng để trưng bày.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff6e9; --ink:#17130c; --pink:#ff6b9d; --yellow:#ffd23f;
+  --mint:#3ecf8e; --blue:#4d96ff; --violet:#9b5de5; --white:#fff;
+  --border:2.5px solid var(--ink); --shadow:7px 7px 0 var(--ink);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;
+ background-image:radial-gradient(rgba(23,19,12,.09) 1.6px,transparent 1.6px);background-size:26px 26px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,92%);margin:0 auto}
+.demo-bar{background:var(--ink);color:var(--yellow);text-align:center;font-size:.82rem;font-weight:800;padding:.5rem 1rem;letter-spacing:.03em}
+header{position:sticky;top:0;z-index:50;background:rgba(255,246,233,.94);backdrop-filter:blur(8px);border-bottom:var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{font-weight:900;font-size:1.25rem;display:flex;align-items:center;gap:.6rem}
+.logo .dot{width:34px;height:34px;background:var(--pink);border:var(--border);border-radius:50%;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.menu{display:flex;gap:1.8rem;font-weight:700}
+.menu a{position:relative}
+.menu a::after{content:"";position:absolute;left:0;bottom:-4px;height:4px;width:0;background:var(--pink);transition:.25s}
+.menu a:hover::after{width:100%}
+.nav-cta{background:var(--yellow);border:var(--border);border-radius:999px;font-weight:900;padding:.6rem 1.3rem;box-shadow:4px 4px 0 var(--ink);transition:.15s;white-space:nowrap}
+.nav-cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.burger{display:none;background:var(--white);border:var(--border);border-radius:10px;padding:.4rem .75rem;font-size:1.1rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+/* Hero */
+.hero{padding:4.2rem 0 3.4rem}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hello{display:inline-block;background:var(--mint);border:var(--border);border-radius:999px;padding:.35rem 1.1rem;font-weight:800;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--ink)}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem);font-weight:900;line-height:1.12;margin:1.3rem 0 1rem;letter-spacing:-.01em}
+.hl{position:relative;white-space:nowrap}
+.hl::before{content:"";position:absolute;left:-4px;right:-4px;bottom:6px;height:.42em;background:var(--yellow);z-index:-1;transform:rotate(-1deg)}
+.hl-pink::before{background:var(--pink)}
+.hero p.lead{font-size:1.1rem;max-width:33rem;color:#3d362a}
+.hero-actions{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:900;padding:.9rem 1.8rem;border:var(--border);border-radius:999px;box-shadow:5px 5px 0 var(--ink);transition:.15s;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-white{background:var(--white)}
+.skills{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2.2rem}
+.skill{border:var(--border);border-radius:999px;padding:.3rem .95rem;font-weight:700;font-size:.88rem;background:#fff}
+.skill:nth-child(2){background:#ffe3ee}.skill:nth-child(3){background:#e2f7ec}.skill:nth-child(4){background:#e3edff}.skill:nth-child(5){background:#f0e6ff}
+.portrait-card{background:var(--blue);border:var(--border);border-radius:28px;box-shadow:var(--shadow);padding:1.4rem;transform:rotate(2deg);position:relative}
+.portrait-card svg{width:100%;height:auto;border:var(--border);border-radius:18px;background:#cfe4ff}
+.sticker{position:absolute;font-weight:900;border:var(--border);border-radius:999px;padding:.4rem 1rem;box-shadow:4px 4px 0 var(--ink)}
+.sticker-1{background:var(--yellow);top:-18px;left:-14px;transform:rotate(-6deg)}
+.sticker-2{background:var(--mint);bottom:-16px;right:18px;transform:rotate(3deg);color:#fff}
+.portrait-cap{color:#fff;font-weight:800;margin-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.portrait-cap small{font-weight:600;opacity:.9}
+/* Marquee */
+.marquee-wrap{overflow:hidden;padding:1.2rem 0 .4rem}
+.marquee{background:var(--ink);color:var(--cream);overflow:hidden;padding:.8rem 0;transform:rotate(-1deg) scale(1.02)}
+.marquee-track{display:flex;gap:2.5rem;white-space:nowrap;font-weight:900;letter-spacing:.06em;animation:scroll 22s linear infinite;width:max-content}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:4.6rem 0}
+.sec-head{margin-bottom:2.4rem;max-width:42rem}
+.tag{display:inline-block;border:var(--border);border-radius:8px;padding:.2rem .8rem;font-weight:900;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink)}
+.tag-pink{background:var(--pink);color:#fff}.tag-yellow{background:var(--yellow)}.tag-mint{background:var(--mint);color:#fff}.tag-blue{background:var(--blue);color:#fff}
+.sec-head h2{font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:900;line-height:1.18;margin:.9rem 0 .6rem}
+.sec-head p{color:#4a4234}
+/* Services / pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;align-items:stretch}
+.plan{background:#fff;border:var(--border);border-radius:24px;padding:2rem 1.8rem;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.2s}
+.plan:hover{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:10px 10px 0 var(--ink)}
+.plan.featured{background:var(--ink);color:var(--cream)}
+.plan .p-img{width:100%;height:140px;object-fit:cover;border:var(--border);border-radius:16px;margin-bottom:1.1rem}
+.plan h3{font-size:1.3rem;font-weight:900}
+.plan .p-desc{opacity:.78;font-size:.95rem;margin:.4rem 0 1.2rem}
+.plan .p-price{font-size:1.7rem;font-weight:900;margin-bottom:1.2rem}
+.plan .p-price small{font-size:.85rem;font-weight:600;opacity:.7}
+.plan ul{list-style:none;margin-bottom:1.8rem;display:grid;gap:.55rem;font-size:.96rem}
+.plan li::before{content:"✓ ";font-weight:900;color:var(--mint)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.featured .btn{box-shadow:5px 5px 0 var(--yellow)}
+/* Work */
+.filters{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem}
+.chip{border:var(--border);background:#fff;border-radius:999px;padding:.55rem 1.3rem;font-weight:900;cursor:pointer;font-family:inherit;font-size:.95rem;box-shadow:4px 4px 0 var(--ink);transition:.15s}
+.chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.chip.active{background:var(--ink);color:var(--yellow)}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.work{background:#fff;border:var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:.2s;display:flex;flex-direction:column}
+.work:hover{transform:translate(-3px,-3px) rotate(.6deg);box-shadow:10px 10px 0 var(--ink)}
+.work.hide{display:none}
+.work-art{height:180px;border-bottom:var(--border)}
+.work-art svg{width:100%;height:100%}
+.work-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.work-body .w-cat{font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8a7a5c}
+.work-body h3{font-size:1.18rem;font-weight:900;line-height:1.35}
+.work-body p{color:#4a4234;font-size:.94rem}
+.work-foot{margin-top:auto;padding-top:1rem;display:flex;justify-content:space-between;align-items:center}
+.work-foot .w-price{font-weight:900;background:var(--yellow);border:2px solid var(--ink);border-radius:8px;padding:.15rem .6rem;font-size:.9rem}
+.work-foot a{font-weight:900;border-bottom:3px solid var(--pink)}
+.empty-note{display:none;text-align:center;padding:2rem 0;font-weight:700;color:#6b5f49}
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.step{border:var(--border);border-radius:20px;padding:1.7rem 1.4rem;box-shadow:var(--shadow);background:#fff}
+.step:nth-child(1){background:#ffe3ee;transform:rotate(-1deg)}
+.step:nth-child(2){background:#e2f7ec;transform:rotate(1deg)}
+.step:nth-child(3){background:#e3edff;transform:rotate(-1deg)}
+.step:nth-child(4){background:#fff3c4;transform:rotate(1deg)}
+.step .n{font-size:2rem;font-weight:900;line-height:1}
+.step h3{font-weight:900;margin:.6rem 0 .35rem}
+.step p{font-size:.93rem;color:#3d362a}
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.review{background:#fff;border:var(--border);border-radius:22px;padding:1.8rem;box-shadow:var(--shadow)}
+.review:nth-child(2){transform:rotate(1deg)}
+.review:nth-child(3){transform:rotate(-1deg)}
+.stars{color:#f5a623;letter-spacing:.25em;margin-bottom:.8rem;font-size:1.05rem}
+.review .who{display:flex;gap:.8rem;align-items:center;margin-top:1.2rem}
+.avatar{width:46px;height:46px;border-radius:50%;border:var(--border);display:grid;place-items:center;font-weight:900;color:#fff}
+.who b{display:block;line-height:1.25}.who small{color:#6b5f49}
+/* FAQ + form */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.8rem;align-items:start}
+.faq-item{background:#fff;border:var(--border);border-radius:16px;margin-bottom:.9rem;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-weight:800;font-size:1rem;padding:1.1rem 1.3rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;color:var(--ink)}
+.faq-q .plus{font-size:1.35rem;line-height:1;transition:.25s;color:var(--pink)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.3rem 1.2rem;color:#4a4234}
+.faq-item.open .plus{transform:rotate(45deg)}
+.form-card{background:var(--violet);border:var(--border);border-radius:26px;box-shadow:var(--shadow);padding:2.2rem;color:#fff}
+.form-card h3{font-size:1.6rem;font-weight:900;margin-bottom:.4rem}
+.form-card>p{opacity:.92;margin-bottom:1.5rem;font-size:.96rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:800;font-size:.88rem;margin-bottom:.4rem}
+.field input,.field select,.field textarea{width:100%;padding:.85rem 1rem;border:var(--border);border-radius:14px;font-family:inherit;font-size:.98rem;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--yellow)}
+.form-card .btn{width:100%;justify-content:center;background:var(--yellow);margin-top:.4rem}
+.form-ok{display:none;background:#e2f7ec;border:var(--border);color:#14532d;border-radius:14px;padding:1rem 1.2rem;margin-top:1.2rem;font-weight:700}
+footer{background:var(--ink);color:#cfc4ae;padding:3rem 0 6.5rem}
+.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer b{color:#fff}
+.float-contact{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:.7rem}
+.float-contact a{width:56px;height:56px;border-radius:50%;border:var(--border);display:grid;place-items:center;color:#fff;font-weight:900;font-size:.72rem;box-shadow:4px 4px 0 var(--ink);transition:.15s;text-align:center;line-height:1.1}
+.float-contact a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.fc-call{background:var(--mint);font-size:1.35rem}
+.fc-zalo{background:#0068ff}
+.fc-fb{background:#1877f2;font-size:1.4rem;font-family:Georgia,serif}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .plans,.works,.reviews{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .menu{position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;gap:0;padding:.5rem 4% 1rem;display:none;border-bottom:var(--border)}
+  .menu.open{display:flex}
+  .menu a{padding:.8rem 0;border-top:2px dashed rgba(23,19,12,.2)}
+  .burger{display:block}
+  .nav-cta{display:none}
+  section{padding:3.2rem 0}
+  .plans,.works,.reviews,.steps{grid-template-columns:1fr}
+  .portrait-card{transform:none}
+  .form-card{padding:1.6rem}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="demo-bar">MẪU DEMO TRƯNG BÀY — Nhân vật & thông tin trên trang là hư cấu</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="dot">✿</span>minhanh.design</a>
+    <nav class="menu" id="menu">
+      <a href="#dich-vu">Dịch vụ</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#quy-trinh">Quy trình</a>
+      <a href="#danh-gia">Đánh giá</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a class="nav-cta" href="#lien-he">Thuê tôi →</a>
+    <button class="burger" id="burger" aria-label="Mở menu">☰</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hello">👋 Xin chào, tôi là Minh Anh (demo)</span>
+      <h1>Tôi thiết kế <span class="hl">website</span> & <span class="hl hl-pink">thương hiệu</span> khiến khách hàng nhớ mãi</h1>
+      <p class="lead">Freelancer thiết kế UI/UX và nhận diện thương hiệu cho shop nhỏ, startup và cá nhân. Làm việc rõ ràng: báo giá trước, xem bản nháp sớm, bàn giao file đầy đủ.</p>
+      <div class="hero-actions">
+        <a class="btn btn-pink" href="#du-an">Xem dự án mẫu ↓</a>
+        <a class="btn btn-white" href="#lien-he">Nhắn tin tư vấn</a>
+      </div>
+      <div class="skills">
+        <span class="skill">UI/UX</span><span class="skill">Figma</span><span class="skill">Logo & Brand</span><span class="skill">Landing page</span><span class="skill">Social post</span>
+      </div>
+    </div>
+    <div class="portrait-card">
+      <span class="sticker sticker-1">⭐ Nhận dự án mới</span>
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1600&q=80&auto=format&fit=crop" alt="Chân dung freelancer demo (ảnh Unsplash)" style="width:100%;height:360px;object-fit:cover;object-position:top;border:var(--border);border-radius:18px">
+      <span class="sticker sticker-2">Phản hồi trong 24h</span>
+      <div class="portrait-cap"><span>Minh Anh — UI/UX Designer</span><small>Hà Nội · Làm việc online toàn quốc</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee-wrap"><div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div></div>
+
+<section id="dich-vu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag tag-pink">Dịch vụ & bảng giá mẫu</span>
+      <h2>Chọn gói phù hợp với ngân sách của bạn</h2>
+      <p>Mức giá dưới đây là giá mẫu để trưng bày bố cục — khi dùng thật, thay bằng bảng giá của freelancer.</p>
+    </div>
+    <div class="plans">
+      <article class="plan reveal">
+        <img class="p-img" loading="lazy" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><h3>Logo & nhận diện</h3>
+        <p class="p-desc">Cho shop và thương hiệu mới bắt đầu.</p>
+        <div class="p-price">Từ 1,5 triệu*<small> /gói</small></div>
+        <ul><li>3 phương án logo</li><li>Bảng màu & font chữ</li><li>File PNG, SVG, AI gốc</li><li>Chỉnh sửa 2 vòng</li></ul>
+        <a class="btn btn-white" href="#lien-he">Chọn gói này</a>
+      </article>
+      <article class="plan featured reveal">
+        <img class="p-img" loading="lazy" src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><h3>Landing page / Website</h3>
+        <p class="p-desc">Trang giới thiệu bán hàng, portfolio, dịch vụ.</p>
+        <div class="p-price">Từ 3,9 triệu*<small> /trang</small></div>
+        <ul><li>Thiết kế riêng, không dùng mẫu đại trà</li><li>Chuẩn mobile + desktop</li><li>Bàn giao file HTML hoặc Figma</li><li>Hỗ trợ chỉnh sửa 14 ngày</li></ul>
+        <a class="btn btn-pink" href="#lien-he">Chọn gói này</a>
+      </article>
+      <article class="plan reveal">
+        <img class="p-img" loading="lazy" src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><h3>UI/UX ứng dụng</h3>
+        <p class="p-desc">Thiết kế giao diện app/web app theo luồng người dùng.</p>
+        <div class="p-price">Từ 8 triệu*<small> /dự án</small></div>
+        <ul><li>Nghiên cứu luồng người dùng</li><li>Prototype bấm thử được</li><li>Design system đầy đủ</li><li>Hỗ trợ dev khi triển khai</li></ul>
+        <a class="btn btn-white" href="#lien-he">Chọn gói này</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="du-an" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag tag-yellow">Dự án mẫu</span>
+      <h2>Một vài dự án trưng bày</h2>
+      <p>Bấm nút lọc để xem demo. Tên dự án và mức giá đều là hư cấu phục vụ trưng bày.</p>
+    </div>
+    <div class="filters" aria-label="Lọc dự án">
+      <button class="chip active" data-filter="all">Tất cả</button>
+      <button class="chip" data-filter="web">Website</button>
+      <button class="chip" data-filter="branding">Branding</button>
+      <button class="chip" data-filter="uiux">UI/UX App</button>
+    </div>
+    <div class="works" id="workGrid"></div>
+    <p class="empty-note" id="emptyNote">Chưa có dự án mẫu trong nhóm này.</p>
+  </div>
+</section>
+
+<section id="quy-trinh" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag tag-mint">Quy trình làm việc</span>
+      <h2>Rõ ràng từng bước, không lo “mất hút”</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><div class="n">01</div><h3>Trao đổi nhu cầu</h3><p>Nhắn tin mô tả ý tưởng, tôi hỏi thêm và báo giá cố định trước khi bắt đầu.</p></article>
+      <article class="step reveal"><div class="n">02</div><h3>Bản nháp đầu tiên</h3><p>Gửi 2–3 hướng thiết kế để bạn chọn, chỉnh sửa theo góp ý.</p></article>
+      <article class="step reveal"><div class="n">03</div><h3>Hoàn thiện</h3><p>Chốt thiết kế cuối, kiểm tra kỹ trên mobile và desktop.</p></article>
+      <article class="step reveal"><div class="n">04</div><h3>Bàn giao & hỗ trợ</h3><p>Gửi đầy đủ file gốc, hướng dẫn sử dụng và hỗ trợ sau bàn giao.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="danh-gia" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag tag-blue">Đánh giá mẫu</span>
+      <h2>Khách hàng nói gì (nội dung demo)</h2>
+    </div>
+    <div class="reviews">
+      <article class="review reveal"><div class="stars">★★★★★</div><p>“Làm việc rất đúng hẹn, bản nháp đầu đã đúng ý 80%. Landing page mới giúp shop mình chốt đơn dễ hơn hẳn.”</p><div class="who"><span class="avatar" style="background:#ff6b9d">N</span><span><b>Chị Ngọc (demo)</b><small>Chủ shop mỹ phẩm mẫu</small></span></div></article>
+      <article class="review reveal"><div class="stars">★★★★★</div><p>“Logo và bộ nhận diện nhìn chuyên nghiệp, file bàn giao đầy đủ. Giá hợp lý so với chất lượng.”</p><div class="who"><span class="avatar" style="background:#4d96ff">D</span><span><b>Anh Dũng (demo)</b><small>Chủ quán cà phê mẫu</small></span></div></article>
+      <article class="review reveal"><div class="stars">★★★★☆</div><p>“Prototype app rõ ràng, đội dev triển khai rất thuận lợi. Sẽ tiếp tục hợp tác ở giai đoạn 2.”</p><div class="who"><span class="avatar" style="background:#9b5de5">P</span><span><b>Chị Phương (demo)</b><small>Startup mẫu</small></span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="lien-he" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:1.6rem">
+        <span class="tag tag-pink">Câu hỏi thường gặp</span>
+        <h2>Giải đáp nhanh</h2>
+      </div>
+      <div class="faq-item reveal"><button class="faq-q">Thời gian làm một landing page bao lâu?<span class="plus">+</span></button><div class="faq-a"><p>Thường 5–10 ngày tùy độ phức tạp và tốc độ phản hồi góp ý. Lịch cụ thể được chốt trước khi bắt đầu.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Thanh toán như thế nào?<span class="plus">+</span></button><div class="faq-a"><p>Đặt cọc 50% khi bắt đầu, thanh toán phần còn lại khi bàn giao. Có hợp đồng/biên nhận rõ ràng cho dự án lớn.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Tôi chưa có nội dung và hình ảnh thì sao?<span class="plus">+</span></button><div class="faq-a"><p>Không sao. Tôi hỗ trợ gợi ý cấu trúc nội dung và dùng ảnh miễn phí hợp lệ, bạn chỉ cần duyệt lại trước khi chốt.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Sau bàn giao có được sửa nữa không?<span class="plus">+</span></button><div class="faq-a"><p>Có hỗ trợ chỉnh sửa nhỏ trong 14 ngày. Các thay đổi lớn hơn sẽ báo giá riêng, minh bạch trước khi làm.</p></div></div>
+    </div>
+    <form class="form-card reveal" id="leadForm" novalidate>
+      <h3>Nhắn tôi về dự án của bạn ✉️</h3>
+      <p>Điền form, tôi phản hồi trong 24 giờ làm việc. (Form demo — không gửi dữ liệu thật.)</p>
+      <div class="field"><label for="f-name">Tên của bạn *</label><input id="f-name" required placeholder="Ví dụ: Anh Nam"></div>
+      <div class="field"><label for="f-contact">Số điện thoại hoặc email *</label><input id="f-contact" required placeholder="09xx xxx xxx / email@..."></div>
+      <div class="field"><label for="f-type">Bạn cần làm gì?</label>
+        <select id="f-type"><option>Landing page / Website</option><option>Logo & nhận diện</option><option>UI/UX ứng dụng</option><option>Thiết kế mạng xã hội</option><option>Khác</option></select></div>
+      <div class="field"><label for="f-msg">Mô tả dự án</label><textarea id="f-msg" rows="3" placeholder="Ý tưởng, thời gian mong muốn, ngân sách dự kiến…"></textarea></div>
+      <button class="btn" type="submit">Gửi yêu cầu →</button>
+      <div class="form-ok" id="formOk">✅ Đã ghi nhận (demo)!</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>minhanh.design</b> — Mẫu demo portfolio<br>Nhân vật, dự án và giá trên trang là hư cấu.</div>
+    <div>Email demo: hello@example.com<br>Zalo demo: 0900 000 000</div>
+    <div>* Giá mẫu, chỉ để minh họa bố cục.<br>Ảnh: Unsplash (nguồn miễn phí).<br>© 2026 Mẫu demo website.</div>
+  </div>
+</footer>
+
+<div class="float-contact">
+  <a class="fc-call" href="tel:0900000000" aria-label="Gọi điện (demo)">📞</a>
+  <a class="fc-zalo" href="#" onclick="return demoLink('Zalo')" aria-label="Zalo (demo)">Zalo</a>
+  <a class="fc-fb" href="#" onclick="return demoLink('Facebook')" aria-label="Facebook (demo)">f</a>
+</div>
+
+<script>
+const items=['UI/UX DESIGN','LANDING PAGE','LOGO & BRANDING','MOBILE APP','SOCIAL POST','DESIGN SYSTEM'];
+document.getElementById('marqueeTrack').innerHTML=(items.concat(items)).map(t=>`<span>${t} ✦</span>`).join('');
+const works=[
+ {img:'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1600&q=80&auto=format&fit=crop',cat:'web',label:'Website',name:'Landing page shop mỹ phẩm Lumière',desc:'Trang bán hàng 1 sản phẩm, tối ưu nút mua và đánh giá khách hàng.',price:'Gói 3,9tr*',bg:'#ffe3ee',accent:'#ff6b9d',shape:'browser'},
+ {img:'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80&auto=format&fit=crop',cat:'branding',label:'Branding',name:'Nhận diện quán cà phê Góc Nhỏ',desc:'Logo, menu, bao bì ly và bảng màu ấm áp cho quán cà phê sân vườn.',price:'Gói 1,5tr*',bg:'#fff3c4',accent:'#f5a623',shape:'cup'},
+ {img:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=1600&q=80&auto=format&fit=crop',cat:'uiux',label:'UI/UX App',name:'App đặt lịch chăm sóc thú cưng PetCare',desc:'Luồng đặt lịch 3 bước, nhắc lịch tiêm và hồ sơ thú cưng.',price:'Gói 8tr*',bg:'#e2f7ec',accent:'#3ecf8e',shape:'phone'},
+ {img:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600&q=80&auto=format&fit=crop',cat:'web',label:'Website',name:'Website giới thiệu homestay Nhà Trên Đồi',desc:'Trang đặt phòng trực quan, bản đồ và thư viện ảnh phòng.',price:'Gói 4,5tr*',bg:'#e3edff',accent:'#4d96ff',shape:'browser'},
+ {img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600&q=80&auto=format&fit=crop',cat:'branding',label:'Branding',name:'Bộ nhận diện tiệm bánh Mây',desc:'Logo chữ viết tay, hộp bánh và thẻ cảm ơn đồng bộ phong cách.',price:'Gói 1,8tr*',bg:'#f0e6ff',accent:'#9b5de5',shape:'cake'},
+ {img:'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80&auto=format&fit=crop',cat:'uiux',label:'UI/UX App',name:'Web app quản lý lớp học ClassHub',desc:'Bảng điều khiển giáo viên, điểm danh và báo cáo phụ huynh.',price:'Gói 9,5tr*',bg:'#ffe9d6',accent:'#ff8c42',shape:'phone'}
+];
+function art(w){return `<img loading="lazy" src="${w.img}" alt="${w.name} (ảnh mẫu Unsplash)" style="width:100%;height:100%;object-fit:cover">`}
+const grid=document.getElementById('workGrid');
+grid.innerHTML=works.map(w=>`<article class="work" data-cat="${w.cat}">
+ <div class="work-art">${art(w)}</div>
+ <div class="work-body"><span class="w-cat">${w.label}</span><h3>${w.name}</h3><p>${w.desc}</p>
+ <div class="work-foot"><span class="w-price">${w.price}</span><a href="#lien-he">Làm tương tự →</a></div></div></article>`).join('');
+document.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{
+ document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+ chip.classList.add('active');
+ const f=chip.dataset.filter;let visible=0;
+ document.querySelectorAll('#workGrid .work').forEach(card=>{
+   const show=f==='all'||card.dataset.cat===f;
+   card.classList.toggle('hide',!show); if(show)visible++;
+ });
+ document.getElementById('emptyNote').style.display=visible?'none':'block';
+}));
+const menu=document.getElementById('menu');
+document.getElementById('burger').addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+document.querySelectorAll('.faq-item').forEach(item=>{
+ const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+ q.addEventListener('click',()=>{
+   const open=item.classList.contains('open');
+   document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0'});
+   if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+ });
+});
+document.getElementById('leadForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('f-name').value.trim();
+ const contact=document.getElementById('f-contact').value.trim();
+ if(!name||contact.length<6){alert('Vui lòng nhập tên và thông tin liên hệ hợp lệ (demo).');return}
+ const ok=document.getElementById('formOk');
+ ok.textContent=`✅ Cảm ơn ${name}! Yêu cầu demo đã ghi nhận — Minh Anh (mẫu) sẽ phản hồi tới ${contact} trong 24 giờ làm việc. (Chưa có dữ liệu thật nào được gửi.)`;
+ ok.style.display='block'; ok.scrollIntoView({behavior:'smooth',block:'center'});
+ e.target.querySelectorAll('input,textarea').forEach(i=>i.value='');
+});
+function demoLink(n){alert('Nút '+n+' demo — khi triển khai thật sẽ gắn link '+n+' của freelancer.');return false}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

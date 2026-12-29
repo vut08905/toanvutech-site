@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AN THỊNH BUILD — Mẫu demo website xây dựng & bất động sản</title>
+<meta name="description" content="Mẫu demo giao diện website công ty xây dựng / bất động sản. Thương hiệu hư cấu, chỉ dùng để trưng bày.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1220; --ink2:#111c30; --gold:#c9a24b; --gold2:#e6c877;
+  --paper:#f6f3ec; --muted:#5b6577; --line:#e3ddcf; --white:#fff;
+  --radius:18px; --shadow:0 24px 60px rgba(11,18,32,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92%);margin:0 auto}
+.demo-bar{background:var(--gold);color:#1a1405;text-align:center;font-size:.82rem;font-weight:700;padding:.45rem 1rem;letter-spacing:.02em}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:900;letter-spacing:.06em}
+.logo-mark{width:42px;height:42px;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font-family:"Playfair Display",serif;font-size:1.25rem}
+.logo small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.32em;color:#b9c2d4}
+.menu{display:flex;gap:2rem;font-weight:600;font-size:.95rem}
+.menu a{opacity:.88;transition:.2s}.menu a:hover{opacity:1;color:var(--gold2)}
+.nav-cta{background:var(--gold);color:#1a1405;font-weight:800;padding:.65rem 1.25rem;border-radius:999px;transition:.2s;white-space:nowrap}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer}
+/* Hero */
+.hero{background:linear-gradient(100deg,rgba(8,14,26,.94) 30%,rgba(8,14,26,.62) 62%,rgba(8,14,26,.35)),url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80&auto=format&fit=crop') center/cover;color:#fff;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:4.5rem 0 5rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(201,162,75,.55);color:var(--gold2);padding:.35rem .9rem;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.12;margin:1.2rem 0 1rem}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p.lead{color:#c7d0e0;font-size:1.08rem;max-width:34rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;padding:.9rem 1.7rem;border-radius:999px;transition:.2s;border:2px solid transparent;cursor:pointer;font-size:1rem}
+.btn-gold{background:var(--gold);color:#1a1405}.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}.btn-ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.6rem;flex-wrap:wrap}
+.hero-stats b{font-size:1.5rem;color:var(--gold2);display:block;line-height:1.1}
+.hero-stats span{font-size:.82rem;color:#9fb0c9}
+.hero-art{border:1px solid rgba(201,162,75,.35);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:#0e1930}
+.hero-art img{width:100%;height:380px;object-fit:cover}
+.hero-card{background:#fff;color:var(--ink);border-radius:16px;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:-2.2rem 1.2rem 1.2rem;position:relative;box-shadow:var(--shadow)}
+.hero-card b{font-size:1.05rem}.hero-card small{color:var(--muted);display:block}
+.price-tag{color:#9a7a24;font-weight:900;white-space:nowrap}
+/* Sections */
+section{padding:5rem 0}
+.sec-head{max-width:44rem;margin-bottom:2.6rem}
+.sec-head .kicker{color:#9a7a24;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
+.sec-head h2{font-family:"Playfair Display",serif;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.2;margin:.5rem 0 .7rem}
+.sec-head p{color:var(--muted)}
+/* Services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem 1.5rem;transition:.25s}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--gold)}
+.svc{padding:0;overflow:hidden}.svc-img{width:100%;height:150px;object-fit:cover}.svc-body{padding:1.5rem}
+.svc h3{font-size:1.12rem;margin-bottom:.45rem}
+.svc p{color:var(--muted);font-size:.94rem}
+.svc .from{margin-top:1rem;font-weight:800;color:#9a7a24;font-size:.92rem}
+/* Projects */
+.projects-sec{background:var(--ink);color:#fff}
+.projects-sec .sec-head p{color:#a9b7cf}
+.filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2rem}
+.chip{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:.55rem 1.2rem;border-radius:999px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit;font-size:.95rem}
+.chip:hover{border-color:var(--gold2);color:var(--gold2)}
+.chip.active{background:var(--gold);border-color:var(--gold);color:#1a1405}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:#fff;color:var(--ink);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.card.hide{display:none}
+.card-art{height:190px;position:relative}
+.card-art svg{width:100%;height:100%}
+.badge{position:absolute;top:14px;left:14px;background:rgba(11,18,32,.85);color:var(--gold2);font-size:.72rem;font-weight:800;letter-spacing:.1em;padding:.3rem .7rem;border-radius:999px;text-transform:uppercase}
+.card-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.18rem;line-height:1.35}
+.card-body .loc{color:var(--muted);font-size:.92rem}
+.specs{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.88rem;color:#3d4759;border-top:1px dashed var(--line);padding-top:.8rem;margin-top:.4rem}
+.card-foot{margin-top:auto;padding-top:1rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+.card-foot .price{font-weight:900;color:#9a7a24;font-size:1.08rem}
+.card-foot a{font-weight:800;font-size:.92rem;border-bottom:2px solid var(--gold)}
+.empty-note{display:none;color:#c7d0e0;padding:2rem 0;text-align:center}
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{position:relative;padding:2rem 1.5rem 1.6rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:"Playfair Display",serif;font-size:2.4rem;color:var(--gold);line-height:1;display:block;margin-bottom:.8rem}
+.step h3{margin-bottom:.4rem;font-size:1.05rem}
+.step p{color:var(--muted);font-size:.93rem}
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem}
+.stars{color:var(--gold);letter-spacing:.25em;margin-bottom:.9rem}
+.review p{color:#333d4f}
+.review .who{display:flex;align-items:center;gap:.8rem;margin-top:1.3rem}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#27406b,#c9a24b);color:#fff;display:grid;place-items:center;font-weight:900}
+.who b{display:block;line-height:1.25}.who small{color:var(--muted)}
+/* FAQ + form */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-weight:700;font-size:1rem;padding:1.1rem 1.3rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;color:var(--ink)}
+.faq-q .plus{color:#9a7a24;font-size:1.3rem;line-height:1;transition:.25s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.3rem 1.2rem;color:var(--muted)}
+.faq-item.open .plus{transform:rotate(45deg)}
+.form-card{background:linear-gradient(160deg,#111c30,#1d3357);color:#fff;border-radius:24px;padding:2.2rem;box-shadow:var(--shadow)}
+.form-card h3{font-family:"Playfair Display",serif;font-size:1.6rem;margin-bottom:.4rem}
+.form-card>p{color:#b9c7dd;margin-bottom:1.5rem;font-size:.96rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.4rem;color:#dbe4f2}
+.field input,.field select,.field textarea{width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:.98rem}
+.field select option{color:#111}
+.field input::placeholder,.field textarea::placeholder{color:#8fa2bf}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.form-card .btn{width:100%;justify-content:center;margin-top:.4rem}
+.form-ok{display:none;background:rgba(46,160,90,.18);border:1px solid #2ea05a;color:#b9f0cf;border-radius:12px;padding:1rem 1.2rem;margin-top:1.2rem;font-weight:600}
+footer{background:#080e1a;color:#93a5c0;padding:3rem 0 6.5rem;font-size:.94rem}
+.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer b{color:#fff}
+/* Floating contact */
+.float-contact{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:.7rem}
+.float-contact a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:.72rem;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:.2s;text-align:center;line-height:1.1}
+.float-contact a:hover{transform:scale(1.08)}
+.fc-call{background:#2ea05a;font-size:1.35rem}
+.fc-zalo{background:#0068ff}
+.fc-fb{background:#1877f2;font-size:1.4rem;font-family:Georgia,serif}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;padding:3rem 0 4rem}
+  .services,.steps{grid-template-columns:repeat(2,1fr)}
+  .grid,.reviews{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .menu{position:absolute;top:100%;left:0;right:0;background:#0b1220;flex-direction:column;gap:0;padding:.5rem 4% 1rem;display:none}
+  .menu.open{display:flex}
+  .menu a{padding:.8rem 0;border-top:1px solid rgba(255,255,255,.12)}
+  .burger{display:block}
+  .nav-cta{display:none}
+  section{padding:3.4rem 0}
+  .services,.steps,.grid,.reviews{grid-template-columns:1fr}
+  .hero-stats{gap:1.4rem}
+  .hero-card{margin:-1.6rem .8rem .8rem;flex-direction:column;align-items:flex-start}
+  .form-card{padding:1.6rem}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="demo-bar">MẪU DEMO TRƯNG BÀY — Thương hiệu & thông tin trên trang là hư cấu</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark">A</span><span>AN THỊNH BUILD<small>CONSTRUCTION & LAND</small></span></a>
+    <nav class="menu" id="menu">
+      <a href="#dich-vu">Dịch vụ</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#quy-trinh">Quy trình</a>
+      <a href="#danh-gia">Đánh giá</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a class="nav-cta" href="#lien-he">Nhận báo giá</a>
+    <button class="burger" id="burger" aria-label="Mở menu">☰</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">★ Xây dựng · Bất động sản · Nội thất</span>
+      <h1>Kiến tạo không gian sống <em>đẳng cấp</em> cho gia đình Việt</h1>
+      <p class="lead">Từ ý tưởng đầu tiên đến ngày bàn giao chìa khóa — đội ngũ kiến trúc sư và kỹ sư đồng hành cùng bạn trong mọi giai đoạn, minh bạch chi phí theo từng hạng mục.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#du-an">Xem dự án mẫu →</a>
+        <a class="btn btn-ghost" href="#lien-he">Tư vấn miễn phí</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>Demo</b><span>Số liệu trưng bày</span></div>
+        <div><b>3 gói</b><span>Thi công trọn gói</span></div>
+        <div><b>24/7</b><span>Hỗ trợ khách hàng</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-art"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80&auto=format&fit=crop" alt="Tòa căn hộ mẫu (ảnh Unsplash)"></div>
+      <div class="hero-card">
+        <div><b>Thịnh Vượng Residence</b><small>Dự án mẫu · Căn hộ 2–3 phòng ngủ</small></div>
+        <div class="price-tag">Từ 2,4 tỷ/căn*</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="dich-vu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Dịch vụ</div>
+      <h2>Giải pháp trọn gói, một đầu mối chịu trách nhiệm</h2>
+      <p>Giá dưới đây là giá mẫu để trưng bày bố cục — khi triển khai thật, thay bằng bảng giá của doanh nghiệp.</p>
+    </div>
+    <div class="services">
+      <article class="svc reveal"><img class="svc-img" loading="lazy" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><div class="svc-body"><h3>Thi công nhà ở</h3><p>Nhà phố, biệt thự, nhà vườn. Cam kết tiến độ theo hợp đồng, báo cáo hình ảnh hằng tuần.</p><div class="from">Từ 6,5 triệu/m²*</div></div></article>
+      <article class="svc reveal"><img class="svc-img" loading="lazy" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><div class="svc-body"><h3>Thiết kế kiến trúc</h3><p>Bản vẽ 2D/3D, hồ sơ xin phép xây dựng, dự toán chi tiết từng hạng mục vật tư.</p><div class="from">Từ 180 nghìn/m²*</div></div></article>
+      <article class="svc reveal"><img class="svc-img" loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><div class="svc-body"><h3>Nội thất trọn gói</h3><p>Thiết kế và thi công nội thất căn hộ, văn phòng, showroom theo phong cách riêng.</p><div class="from">Từ 4,2 triệu/m²*</div></div></article>
+      <article class="svc reveal"><img class="svc-img" loading="lazy" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><div class="svc-body"><h3>Tư vấn bất động sản</h3><p>Giới thiệu căn hộ, đất nền, nhà phố; hỗ trợ pháp lý và vay ngân hàng từ A đến Z.</p><div class="from">Tư vấn miễn phí</div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="projects-sec" id="du-an">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Dự án mẫu</div>
+      <h2>Dự án đang trưng bày</h2>
+      <p>Bấm các nút lọc để xem demo hoạt động. Mọi tên dự án và mức giá đều là hư cấu phục vụ trưng bày.</p>
+    </div>
+    <div class="filters" role="tablist" aria-label="Lọc dự án">
+      <button class="chip active" data-filter="all">Tất cả</button>
+      <button class="chip" data-filter="can-ho">Căn hộ</button>
+      <button class="chip" data-filter="biet-thu">Biệt thự / Nhà phố</button>
+      <button class="chip" data-filter="thuong-mai">Thương mại</button>
+    </div>
+    <div class="grid" id="projectGrid"></div>
+    <p class="empty-note" id="emptyNote">Chưa có dự án mẫu trong nhóm này.</p>
+  </div>
+</section>
+
+<section id="quy-trinh">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Quy trình làm việc</div>
+      <h2>Bốn bước rõ ràng, không phát sinh mập mờ</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><h3>Tư vấn & khảo sát</h3><p>Lắng nghe nhu cầu, khảo sát hiện trạng, tư vấn phương án và ngân sách dự kiến.</p></article>
+      <article class="step reveal"><h3>Thiết kế & báo giá</h3><p>Lên bản vẽ 3D, bảng dự toán chi tiết. Khách duyệt mới ký hợp đồng.</p></article>
+      <article class="step reveal"><h3>Thi công & giám sát</h3><p>Thi công theo tiến độ, cập nhật hình ảnh và nghiệm thu từng giai đoạn.</p></article>
+      <article class="step reveal"><h3>Bàn giao & bảo hành</h3><p>Nghiệm thu tổng thể, bàn giao hồ sơ, bảo hành kết cấu và hoàn thiện.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="danh-gia" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Đánh giá mẫu</div>
+      <h2>Khách hàng nói gì (nội dung demo)</h2>
+    </div>
+    <div class="reviews">
+      <article class="review reveal"><div class="stars">★★★★★</div><p>“Đội thi công báo cáo tiến độ mỗi tuần, chi phí rõ ràng từng hạng mục nên gia đình tôi rất yên tâm.”</p><div class="who"><span class="avatar">H</span><span><b>Chị Hương (demo)</b><small>Chủ nhà phố mẫu</small></span></div></article>
+      <article class="review reveal"><div class="stars">★★★★★</div><p>“Bản vẽ 3D giống thực tế đến 90%. Bàn giao đúng hẹn, nội thất hoàn thiện sắc nét.”</p><div class="who"><span class="avatar">T</span><span><b>Anh Tuấn (demo)</b><small>Khách căn hộ mẫu</small></span></div></article>
+      <article class="review reveal"><div class="stars">★★★★☆</div><p>“Tư vấn pháp lý kỹ, hỗ trợ vay ngân hàng nhanh. Sẽ giới thiệu cho bạn bè khi có nhu cầu.”</p><div class="who"><span class="avatar">L</span><span><b>Chị Lan (demo)</b><small>Khách đất nền mẫu</small></span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="lien-he" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:1.6rem">
+        <div class="kicker">Câu hỏi thường gặp</div>
+        <h2>Giải đáp nhanh</h2>
+      </div>
+      <div class="faq-item reveal"><button class="faq-q">Báo giá có mất phí không?<span class="plus">+</span></button><div class="faq-a"><p>Không. Khảo sát và báo giá sơ bộ hoàn toàn miễn phí. Bảng dự toán chi tiết được gửi kèm bản vẽ để bạn cân nhắc trước khi ký hợp đồng.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Thi công nhà phố mất bao lâu?<span class="plus">+</span></button><div class="faq-a"><p>Tùy quy mô, thường từ 4–8 tháng cho nhà phố 3–4 tầng. Tiến độ cụ thể được cam kết trong hợp đồng kèm điều khoản phạt chậm tiến độ.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Có hỗ trợ vay ngân hàng không?<span class="plus">+</span></button><div class="faq-a"><p>Có. Đội ngũ hỗ trợ chuẩn bị hồ sơ và kết nối các ngân hàng đối tác, tư vấn gói vay phù hợp với khả năng tài chính của gia đình.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Bảo hành như thế nào?<span class="plus">+</span></button><div class="faq-a"><p>Bảo hành kết cấu dài hạn và hoàn thiện theo hạng mục. Mọi điều khoản được ghi rõ trong hợp đồng và sổ bảo hành bàn giao.</p></div></div>
+    </div>
+    <form class="form-card reveal" id="leadForm" novalidate>
+      <h3>Nhận tư vấn & báo giá</h3>
+      <p>Để lại thông tin, đội ngũ sẽ liên hệ trong giờ hành chính. (Form demo — không gửi dữ liệu thật.)</p>
+      <div class="field"><label for="f-name">Họ và tên *</label><input id="f-name" required placeholder="Ví dụ: Nguyễn Văn A"></div>
+      <div class="field"><label for="f-phone">Số điện thoại *</label><input id="f-phone" required inputmode="tel" placeholder="09xx xxx xxx"></div>
+      <div class="field"><label for="f-need">Nhu cầu</label>
+        <select id="f-need"><option>Thi công nhà ở</option><option>Thiết kế kiến trúc</option><option>Nội thất trọn gói</option><option>Mua căn hộ / đất nền</option><option>Khác</option></select></div>
+      <div class="field"><label for="f-msg">Mô tả ngắn</label><textarea id="f-msg" rows="3" placeholder="Diện tích, khu vực, ngân sách dự kiến…"></textarea></div>
+      <button class="btn btn-gold" type="submit">Gửi yêu cầu tư vấn</button>
+      <div class="form-ok" id="formOk">✅ Đã ghi nhận (demo)! Cảm ơn bạn — đây là thông báo mẫu, chưa có dữ liệu nào được gửi đi.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>AN THỊNH BUILD</b> — Mẫu demo trưng bày<br>Thương hiệu, dự án và giá trên trang là hư cấu.</div>
+    <div>Hotline demo: 0900 000 000<br>Email demo: hello@example.com</div>
+    <div>* Giá mẫu, chỉ để minh họa bố cục.<br>Ảnh: Unsplash (nguồn miễn phí).<br>© 2026 Mẫu demo website.</div>
+  </div>
+</footer>
+
+<div class="float-contact">
+  <a class="fc-call" href="tel:0900000000" aria-label="Gọi điện (demo)">📞</a>
+  <a class="fc-zalo" href="#" onclick="return demoLink('Zalo')" aria-label="Zalo (demo)">Zalo</a>
+  <a class="fc-fb" href="#" onclick="return demoLink('Facebook')" aria-label="Facebook (demo)">f</a>
+</div>
+
+<script>
+const projects=[
+ {img:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80&auto=format&fit=crop',cat:'can-ho',badge:'Căn hộ',name:'Thịnh Vượng Residence',loc:'Khu đô thị mẫu, Hà Nội',specs:['2–3 PN','68–105 m²','Hồ bơi'],price:'Từ 2,4 tỷ/căn*',c1:'#27406b',c2:'#c9a24b'},
+ {img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=80&auto=format&fit=crop',cat:'can-ho',badge:'Căn hộ',name:'An Bình Sky Garden',loc:'Quận mẫu, TP. Hồ Chí Minh',specs:['1–3 PN','52–98 m²','Công viên'],price:'Từ 1,9 tỷ/căn*',c1:'#1d4a5f',c2:'#7fc8bc'},
+ {img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80&auto=format&fit=crop',cat:'biet-thu',badge:'Biệt thự',name:'Biệt thự Hồ Sen Villas',loc:'Ven hồ mẫu, Hưng Yên',specs:['4–5 PN','220–350 m²','Sân vườn'],price:'Từ 12 tỷ/căn*',c1:'#3c4a2a',c2:'#c9a24b'},
+ {img:'https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=1600&q=80&auto=format&fit=crop',cat:'biet-thu',badge:'Nhà phố',name:'Nhà phố An Thịnh 12 căn',loc:'Phố mẫu, Hải Phòng',specs:['4 tầng','75 m²/sàn','Gara ô tô'],price:'Từ 5,8 tỷ/căn*',c1:'#5f3a1d',c2:'#e6c877'},
+ {img:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80&auto=format&fit=crop',cat:'thuong-mai',badge:'Thương mại',name:'Shophouse Đại Lộ Vàng',loc:'Đại lộ mẫu, Đà Nẵng',specs:['1 trệt 3 lầu','110 m²/sàn','Cho thuê tốt'],price:'Từ 8,6 tỷ/căn*',c1:'#4a2a5f',c2:'#d98cb3'},
+ {img:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80&auto=format&fit=crop',cat:'thuong-mai',badge:'Văn phòng',name:'An Thịnh Office Tower',loc:'Trung tâm mẫu, Hà Nội',specs:['Hạng B+','120–800 m²','3 tầng hầm'],price:'Thuê từ 18 USD/m²*',c1:'#123a4a',c2:'#6bb3d9'}
+];
+const grid=document.getElementById('projectGrid');
+function art(p){return `<img loading="lazy" src="${p.img}" alt="${p.name} (ảnh mẫu Unsplash)" style="width:100%;height:100%;object-fit:cover">`}
+grid.innerHTML=projects.map(p=>`<article class="card" data-cat="${p.cat}">
+ <div class="card-art">${art(p)}<span class="badge">${p.badge}</span></div>
+ <div class="card-body"><h3>${p.name}</h3><div class="loc">${p.loc}</div>
+ <div class="specs">${p.specs.map(s=>`<span>${s}</span>`).join('')}</div>
+ <div class="card-foot"><span class="price">${p.price}</span><a href="#lien-he">Nhận tư vấn →</a></div></div></article>`).join('');
+document.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{
+ document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+ chip.classList.add('active');
+ const f=chip.dataset.filter;let visible=0;
+ document.querySelectorAll('#projectGrid .card').forEach(card=>{
+   const show=f==='all'||card.dataset.cat===f;
+   card.classList.toggle('hide',!show); if(show)visible++;
+ });
+ document.getElementById('emptyNote').style.display=visible?'none':'block';
+}));
+const menu=document.getElementById('menu');
+document.getElementById('burger').addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+document.querySelectorAll('.faq-item').forEach(item=>{
+ const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+ q.addEventListener('click',()=>{
+   const open=item.classList.contains('open');
+   document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0'});
+   if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+ });
+});
+document.getElementById('leadForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('f-name').value.trim();
+ const phone=document.getElementById('f-phone').value.trim();
+ if(!name||phone.replace(/\D/g,'').length<9){alert('Vui lòng nhập họ tên và số điện thoại hợp lệ (demo).');return}
+ const ok=document.getElementById('formOk');
+ ok.textContent=`✅ Cảm ơn ${name}! Yêu cầu demo đã ghi nhận — đội ngũ mẫu sẽ liên hệ số ${phone} trong giờ hành chính. (Chưa có dữ liệu thật nào được gửi.)`;
+ ok.style.display='block'; ok.scrollIntoView({behavior:'smooth',block:'center'});
+ e.target.querySelectorAll('input,textarea').forEach(i=>i.value='');
+});
+function demoLink(n){alert('Nút '+n+' demo — khi triển khai thật sẽ gắn link '+n+' của doanh nghiệp.');return false}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

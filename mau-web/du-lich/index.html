@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NHÀ TRÊN ĐỒI — Mẫu demo website du lịch / homestay</title>
+<meta name="description" content="Mẫu demo giao diện website du lịch, khách sạn, homestay. Thương hiệu hư cấu, chỉ dùng để trưng bày.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d5c55; --teal2:#128276; --sand:#f7f0e1; --cream:#fffaf0;
+  --terra:#e07856; --ink:#21312e; --muted:#5f726c; --line:#e7dcc4;
+  --radius:24px; --shadow:0 24px 55px rgba(13,92,85,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.demo-bar{background:var(--terra);color:#fff;text-align:center;font-size:.82rem;font-weight:700;padding:.45rem 1rem}
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{display:flex;align-items:center;gap:.65rem;font-weight:900;font-size:1.18rem;color:var(--teal)}
+.logo-mark{width:44px;height:44px;border-radius:50% 50% 50% 8px;background:linear-gradient(145deg,var(--teal2),var(--teal));display:grid;place-items:center;font-size:1.3rem}
+.logo small{display:block;font-size:.64rem;letter-spacing:.28em;color:var(--terra);font-weight:800}
+.menu{display:flex;gap:2rem;font-weight:600}
+.menu a:hover{color:var(--terra)}
+.nav-cta{background:var(--terra);color:#fff;font-weight:800;padding:.65rem 1.4rem;border-radius:999px;transition:.2s;white-space:nowrap}
+.nav-cta:hover{background:#c95f3f;transform:translateY(-1px)}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .75rem;font-size:1.1rem;cursor:pointer;color:var(--teal)}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(180deg,rgba(8,51,47,.42),rgba(8,51,47,.68)),url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80&auto=format&fit=crop') center/cover}
+.hero-scene{position:absolute;inset:0}
+.hero-scene svg{width:100%;height:100%}
+.hero-inner{position:relative;padding:5rem 0 3rem;text-align:center}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(4px);padding:.4rem 1.2rem;border-radius:999px;font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(2.5rem,5.6vw,4.2rem);line-height:1.15;margin:1.3rem auto 1rem;max-width:52rem;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero h1 em{color:#ffe3b3}
+.hero p.lead{max-width:38rem;margin:0 auto;color:#e8f5f0;font-size:1.08rem}
+.booking{background:#fff;color:var(--ink);border-radius:26px;box-shadow:var(--shadow);padding:1.4rem;margin:2.8rem auto 3.4rem;max-width:920px;text-align:left}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:1rem;align-items:end}
+.booking label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:.45rem}
+.booking input,.booking select{width:100%;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:.98rem;background:var(--cream);color:var(--ink)}
+.booking input:focus,.booking select:focus{outline:2px solid var(--teal2);border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:800;padding:.9rem 1.8rem;border-radius:999px;transition:.2s;border:none;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn-terra{background:var(--terra);color:#fff}.btn-terra:hover{background:#c95f3f;transform:translateY(-2px)}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal2);transform:translateY(-2px)}
+.booking-result{display:none;margin-top:1.1rem;background:#e9f6f1;border:1px solid #bfe3d6;color:#0d5c55;border-radius:14px;padding:1rem 1.2rem;font-weight:600}
+section{padding:4.8rem 0}
+.sec-head{max-width:44rem;margin:0 auto 2.6rem;text-align:center}
+.sec-head .kicker{color:var(--terra);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.8rem}
+.sec-head h2{font-family:"Playfair Display",serif;font-size:clamp(1.9rem,3.8vw,2.7rem);line-height:1.22;margin:.5rem 0 .7rem;color:var(--teal)}
+.sec-head p{color:var(--muted)}
+/* Experiences */
+.exp{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.exp-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem 1.5rem;text-align:center;transition:.25s}
+.exp-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.exp-card{padding:0;overflow:hidden;text-align:left}.exp-img{width:100%;height:150px;object-fit:cover}.exp-body{padding:1.4rem 1.5rem 1.6rem}
+.exp-card:nth-child(1) .icon{background:#e9f6f1}.exp-card:nth-child(2) .icon{background:#fdeee7}
+.exp-card:nth-child(3) .icon{background:#fff3d6}.exp-card:nth-child(4) .icon{background:#e8f0fd}
+.exp-card h3{font-size:1.08rem;margin-bottom:.4rem;color:var(--teal)}
+.exp-card p{color:var(--muted);font-size:.93rem}
+.exp-card .from{margin-top:.9rem;font-weight:800;color:var(--terra);font-size:.92rem}
+/* Rooms */
+.rooms-sec{background:var(--sand)}
+.filters{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.2rem}
+.chip{border:1.5px solid var(--teal);background:transparent;color:var(--teal);padding:.55rem 1.3rem;border-radius:999px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit;font-size:.95rem}
+.chip:hover{background:#e9f6f1}
+.chip.active{background:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.room{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 36px rgba(33,49,46,.1);transition:.25s;display:flex;flex-direction:column}
+.room:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.room.hide{display:none}
+.room-art{height:195px;position:relative}
+.room-art svg{width:100%;height:100%}
+.badge{position:absolute;top:14px;left:14px;background:rgba(255,250,240,.94);color:var(--teal);font-size:.72rem;font-weight:800;letter-spacing:.1em;padding:.32rem .75rem;border-radius:999px;text-transform:uppercase}
+.room-body{padding:1.5rem 1.6rem 1.7rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.room-body h3{font-family:"Playfair Display",serif;font-size:1.32rem;color:var(--teal)}
+.room-body .desc{color:var(--muted);font-size:.94rem}
+.amenities{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.amenities span{background:var(--sand);border-radius:999px;padding:.22rem .7rem;font-size:.8rem;font-weight:600;color:#6b5a3e}
+.room-foot{margin-top:auto;padding-top:1.1rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+.room-foot .price b{font-size:1.22rem;color:var(--terra)}
+.room-foot .price small{color:var(--muted);display:block;line-height:1.2}
+.room-foot button{background:var(--teal);color:#fff;border:none;font-weight:800;padding:.65rem 1.3rem;border-radius:999px;cursor:pointer;font-family:inherit;transition:.2s}
+.room-foot button:hover{background:var(--terra)}
+.empty-note{display:none;text-align:center;color:var(--muted);padding:2rem 0}
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.step{text-align:center;padding:1.6rem 1.2rem}
+.step .n{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:linear-gradient(145deg,var(--teal2),var(--teal));color:#fff;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:1.5rem;box-shadow:var(--shadow)}
+.step h3{color:var(--teal);margin-bottom:.4rem}
+.step p{color:var(--muted);font-size:.93rem}
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.9rem;position:relative}
+.review::before{content:"“";font-family:"Playfair Display",serif;font-size:3.4rem;color:var(--terra);line-height:1;display:block;margin-bottom:.4rem}
+.stars{color:#f5a623;letter-spacing:.25em;margin-bottom:.8rem}
+.review p{color:#3d4f4a}
+.review .who{display:flex;gap:.8rem;align-items:center;margin-top:1.3rem}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,var(--teal2),var(--terra));color:#fff;display:grid;place-items:center;font-weight:900}
+.who b{display:block;line-height:1.25}.who small{color:var(--muted)}
+/* FAQ + form */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.split .sec-head{text-align:left;margin-left:0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-weight:700;font-size:1rem;padding:1.1rem 1.3rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;color:var(--teal)}
+.faq-q .plus{color:var(--terra);font-size:1.35rem;line-height:1;transition:.25s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.3rem 1.2rem;color:var(--muted)}
+.faq-item.open .plus{transform:rotate(45deg)}
+.form-card{background:linear-gradient(160deg,var(--teal),#0a4741);color:#fff;border-radius:28px;padding:2.2rem;box-shadow:var(--shadow)}
+.form-card h3{font-family:"Playfair Display",serif;font-size:1.65rem;margin-bottom:.4rem}
+.form-card>p{color:#c4e2d8;margin-bottom:1.5rem;font-size:.96rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.4rem;color:#d9efe6}
+.field input,.field select,.field textarea{width:100%;padding:.85rem 1rem;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:.98rem}
+.field select option{color:#21312e}
+.field input::placeholder,.field textarea::placeholder{color:#9fc6b8}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--terra);border-color:transparent}
+.form-card .btn{width:100%;margin-top:.4rem}
+.form-ok{display:none;background:rgba(46,160,90,.2);border:1px solid #2ea05a;color:#c9f5d8;border-radius:14px;padding:1rem 1.2rem;margin-top:1.2rem;font-weight:600}
+footer{background:#08332f;color:#a9c8bc;padding:3rem 0 6.5rem;font-size:.94rem}
+.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer b{color:#fff}
+.float-contact{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:.7rem}
+.float-contact a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:.72rem;box-shadow:0 14px 30px rgba(0,0,0,.28);transition:.2s;text-align:center;line-height:1.1}
+.float-contact a:hover{transform:scale(1.08)}
+.fc-call{background:#2ea05a;font-size:1.35rem}
+.fc-zalo{background:#0068ff}
+.fc-fb{background:#1877f2;font-size:1.4rem;font-family:Georgia,serif}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .exp,.steps{grid-template-columns:repeat(2,1fr)}
+  .grid,.reviews{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .booking-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .menu{position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;gap:0;padding:.5rem 4% 1rem;display:none;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .menu a{padding:.8rem 0;border-top:1px solid var(--line)}
+  .burger{display:block}
+  .nav-cta{display:none}
+  section{padding:3.4rem 0}
+  .exp,.steps,.grid,.reviews{grid-template-columns:1fr}
+  .booking-grid{grid-template-columns:1fr}
+  .hero-inner{padding:3.4rem 0 2rem}
+  .form-card{padding:1.6rem}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="demo-bar">MẪU DEMO TRƯNG BÀY — Thương hiệu, phòng & giá trên trang là hư cấu</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark">🌿</span><span>Nhà Trên Đồi<small>HOMESTAY & RETREAT</small></span></a>
+    <nav class="menu" id="menu">
+      <a href="#trai-nghiem">Trải nghiệm</a>
+      <a href="#phong">Phòng</a>
+      <a href="#quy-trinh">Đặt phòng</a>
+      <a href="#danh-gia">Đánh giá</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a class="nav-cta" href="#lien-he">Đặt phòng ngay</a>
+    <button class="burger" id="burger" aria-label="Mở menu">☰</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Homestay · Cà phê · Trải nghiệm bản địa</span>
+    <h1>Nghỉ dưỡng giữa <em>mây trời</em> và đồi xanh</h1>
+    <p class="lead">Căn nhà nhỏ trên đồi, bữa sáng nhà làm, hoàng hôn trước hiên và những buổi sáng không cần báo thức. Chọn ngày và kiểm tra phòng trống ngay bên dưới.</p>
+    <form class="booking" id="bookingForm">
+      <div class="booking-grid">
+        <div><label for="checkin">Ngày nhận phòng</label><input type="date" id="checkin" required></div>
+        <div><label for="checkout">Ngày trả phòng</label><input type="date" id="checkout" required></div>
+        <div><label for="guests">Số khách</label>
+          <select id="guests"><option value="1">1 khách</option><option value="2" selected>2 khách</option><option value="3">3 khách</option><option value="4">4 khách</option><option value="5">5+ khách</option></select></div>
+        <button class="btn btn-terra" type="submit">Kiểm tra phòng</button>
+      </div>
+      <div class="booking-result" id="bookingResult"></div>
+    </form>
+  </div>
+</div>
+
+<section id="trai-nghiem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Trải nghiệm</div>
+      <h2>Không chỉ là chỗ ngủ, là kỳ nghỉ trọn vẹn</h2>
+      <p>Giá dưới đây là giá mẫu để trưng bày bố cục — khi triển khai thật, thay bằng bảng giá của cơ sở.</p>
+    </div>
+    <div class="exp">
+      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=1600&q=80&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Cà phê & bữa sáng</h3><p>Bữa sáng nhà làm và cà phê rang xay tại chỗ, phục vụ trên hiên ngắm đồi.</p><div class="from">Đã gồm trong giá phòng*</div></div></article>
+      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1600&q=80&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Tour đi bộ bản làng</h3><p>Đi bộ cùng hướng dẫn viên địa phương, thăm ruộng bậc thang và nhà dân.</p><div class="from">Từ 250 nghìn/người*</div></div></article>
+      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1600&q=80&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Lửa trại & BBQ tối</h3><p>Đốt lửa trại, nướng BBQ và ngắm sao trong khuôn viên vườn.</p><div class="from">Từ 350 nghìn/người*</div></div></article>
+      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Đưa đón tận nơi</h3><p>Xe đưa đón từ trung tâm thị trấn, hỗ trợ thuê xe máy khám phá xung quanh.</p><div class="from">Từ 150 nghìn/lượt*</div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="rooms-sec" id="phong">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Phòng nghỉ mẫu</div>
+      <h2>Chọn căn phòng cho chuyến đi của bạn</h2>
+      <p>Bấm nút lọc theo nhu cầu. Tên phòng và mức giá đều là hư cấu phục vụ trưng bày.</p>
+    </div>
+    <div class="filters" aria-label="Lọc phòng">
+      <button class="chip active" data-filter="all">Tất cả</button>
+      <button class="chip" data-filter="doi">Phòng đôi</button>
+      <button class="chip" data-filter="gia-dinh">Gia đình</button>
+      <button class="chip" data-filter="view-dep">View đẹp</button>
+    </div>
+    <div class="grid" id="roomGrid"></div>
+    <p class="empty-note" id="emptyNote">Chưa có phòng mẫu trong nhóm này.</p>
+  </div>
+</section>
+
+<section id="quy-trinh">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Quy trình đặt phòng</div>
+      <h2>Bốn bước đơn giản</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><div class="n">1</div><h3>Chọn phòng & ngày</h3><p>Xem phòng, chọn ngày nhận/trả và số khách ngay trên trang.</p></article>
+      <article class="step reveal"><div class="n">2</div><h3>Gửi yêu cầu</h3><p>Điền form hoặc nhắn Zalo, chúng tôi xác nhận phòng trống.</p></article>
+      <article class="step reveal"><div class="n">3</div><h3>Đặt cọc giữ phòng</h3><p>Chuyển khoản đặt cọc theo hướng dẫn, nhận mã xác nhận.</p></article>
+      <article class="step reveal"><div class="n">4</div><h3>Nhận phòng & nghỉ dưỡng</h3><p>Đến nơi, nhận chìa khóa và tận hưởng kỳ nghỉ của bạn.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="danh-gia" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Đánh giá mẫu</div>
+      <h2>Khách đã ở nói gì (nội dung demo)</h2>
+    </div>
+    <div class="reviews">
+      <article class="review reveal"><div class="stars">★★★★★</div><p>Phòng sạch, view đồi buổi sáng đẹp không tưởng. Bữa sáng ngon, chủ nhà nhiệt tình chỉ chỗ đi chơi.</p><div class="who"><span class="avatar">M</span><span><b>Bạn Mai (demo)</b><small>Khách phòng đôi mẫu</small></span></div></article>
+      <article class="review reveal"><div class="stars">★★★★★</div><p>Đi cùng gia đình 5 người rất thoải mái, sân vườn rộng cho bé chơi. Tối đốt lửa trại vui lắm.</p><div class="who"><span class="avatar">H</span><span><b>Anh Hùng (demo)</b><small>Khách gia đình mẫu</small></span></div></article>
+      <article class="review reveal"><div class="stars">★★★★☆</div><p>Không gian yên tĩnh đúng chất nghỉ dưỡng. Đường vào hơi dốc nhưng có xe đưa đón nên không sao.</p><div class="who"><span class="avatar">T</span><span><b>Bạn Trang (demo)</b><small>Khách view đẹp mẫu</small></span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="lien-he" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:1.6rem">
+        <div class="kicker">Câu hỏi thường gặp</div>
+        <h2>Giải đáp nhanh</h2>
+      </div>
+      <div class="faq-item reveal"><button class="faq-q">Giờ nhận và trả phòng thế nào?<span class="plus">+</span></button><div class="faq-a"><p>Nhận phòng từ 14:00, trả phòng trước 12:00. Nhận sớm/trả muộn tùy tình trạng phòng, vui lòng nhắn trước để được hỗ trợ.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Chính sách hủy phòng ra sao?<span class="plus">+</span></button><div class="faq-a"><p>Hủy trước 7 ngày được hoàn 100% cọc, trước 3 ngày hoàn 50%. Đổi ngày miễn phí một lần nếu còn phòng trống.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Có chỗ đậu xe và đưa đón không?<span class="plus">+</span></button><div class="faq-a"><p>Có bãi đậu xe trong khuôn viên. Xe đưa đón từ trung tâm thị trấn đặt trước ít nhất 1 ngày.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Có được mang thú cưng không?<span class="plus">+</span></button><div class="faq-a"><p>Một số phòng vườn cho phép thú cưng nhỏ, vui lòng báo trước khi đặt để chúng tôi chuẩn bị.</p></div></div>
+    </div>
+    <form class="form-card reveal" id="leadForm" novalidate>
+      <h3>Đặt phòng / hỏi thêm 🌿</h3>
+      <p>Để lại thông tin, chúng tôi xác nhận phòng trống sớm nhất. (Form demo — không gửi dữ liệu thật.)</p>
+      <div class="field"><label for="f-name">Họ và tên *</label><input id="f-name" required placeholder="Ví dụ: Nguyễn Văn A"></div>
+      <div class="field"><label for="f-phone">Số điện thoại / Zalo *</label><input id="f-phone" required inputmode="tel" placeholder="09xx xxx xxx"></div>
+      <div class="field"><label for="f-room">Phòng quan tâm</label>
+        <select id="f-room"><option>Chưa chọn — nhờ tư vấn</option><option>Phòng Đồi Mây (đôi)</option><option>Phòng Vườn Sương (đôi)</option><option>Nhà Gia Đình Hoa Ban</option><option>Bungalow Hoàng Hôn</option><option>Phòng Gác Mái View Thung Lũng</option><option>Villa Nhóm Bạn Đồi Thông</option></select></div>
+      <div class="field"><label for="f-msg">Ghi chú</label><textarea id="f-msg" rows="3" placeholder="Ngày dự kiến, số khách, yêu cầu đặc biệt…"></textarea></div>
+      <button class="btn btn-terra" type="submit">Gửi yêu cầu đặt phòng</button>
+      <div class="form-ok" id="formOk">✅ Đã ghi nhận (demo)!</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Nhà Trên Đồi Homestay</b> — Mẫu demo trưng bày<br>Thương hiệu, phòng và giá trên trang là hư cấu.</div>
+    <div>Hotline demo: 0900 000 000<br>Email demo: hello@example.com</div>
+    <div>* Giá mẫu, chỉ để minh họa bố cục.<br>Ảnh: Unsplash (nguồn miễn phí).<br>© 2026 Mẫu demo website.</div>
+  </div>
+</footer>
+
+<div class="float-contact">
+  <a class="fc-call" href="tel:0900000000" aria-label="Gọi điện (demo)">📞</a>
+  <a class="fc-zalo" href="#" onclick="return demoLink('Zalo')" aria-label="Zalo (demo)">Zalo</a>
+  <a class="fc-fb" href="#" onclick="return demoLink('Facebook')" aria-label="Facebook (demo)">f</a>
+</div>
+
+<script>
+const rooms=[
+ {img:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=80&auto=format&fit=crop',cat:'doi',badge:'Phòng đôi',name:'Phòng Đồi Mây',desc:'Phòng đôi ấm cúng, ban công riêng nhìn ra đồi, giường king và góc đọc sách.',amen:['Giường king','Ban công','Bữa sáng','Wifi'],price:650000,sky:['#a8d8c8','#2e8b7a'],hill:'#0d5c55',roof:'#e07856'},
+ {img:'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=80&auto=format&fit=crop',cat:'doi',badge:'Phòng đôi',name:'Phòng Vườn Sương',desc:'Nằm giữa vườn hoa, cửa sổ lớn đón nắng sớm, bồn tắm nhìn ra vườn.',amen:['Giường queen','Bồn tắm','Vườn hoa','Wifi'],price:790000,sky:['#f6d9c8','#e8a37c'],hill:'#7a5a3b',roof:'#0d5c55'},
+ {img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=80&auto=format&fit=crop',cat:'gia-dinh',badge:'Gia đình',name:'Nhà Gia Đình Hoa Ban',desc:'Nhà nguyên căn 2 phòng ngủ, bếp riêng và sân chơi cho bé.',amen:['4–6 khách','Bếp riêng','Sân chơi','Đậu xe'],price:1450000,sky:['#cfe4ff','#6bb3d9'],hill:'#1a7268',roof:'#c95f3f'},
+ {img:'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1600&q=80&auto=format&fit=crop',cat:'view-dep',badge:'View đẹp',name:'Bungalow Hoàng Hôn',desc:'Bungalow gỗ trên sườn đồi, hiên rộng ngắm hoàng hôn, giường nhìn thẳng ra thung lũng.',amen:['View hoàng hôn','Giường king','Lửa trại','Bữa sáng'],price:980000,sky:['#ffd9a8','#e07856'],hill:'#5f3a4a',roof:'#08332f'},
+ {img:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1600&q=80&auto=format&fit=crop',cat:'view-dep',badge:'View đẹp',name:'Phòng Gác Mái Thung Lũng',desc:'Gác mái lãng mạn với cửa sổ trời ngắm sao, phù hợp cặp đôi thích yên tĩnh.',amen:['Cửa sổ trời','Giường đôi','Trà chiều','Wifi'],price:720000,sky:['#3a4a7a','#7a6bb3'],hill:'#21312e',roof:'#e6c877'},
+ {img:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1600&q=80&auto=format&fit=crop',cat:'gia-dinh',badge:'Nhóm bạn',name:'Villa Đồi Thông',desc:'Villa 3 phòng ngủ cho nhóm bạn, phòng khách lớn, BBQ ngoài trời.',amen:['6–10 khách','BBQ','Karaoke','Đậu xe'],price:2400000,sky:['#d9ecd2','#5da85f'],hill:'#0d5c55',roof:'#8a5a3b'}
+];
+function art(r){return `<img loading="lazy" src="${r.img}" alt="${r.name} (ảnh mẫu Unsplash)" style="width:100%;height:100%;object-fit:cover">`}
+const fmt=n=>n.toLocaleString('vi-VN')+'đ';
+const grid=document.getElementById('roomGrid');
+grid.innerHTML=rooms.map(r=>`<article class="room" data-cat="${r.cat}">
+ <div class="room-art">${art(r)}<span class="badge">${r.badge}</span></div>
+ <div class="room-body"><h3>${r.name}</h3><p class="desc">${r.desc}</p>
+ <div class="amenities">${r.amen.map(a=>`<span>${a}</span>`).join('')}</div>
+ <div class="room-foot"><div class="price"><b>${fmt(r.price)}</b><small>/đêm · giá mẫu*</small></div>
+ <button type="button" onclick="pickRoom('${r.name}')">Đặt phòng</button></div></div></article>`).join('');
+function pickRoom(name){
+ const sel=document.getElementById('f-room');
+ [...sel.options].forEach(o=>{if(o.text.startsWith(name))sel.value=o.value||o.text});
+ sel.selectedIndex=[...sel.options].findIndex(o=>o.text.startsWith(name));
+ document.getElementById('lien-he').scrollIntoView({behavior:'smooth'});
+ setTimeout(()=>document.getElementById('f-name').focus({preventScroll:true}),700);
+}
+document.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{
+ document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+ chip.classList.add('active');
+ const f=chip.dataset.filter;let visible=0;
+ document.querySelectorAll('#roomGrid .room').forEach(card=>{
+   const show=f==='all'||card.dataset.cat===f;
+   card.classList.toggle('hide',!show); if(show)visible++;
+ });
+ document.getElementById('emptyNote').style.display=visible?'none':'block';
+}));
+const today=new Date(),fmtDate=d=>d.toISOString().slice(0,10);
+const ci=document.getElementById('checkin'),co=document.getElementById('checkout');
+ci.min=fmtDate(today);ci.value=fmtDate(new Date(today.getTime()+7*864e5));
+co.min=fmtDate(new Date(today.getTime()+864e5));co.value=fmtDate(new Date(today.getTime()+9*864e5));
+ci.addEventListener('change',()=>{
+ const next=new Date(new Date(ci.value).getTime()+864e5);
+ co.min=fmtDate(next);
+ if(new Date(co.value)<=new Date(ci.value))co.value=fmtDate(next);
+});
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const nights=Math.round((new Date(co.value)-new Date(ci.value))/864e5);
+ const guests=document.getElementById('guests').value;
+ const res=document.getElementById('bookingResult');
+ if(!ci.value||!co.value||nights<1){res.textContent='⚠️ Vui lòng chọn ngày trả phòng sau ngày nhận phòng.';res.style.display='block';return}
+ const cheapest=Math.min(...rooms.map(r=>r.price));
+ res.innerHTML=`✅ <b>Demo:</b> còn phòng cho ${guests} khách, ${nights} đêm (${ci.value.split('-').reverse().join('/')} → ${co.value.split('-').reverse().join('/')}). Giá mẫu từ <b>${fmt(cheapest*nights)}</b> cho ${nights} đêm. <a href="#phong" style="text-decoration:underline;font-weight:800">Xem phòng ↓</a>`;
+ res.style.display='block';
+});
+const menu=document.getElementById('menu');
+document.getElementById('burger').addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+document.querySelectorAll('.faq-item').forEach(item=>{
+ const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+ q.addEventListener('click',()=>{
+   const open=item.classList.contains('open');
+   document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0'});
+   if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+ });
+});
+document.getElementById('leadForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('f-name').value.trim();
+ const phone=document.getElementById('f-phone').value.trim();
+ if(!name||phone.replace(/\D/g,'').length<9){alert('Vui lòng nhập họ tên và số điện thoại hợp lệ (demo).');return}
+ const room=document.getElementById('f-room').selectedOptions[0].text;
+ const ok=document.getElementById('formOk');
+ ok.textContent=`✅ Cảm ơn ${name}! Yêu cầu demo (${room}) đã ghi nhận — Nhà Trên Đồi (mẫu) sẽ liên hệ số ${phone} để xác nhận phòng trống. (Chưa có dữ liệu thật nào được gửi.)`;
+ ok.style.display='block'; ok.scrollIntoView({behavior:'smooth',block:'center'});
+ e.target.querySelectorAll('input,textarea').forEach(i=>i.value='');
+});
+function demoLink(n){alert('Nút '+n+' demo — khi triển khai thật sẽ gắn link '+n+' của homestay.');return false}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
