@@ -6,6 +6,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%23b2823f%22/></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PULSE Studio — Mẫu demo website phòng gym / yoga</title>
+<meta property="og:title" content="PULSE Studio — Mẫu demo">
+<meta property="og:description" content="Mẫu demo website gym/yoga: giá công khai, lịch lớp, đăng ký tập thử.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0e0a">
 <meta name="description" content="Mẫu demo website phòng gym và yoga. Thương hiệu hư cấu, nội dung minh họa.">
 <style>
 :root{
@@ -238,6 +242,26 @@ footer{background:#080a06;border-top:1px solid var(--line);color:var(--mut);padd
 .slider-ctrl{display:flex;gap:.6rem;justify-content:center;margin-top:1rem}
 .slider-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#ddd);background:#fff;font-size:1.1rem;cursor:pointer}
 :root{--cond:'Barlow Condensed','Arial Narrow',sans-serif;--sans:'Barlow',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;}
+
+/* v3 competitor lessons */
+.mobile-cta{display:none}
+.offer-strip{border-radius:20px;padding:1.6rem 1.8rem;display:flex;justify-content:space-between;gap:1.4rem;align-items:center;flex-wrap:wrap;margin-bottom:2.6rem}
+.offer-strip h3{font-size:1.35rem;margin-bottom:.3rem}
+.offer-strip p{opacity:.85;max-width:42rem}
+.steps-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.6rem}
+.steps-strip>div{border-radius:18px;padding:1.4rem}
+.steps-strip b{display:block;font-size:1.05rem;margin-bottom:.35rem}
+@media(max-width:700px){
+ .steps-strip{grid-template-columns:1fr}
+ .floats{display:none}
+ body{padding-bottom:72px}
+ .mobile-cta{display:grid;grid-template-columns:1fr 1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:80;
+   background:rgba(20,20,20,.94);backdrop-filter:blur(10px);padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));gap:.55rem}
+ .mobile-cta a,.mobile-cta button{min-height:48px;border-radius:12px;display:grid;place-items:center;font-weight:800;border:0;cursor:pointer;font-size:.92rem}
+ .mobile-cta .mc-call{background:#2fbf71;color:#fff}
+ .mobile-cta .mc-zalo{background:#0068ff;color:#fff}
+ .mobile-cta .mc-book{background:#fff;color:#141414}
+}
 </style>
 </head>
 <body>
@@ -307,7 +331,7 @@ footer{background:#080a06;border-top:1px solid var(--line);color:var(--mut);padd
       <div class="sec-head center reveal">
         <span class="kicker">Bảng giá minh họa</span>
         <h2>Gói tập <span class="lime">linh hoạt</span></h2>
-        <p>Giá mẫu cho bản demo. Chuyển đổi tháng/năm để xem cách hiển thị ưu đãi gói dài hạn.</p>
+        <p>Giá mẫu cho bản demo, công khai ngay tại đây — không cần để lại số điện thoại mới biết giá. Chuyển đổi tháng/năm để xem ưu đãi gói dài hạn.</p>
       </div>
       <div style="text-align:center" class="reveal">
         <div class="toggle">
@@ -348,6 +372,11 @@ footer{background:#080a06;border-top:1px solid var(--line);color:var(--mut);padd
         <h2>Giữ chỗ <span class="lime">buổi đầu tiên</span></h2>
         <p>Form demo chạy hoàn toàn trên trình duyệt, không gửi dữ liệu đi đâu.</p>
       </div>
+      <div class="steps-strip reveal">
+        <div style="background:var(--card);border:1px solid var(--line)"><b>Bước 1 · Đo &amp; tư vấn</b>Đo chỉ số cơ thể, hỏi mục tiêu và tình trạng sức khỏe trước khi tập.</div>
+        <div style="background:var(--card);border:1px solid var(--line)"><b>Bước 2 · Tập thử có hướng dẫn</b>Một buổi lớp hoặc gym tự do, HLV chỉnh kỹ thuật cơ bản, không ép mua gói.</div>
+        <div style="background:var(--card);border:1px solid var(--line)"><b>Bước 3 · Chọn gói minh bạch</b>Giá công khai ngay trên web, điều kiện bảo lưu/chuyển nhượng ghi rõ trước khi ký.</div>
+      </div>
       <div class="book-grid">
         <aside class="book-side reveal">
           <h3>Buổi tập thử của bạn</h3>
@@ -368,7 +397,7 @@ footer{background:#080a06;border-top:1px solid var(--line);color:var(--mut);padd
             <div class="field"><label for="phone">Số điện thoại</label><input id="phone" placeholder="09xx xxx xxx" inputmode="tel" autocomplete="tel"></div>
           </div>
           <div class="field"><label for="note">Mục tiêu tập luyện (không bắt buộc)</label><textarea id="note" rows="2" placeholder="Ví dụ: tăng sức bền, giảm đau lưng do ngồi nhiều..."></textarea></div>
-          <p class="err" id="formErr"></p>
+          <p class="err" id="formErr" role="alert" tabindex="-1"></p>
           <button class="btn" type="submit" style="width:100%;justify-content:center">Xác nhận đăng ký demo</button>
         </form>
       </div>
@@ -436,6 +465,11 @@ footer{background:#080a06;border-top:1px solid var(--line);color:var(--mut);padd
   </div>
 </footer>
 
+<nav class="mobile-cta" aria-label="Liên hệ nhanh">
+  <button class="mc-call" data-toast="Nút gọi demo — khi bán thật sẽ gắn số hotline.">Gọi ngay</button>
+  <button class="mc-zalo" data-toast="Nút Zalo demo — khi bán thật sẽ gắn link Zalo OA.">Zalo</button>
+  <a class="mc-book" href="#dat-lich">Tập thử miễn phí</a>
+</nav>
 <div class="floats">
   <button class="f-call" data-toast="Nút gọi demo — khi bán thật sẽ gắn số hotline của phòng tập.">GỌI</button>
   <button class="f-zalo" data-toast="Nút Zalo demo — khi bán thật sẽ gắn link Zalo OA của phòng tập.">Zalo</button>
@@ -565,7 +599,7 @@ $('#bookForm').onsubmit=e=>{e.preventDefault();
   else if(name.length<2)msg='Vui lòng nhập họ tên.';
   else if(phone.length<9||phone.length>11)msg='Số điện thoại chưa đúng định dạng.';
   err.textContent=msg;err.style.display=msg?'block':'none';
-  if(msg)return;
+  if(msg){err.focus();return;}
   $('#modalText').innerHTML=`Cảm ơn <b>${name}</b>! Buổi tập thử demo: <b>${CLS[chosenSvc].n}</b> lúc <b>${chosenTime}</b>, ${days[chosenDate].toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'})}.<br>Đây là bản demo nên chưa có chỗ thật được giữ.`;
   $('#modal').classList.add('on');
 };
