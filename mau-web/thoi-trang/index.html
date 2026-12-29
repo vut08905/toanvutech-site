@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MÂY ATELIER — Mẫu website shop thời trang demo</title>
+<meta name="description" content="Mẫu demo website bán hàng thời trang, thương hiệu hư cấu, giao diện tương tác không backend.">
+<style>
+:root{
+  --ink:#15130f;--paper:#f4efe6;--cream:#fffaf0;--blue:#2447d6;--orange:#ff5a1f;--lime:#d9f36a;
+  --muted:#6f6a60;--line:#d8d0c1;--shadow:0 24px 60px rgba(21,19,15,.16);--radius:24px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-system,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}img,svg{display:block;max-width:100%}
+.wrap{width:min(1320px,calc(100% - 40px));margin-inline:auto}.demo-note{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.02em}
+.demo-note .wrap{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:16px}.demo-note b{color:var(--lime)}
+header{position:sticky;top:0;z-index:50;background:rgba(244,239,230,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:950;letter-spacing:-.06em;font-size:31px;line-height:.9}.brand span{color:var(--blue)}
+.brand small{display:block;font-size:10px;letter-spacing:.28em;margin-top:5px;color:var(--muted);font-weight:800}
+.menu{display:flex;gap:28px;font-weight:750;font-size:15px}.menu a{position:relative;padding:8px 0}.menu a:after{content:"";position:absolute;left:0;bottom:2px;width:0;height:3px;background:var(--orange);transition:.25s}.menu a:hover:after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:10px}.icon-btn,.cart-btn{border:1px solid var(--ink);background:transparent;border-radius:999px;min-height:44px;padding:0 16px;font-weight:850}.cart-btn{background:var(--ink);color:#fff}.cart-count{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:50%;background:var(--lime);color:var(--ink);margin-left:6px;padding:0 5px}
+.hamburger{display:none;width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;background:transparent;font-size:21px}
+.hero{position:relative;padding:54px 0 42px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:stretch}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:900}.eyebrow:before{content:"";width:34px;height:3px;background:var(--orange)}
+h1{font-size:clamp(54px,7.2vw,108px);line-height:.88;letter-spacing:-.075em;margin:20px 0 24px;text-transform:uppercase}h1 em{font-family:Georgia,serif;font-weight:400;text-transform:none;letter-spacing:-.05em;color:var(--blue)}
+.lead{font-size:19px;color:#454139;max-width:610px}.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}.btn{border:1px solid var(--ink);border-radius:999px;padding:14px 22px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s;background:transparent}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.13)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.dark{background:var(--ink);color:#fff}.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:650px}.point{border-top:2px solid var(--ink);padding-top:10px;font-size:14px}.point b{display:block;font-size:16px}
+.hero-art{position:relative;min-height:620px;border-radius:34px;overflow:hidden;background:linear-gradient(145deg,#dbe4ff,#f8d7c4 55%,#f4efe6);box-shadow:var(--shadow)}
+.hero-art svg{width:100%;height:100%;position:absolute;inset:0}.hero-card{position:absolute;left:24px;bottom:24px;right:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:rgba(255,250,240,.92);border:1px solid rgba(21,19,15,.14);border-radius:20px;padding:16px 18px;backdrop-filter:blur(10px)}
+.hero-card b{font-size:18px}.hero-card span{display:block;color:var(--muted);font-size:14px}.price{font-size:22px;font-weight:950;white-space:nowrap}.sale-badge{position:absolute;top:24px;right:24px;background:var(--lime);border:1px solid var(--ink);border-radius:999px;padding:9px 14px;font-weight:950;transform:rotate(4deg)}
+.marquee{background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;padding:13px 0;font-weight:950;letter-spacing:.08em;text-transform:uppercase}.marquee-track{display:inline-block;animation:marquee 24s linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:78px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}.section-head h2{font-size:clamp(36px,4.5vw,62px);line-height:.95;letter-spacing:-.055em;margin:10px 0 0}.section-head p{max-width:480px;color:var(--muted);margin:0}
+.cat-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}.cat-card{min-height:250px;border-radius:28px;padding:24px;position:relative;overflow:hidden;border:1px solid rgba(21,19,15,.12);text-align:left;transition:.25s}.cat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.cat-card:nth-child(1){background:#dbe4ff}.cat-card:nth-child(2){background:#ffd9c7}.cat-card:nth-child(3){background:#e7f3b8}.cat-card h3{font-size:32px;line-height:1;margin:0 0 8px;letter-spacing:-.04em}.cat-card p{max-width:260px;color:#4d493f}.cat-card .arrow{position:absolute;right:22px;bottom:20px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px}.cat-shape{position:absolute;right:-35px;top:-45px;width:190px;height:190px;border-radius:50%;border:34px solid rgba(255,255,255,.45)}
+.shop-layout{display:grid;grid-template-columns:270px 1fr;gap:30px;align-items:start}.filters{position:sticky;top:104px;background:var(--cream);border:1px solid var(--line);border-radius:26px;padding:22px}.filters h3{margin:0 0 16px;font-size:20px}.filter-group{margin:20px 0}.filter-group label{display:block;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;margin-bottom:9px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #c9c0ae;background:#fff;border-radius:999px;padding:8px 12px;font-weight:750}.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.field{width:100%;border:1px solid #c9c0ae;background:#fff;border-radius:14px;padding:12px 13px;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,71,214,.14)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.toolbar p{margin:0;color:var(--muted)}.toolbar select{width:220px}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.product{background:var(--cream);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.25s}.product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.product:nth-child(3n+2){transform:translateY(18px)}.product:nth-child(3n+2):hover{transform:translateY(12px)}
+.product-media{position:relative;aspect-ratio:4/4.7;overflow:hidden}.product-media svg{width:100%;height:100%}.badge{position:absolute;top:14px;left:14px;background:#fff;border:1px solid var(--ink);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.wish{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(21,19,15,.2);background:rgba(255,255,255,.92);font-size:19px}.wish.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+.product-body{padding:18px}.product-cat{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);font-weight:900}.product h3{font-size:20px;line-height:1.2;margin:6px 0 8px;letter-spacing:-.02em}.rating{color:#8a5a00;font-weight:800;font-size:14px}.product-price{display:flex;align-items:baseline;gap:9px;margin:12px 0}.product-price b{font-size:20px}.product-price s{color:var(--muted)}.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.small-btn{border-radius:999px;padding:11px 10px;font-weight:900;border:1px solid var(--ink);background:#fff}.small-btn.add{background:var(--ink);color:#fff}.empty{grid-column:1/-1;text-align:center;padding:54px 20px;border:1px dashed #b9ae99;border-radius:24px;color:var(--muted)}
+.promo{background:var(--ink);color:#fff;border-radius:38px;padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;overflow:hidden;position:relative}.promo:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--blue);right:-150px;top:-190px;opacity:.85}.promo>*{position:relative;z-index:1}.promo h2{font-size:clamp(38px,5vw,68px);line-height:.95;letter-spacing:-.055em;margin:12px 0}.promo p{color:#d8d2c7;max-width:620px}.coupon{background:#fff;color:var(--ink);border-radius:26px;padding:24px}.coupon-code{display:flex;justify-content:space-between;align-items:center;gap:14px;border:2px dashed var(--blue);border-radius:18px;padding:16px;margin:16px 0}.coupon-code b{font-size:28px;letter-spacing:.08em}
+.lookbook{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.look{min-height:330px;border-radius:26px;padding:22px;display:flex;align-items:end;color:#fff;position:relative;overflow:hidden}.look:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.55),transparent 28%),linear-gradient(160deg,transparent,rgba(0,0,0,.48))}.look:nth-child(1){background:linear-gradient(145deg,#2447d6,#7ea0ff)}.look:nth-child(2){background:linear-gradient(145deg,#ff5a1f,#ffb199)}.look:nth-child(3){background:linear-gradient(145deg,#34451f,#a8c66c)}.look:nth-child(4){background:linear-gradient(145deg,#5b2a86,#d6a6ff)}.look div{position:relative}.look h3{font-size:28px;margin:0}.look p{margin:5px 0 0;color:rgba(255,255,255,.86)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.review{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px}.review .stars{color:#e58a00;letter-spacing:.12em}.review p{font-size:17px}.review footer{display:flex;align-items:center;gap:12px;margin-top:20px}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:950;color:#fff;background:var(--blue)}.review small{color:var(--muted);display:block}
+.policy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.policy{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:22px}.policy .ico{font-size:30px}.policy h3{margin:12px 0 6px}.policy p{color:var(--muted);margin:0}
+.newsletter{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:#dbe4ff;border-radius:36px;padding:44px}.newsletter h2{font-size:clamp(34px,4vw,54px);line-height:1;letter-spacing:-.05em;margin:0 0 12px}.form-row{display:flex;gap:10px}.form-row .field{flex:1}.form-msg{font-weight:800;margin-top:12px;min-height:24px}
+footer.site{background:var(--ink);color:#fff;padding:56px 0 28px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}.footer-grid p,.footer-grid a{color:#cfc9bd}.footer-grid a{display:block;margin:8px 0}.copyright{border-top:1px solid #3a372f;margin-top:38px;padding-top:20px;color:#aaa397;font-size:14px}
+.floating{position:fixed;right:18px;bottom:18px;z-index:60;display:grid;gap:9px}.float-btn{border:0;border-radius:999px;padding:12px 16px;font-weight:950;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.22)}.float-btn.call{background:var(--orange)}.float-btn.zalo{background:#0068ff}.float-btn.fb{background:#1877f2}
+.overlay{position:fixed;inset:0;background:rgba(21,19,15,.55);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:.25s}.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(480px,100%);background:#fffaf0;z-index:90;transform:translateX(105%);transition:.32s;display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.2)}.drawer.open{transform:none}.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line)}.drawer-head h2{margin:0;font-size:28px;letter-spacing:-.04em}.close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px}.drawer-body{overflow:auto;padding:20px 22px;flex:1}.drawer-foot{border-top:1px solid var(--line);padding:20px 22px;background:#fff}
+.cart-item{display:grid;grid-template-columns:76px 1fr auto;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}.cart-thumb{width:76px;height:92px;border-radius:16px;overflow:hidden}.cart-thumb svg{width:100%;height:100%}.cart-item h4{margin:0 0 4px}.cart-item small{color:var(--muted)}.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:4px 8px;margin-top:9px}.qty button{border:0;background:transparent;font-size:18px;font-weight:900}.remove{border:0;background:transparent;color:#b42318;font-weight:800;padding:0;margin-top:8px}
+.summary-row{display:flex;justify-content:space-between;margin:8px 0;color:#4d493f}.summary-row.total{font-size:20px;font-weight:950;color:var(--ink);border-top:1px solid var(--line);padding-top:12px}.promo-row{display:flex;gap:8px;margin:14px 0}.promo-row input{flex:1}
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:18px;pointer-events:none}.modal-card{width:min(920px,100%);max-height:92dvh;overflow:auto;background:#fffaf0;border-radius:32px;box-shadow:var(--shadow);transform:translateY(24px) scale(.98);opacity:0;transition:.25s;pointer-events:none}.modal.open{pointer-events:auto}.modal.open .modal-card{transform:none;opacity:1;pointer-events:auto}.detail-grid{display:grid;grid-template-columns:1fr 1fr}.detail-media{min-height:560px}.detail-media svg{width:100%;height:100%}.detail-body{padding:34px;position:relative}.detail-body h2{font-size:42px;line-height:1;letter-spacing:-.05em;margin:8px 40px 12px 0}.option-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.option{border:1px solid #c9c0ae;background:#fff;border-radius:999px;padding:9px 14px;font-weight:850}.option.active{background:var(--blue);color:#fff;border-color:var(--blue)}.detail-close{position:absolute;top:18px;right:18px}
+.checkout-form{display:grid;gap:10px;margin-top:16px}.success{text-align:center;padding:34px 10px}.success .tick{width:76px;height:76px;border-radius:50%;background:#dff5c8;display:grid;place-items:center;font-size:38px;margin:0 auto 16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:120;background:var(--ink);color:#fff;border-radius:999px;padding:13px 19px;font-weight:850;box-shadow:var(--shadow);transition:.3s;max-width:calc(100% - 32px);text-align:center}.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:1020px){.menu{display:none;position:absolute;top:76px;left:20px;right:20px;background:#fffaf0;border:1px solid var(--line);border-radius:22px;padding:18px;flex-direction:column;box-shadow:var(--shadow)}.menu.open{display:flex}.hamburger{display:block}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:520px}.cat-grid,.lookbook,.policy-grid{grid-template-columns:repeat(2,1fr)}.shop-layout{grid-template-columns:1fr}.filters{position:static}.product-grid{grid-template-columns:repeat(3,1fr)}.promo,.newsletter{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.wrap{width:calc(100% - 28px)}.demo-note .wrap{justify-content:center;text-align:center}.demo-note span:last-child{display:none}.nav{min-height:68px}.brand{font-size:25px}.icon-btn{display:none}.cart-btn{padding:0 12px}.hero{padding-top:34px}h1{font-size:55px}.lead{font-size:17px}.hero-points{grid-template-columns:1fr 1fr 1fr;gap:8px}.point{font-size:12px}.point b{font-size:14px}.hero-art{min-height:470px;border-radius:26px}.hero-card{left:14px;right:14px;bottom:14px;padding:13px}.hero-card b{font-size:16px}.price{font-size:18px}section{padding:56px 0}.section-head{display:block}.section-head p{margin-top:12px}.cat-grid,.reviews,.policy-grid{grid-template-columns:1fr}.cat-card{min-height:205px}.toolbar{align-items:stretch;flex-direction:column}.toolbar select{width:100%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product:nth-child(3n+2){transform:none}.product-body{padding:13px}.product h3{font-size:16px}.product-price b{font-size:17px}.product-actions{grid-template-columns:1fr}.small-btn{padding:10px 6px}.promo{padding:30px 22px;border-radius:28px}.lookbook{grid-template-columns:1fr 1fr}.look{min-height:240px;padding:17px}.look h3{font-size:22px}.newsletter{padding:30px 22px}.form-row{flex-direction:column}.footer-grid{grid-template-columns:1fr}.floating{right:12px;bottom:12px}.float-btn{padding:10px 13px;font-size:14px}.detail-grid{grid-template-columns:1fr}.detail-media{min-height:360px}.detail-body{padding:24px}.detail-body h2{font-size:34px}.modal{padding:10px}.drawer{width:100%}}
+@media(max-width:420px){.product-grid{grid-template-columns:1fr 1fr}.hero-points{grid-template-columns:1fr}.lookbook{grid-template-columns:1fr}.brand small{display:none}}
+
+/* Real-photo revision + UI/UX checklist */
+img.photo-cover,.product-media img,.detail-media img,.cart-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.product-media,.detail-media,.cart-thumb{background:#e9e2d6}
+.product-media img{transition:transform .35s ease}.product:hover .product-media img{transform:scale(1.035)}
+button,a,input,select,summary{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1b6ac9;outline-offset:3px}
+.small-btn,.chip,.option,.float-btn,.hamburger,.close{min-height:44px}
+.qty button{min-width:44px;min-height:44px}
+.photo-credits{margin:22px 0 4px;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:16px;font-size:14px;line-height:1.55}
+.photo-credits summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.photo-credits ul{columns:2;column-gap:28px;margin:10px 0 0;padding-left:18px}.photo-credits a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.cat-photo,.room-photo,.look-photo,.material-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.photo-credits ul{columns:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.hero-art>img.photo-cover{position:absolute;inset:0}.hero-card{z-index:2}.sale-badge{z-index:2}
+.cat-card{display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink)}.cat-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 28%,rgba(255,250,240,.94) 78%);z-index:1}.cat-card>*{position:relative;z-index:2}.cat-card .cat-shape{display:none}.cat-card h3,.cat-card p{max-width:88%}.cat-card p{margin:0 0 4px}
+.look>div{z-index:2}.look:before{z-index:1}
+.policy .ico{font-family:Georgia,serif;font-size:22px;font-weight:700;color:var(--blue)}
+
+
+.cat-card>img.cat-photo,.room-card>img.room-photo,.material>img.material-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.material>img.material-photo{height:165px}
+</style>
+</head>
+<body>
+<div class="demo-note"><div class="wrap"><span><b>MẪU DEMO</b> · Thương hiệu hư cấu, không bán hàng thật</span><span>Miễn phí vận chuyển demo cho đơn từ 499.000đ</span></div></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">MÂY<span>.</span><small>ATELIER DEMO</small></a>
+    <nav class="menu" id="menu" aria-label="Điều hướng chính">
+      <a href="#danh-muc">Danh mục</a><a href="#san-pham">Sản phẩm</a><a href="#uu-dai">Ưu đãi</a><a href="#danh-gia">Đánh giá</a><a href="#chinh-sach">Chính sách</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-scroll="#san-pham">Tìm kiếm</button>
+      <button class="cart-btn" id="openCart">Giỏ hàng <span class="cart-count" id="cartCount">0</span></button>
+      <button class="hamburger" id="hamburger" aria-label="Mở menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Bộ sưu tập demo 2026</span>
+        <h1>Mặc đẹp<br><em>theo cách</em><br>của riêng bạn</h1>
+        <p class="lead">Thiết kế tối giản, phom dáng dễ mặc và màu sắc nổi bật cho nhịp sống thành phố. Đây là mẫu trưng bày giao diện, toàn bộ sản phẩm và thương hiệu đều hư cấu.</p>
+        <div class="hero-ctas">
+          <a class="btn primary" href="#san-pham">Mua sắm ngay →</a>
+          <a class="btn" href="#danh-muc">Xem danh mục</a>
+        </div>
+        <div class="hero-points">
+          <div class="point"><b>Đổi size 15 ngày</b>Chính sách demo rõ ràng</div>
+          <div class="point"><b>Kiểm tra khi nhận</b>Trải nghiệm mua sắm an tâm</div>
+          <div class="point"><b>Tư vấn phối đồ</b>Qua Zalo hoặc Facebook</div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Ảnh người mẫu thời trang demo"><img class="photo-cover" src="https://burst.shopifycdn.com/photos/model-in-gold-fashion.jpg?width=1400&format=pjpg&exif=0&iptc=0" alt="Người mẫu thời trang mặc blazer vàng nghệ trên nền cam" loading="eager" decoding="async">
+        <div class="sale-badge">DEMO −30%</div>
+        <div class="hero-card"><div><b>Blazer vàng nghệ Editorial</b><span>Bộ sưu tập demo · Ảnh thật minh họa</span></div><div class="price">Từ 249.000đ</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">MẪU DEMO · THỜI TRANG THÀNH PHỐ · ĐỔI SIZE 15 NGÀY · KIỂM TRA KHI NHẬN · MẪU DEMO · THỜI TRANG THÀNH PHỐ · ĐỔI SIZE 15 NGÀY · KIỂM TRA KHI NHẬN ·&nbsp;</div></div>
+
+  <section id="danh-muc">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Danh mục</span><h2>Chọn phong cách<br>của bạn</h2></div><p>Bấm vào từng danh mục để lọc sản phẩm ngay bên dưới. Giao diện mẫu có thể thay tên, màu và hình ảnh theo thương hiệu thật của khách.</p></div>
+      <div class="cat-grid">
+        <button class="cat-card reveal" data-category-jump="ao"><img class="cat-photo" src="https://burst.shopifycdn.com/photos/woman-in-orange-zip-up-jacket.jpeg?width=900&format=pjpg&exif=0&iptc=0" alt="Người mẫu mặc áo khoác cam" loading="lazy" decoding="async"><h3>Áo & khoác</h3><p>Áo sơ mi, áo khoác nhẹ và lớp layer cho mọi ngày.</p><span class="arrow">↗</span></button>
+        <button class="cat-card reveal" data-category-jump="vay"><img class="cat-photo" src="https://burst.shopifycdn.com/photos/womens-fashion-woman-in-dress-in-vineyard.jpg?width=900&format=pjpg&exif=0&iptc=0" alt="Người mẫu mặc đầm hoa dài" loading="lazy" decoding="async"><h3>Váy & đầm</h3><p>Đường cắt mềm, dễ phối cùng giày bệt hoặc sneaker.</p><span class="arrow">↗</span></button>
+        <button class="cat-card reveal" data-category-jump="phu-kien"><img class="cat-photo" src="https://burst.shopifycdn.com/photos/red-purse-with-gold-chain.jpg?width=900&format=pjpg&exif=0&iptc=0" alt="Túi đeo chéo đỏ" loading="lazy" decoding="async"><h3>Phụ kiện</h3><p>Túi, mũ và điểm nhấn hoàn thiện bộ trang phục.</p><span class="arrow">↗</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="san-pham" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Sản phẩm demo</span><h2>Đang được<br>yêu thích</h2></div><p>Lọc theo danh mục, tìm kiếm, sắp xếp giá, xem chi tiết, chọn size và thêm vào giỏ. Mọi thao tác chạy trực tiếp trên trình duyệt.</p></div>
+      <div class="shop-layout">
+        <aside class="filters" aria-label="Bộ lọc sản phẩm">
+          <h3>Bộ lọc</h3>
+          <div class="filter-group"><label for="searchInput">Tìm sản phẩm</label><input class="field" id="searchInput" type="search" placeholder="Ví dụ: áo khoác, túi..."></div>
+          <div class="filter-group"><label>Danh mục</label><div class="chips" id="categoryChips"></div></div>
+          <div class="filter-group"><label for="priceFilter">Khoảng giá</label><select class="field" id="priceFilter"><option value="all">Tất cả mức giá</option><option value="under500">Dưới 500.000đ</option><option value="500to800">500.000đ – 800.000đ</option><option value="over800">Trên 800.000đ</option></select></div>
+          <button class="btn dark" id="resetFilters" style="width:100%">Xóa bộ lọc</button>
+        </aside>
+        <div>
+          <div class="toolbar"><p id="resultText"></p><select class="field" id="sortSelect" aria-label="Sắp xếp sản phẩm"><option value="featured">Sắp xếp: Nổi bật</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="rating">Đánh giá cao</option><option value="name">Tên A–Z</option></select></div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="uu-dai" style="padding-top:20px">
+    <div class="wrap"><div class="promo reveal">
+      <div><span class="eyebrow" style="color:var(--lime)">Khuyến mãi demo</span><h2>Giảm 15% cho đơn đầu tiên</h2><p>Áp dụng mã trong giỏ hàng để xem tổng tiền thay đổi. Đây là chương trình minh họa cho mẫu website, không phải ưu đãi thương mại thật.</p><a class="btn orange" href="#san-pham">Chọn sản phẩm</a></div>
+      <div class="coupon"><b>Mã ưu đãi mẫu</b><div class="coupon-code"><b>MAY15</b><button class="small-btn" id="copyCoupon">Sao chép</button></div><p style="color:var(--muted);margin:0">Giảm 15% tối đa 200.000đ trong giỏ demo. Miễn phí vận chuyển demo cho đơn sau giảm từ 499.000đ.</p></div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Lookbook</span><h2>Bốn cách phối<br>cho một tuần</h2></div><p>Khối nội dung cảm hứng giúp shop kể câu chuyện thương hiệu và dẫn khách về sản phẩm.</p></div>
+      <div class="lookbook">
+        <article class="look reveal"><img class="look-photo" src="https://burst.shopifycdn.com/photos/woman-shopping-for-clothes.jpg?width=900&format=pjpg&exif=0&iptc=0" alt="Khách chọn trang phục trên giá treo trong cửa hàng" loading="lazy" decoding="async"><div><h3>Đi làm nhẹ nhàng</h3><p>Sơ mi sáng màu + quần ống rộng</p></div></article>
+        <article class="look reveal"><img class="look-photo" src="https://burst.shopifycdn.com/photos/a-model-in-summer-fashion-with-grey-backdrop.jpg?width=900&format=pjpg&exif=0&iptc=0" alt="Người mẫu mặc áo kẻ và quần sáng màu" loading="lazy" decoding="async"><div><h3>Cuối tuần rực rỡ</h3><p>Đầm màu ấm + túi mini</p></div></article>
+        <article class="look reveal"><img class="look-photo" src="https://burst.shopifycdn.com/photos/metal-clothing-rack-with-warm-colored-clothing.jpg?width=900&format=pjpg&exif=0&iptc=0" alt="Giá treo quần áo nhiều màu ấm" loading="lazy" decoding="async"><div><h3>Dạo phố tối giản</h3><p>Áo khoác xanh + sneaker trắng</p></div></article>
+        <article class="look reveal"><img class="look-photo" src="https://burst.shopifycdn.com/photos/fashion-portrait.jpg?width=900&format=pjpg&exif=0&iptc=0" alt="Người mẫu mặc áo hai dây xanh và quần kẻ" loading="lazy" decoding="async"><div><h3>Buổi tối nổi bật</h3><p>Chân váy dài + phụ kiện ánh kim</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="danh-gia" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Đánh giá mẫu</span><h2>Khách hàng<br>nói gì?</h2></div><p>Nội dung đánh giá dưới đây là dữ liệu demo để trình bày bố cục, cần thay bằng đánh giá thật khi triển khai.</p></div>
+      <div class="reviews">
+        <article class="review reveal"><div class="stars">★★★★★</div><p>“Phom áo dễ mặc, màu ngoài đời gần với hình. Phần chọn size trên web rất dễ hiểu.”</p><footer><span class="avatar">L</span><div><b>Linh Anh</b><small>Khách hàng demo · Hà Nội</small></div></footer></article>
+        <article class="review reveal"><div class="stars">★★★★★</div><p>“Mình thích cách phối đồ trong lookbook. Đặt hàng nhanh và được tư vấn size qua Zalo.”</p><footer><span class="avatar" style="background:var(--orange)">M</span><div><b>Minh Châu</b><small>Khách hàng demo · Đà Nẵng</small></div></footer></article>
+        <article class="review reveal"><div class="stars">★★★★☆</div><p>“Chất vải thoáng, giao diện điện thoại rõ ràng. Mong shop có thêm màu trung tính.”</p><footer><span class="avatar" style="background:#5b2a86">H</span><div><b>Hoàng Yến</b><small>Khách hàng demo · TP.HCM</small></div></footer></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="chinh-sach" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Chính sách</span><h2>Mua sắm<br>không lo lắng</h2></div><p>Các chính sách mẫu được trình bày ngắn gọn, dễ tìm trên cả máy tính và điện thoại.</p></div>
+      <div class="policy-grid">
+        <article class="policy reveal"><div class="ico" aria-hidden="true">01</div><h3>Giao hàng</h3><p>Giao toàn quốc demo 2–5 ngày làm việc, có mã theo dõi đơn.</p></article>
+        <article class="policy reveal"><div class="ico" aria-hidden="true">02</div><h3>Đổi size</h3><p>Đổi size trong 15 ngày khi sản phẩm còn nguyên tem và chưa sử dụng.</p></article>
+        <article class="policy reveal"><div class="ico" aria-hidden="true">03</div><h3>Kiểm tra hàng</h3><p>Khách được kiểm tra ngoại quan trước khi thanh toán theo chính sách mẫu.</p></article>
+        <article class="policy reveal"><div class="ico" aria-hidden="true">04</div><h3>Hỗ trợ nhanh</h3><p>Tư vấn size và phối đồ qua điện thoại, Zalo hoặc Facebook.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap"><div class="newsletter reveal">
+      <div><h2>Nhận gợi ý phối đồ mỗi tuần</h2><p>Đăng ký demo để xem thông báo thành công. Form không gửi dữ liệu lên máy chủ.</p></div>
+      <form id="newsletterForm"><div class="form-row"><input class="field" type="email" required placeholder="Email của bạn" aria-label="Email"><button class="btn dark" type="submit">Đăng ký</button></div><div class="form-msg" id="newsletterMsg" aria-live="polite"></div></form>
+    </div></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="#top">MÂY<span>.</span></a><p>Mẫu website shop thời trang demo. Thương hiệu, sản phẩm, giá và đánh giá đều là nội dung hư cấu để trưng bày giao diện.</p></div>
+      <div><h3>Mua sắm</h3><a href="#danh-muc">Danh mục</a><a href="#san-pham">Sản phẩm</a><a href="#uu-dai">Khuyến mãi</a></div>
+      <div><h3>Hỗ trợ</h3><a href="#chinh-sach">Giao hàng</a><a href="#chinh-sach">Đổi trả</a><a href="#danh-gia">Đánh giá</a></div>
+      <div><h3>Liên hệ demo</h3><p>Hotline: 0900 000 000<br>Email: hello@example.com<br>Giờ hỗ trợ: 8:00–21:00</p></div>
+    </div>
+    <details class="photo-credits"><summary>Nguồn ảnh demo: Burst by Shopify (miễn phí thương mại), bấm để xem danh sách nhiếp ảnh gia</summary><p>Ảnh chỉ minh họa giao diện; sản phẩm, thương hiệu và giá là hư cấu. Nguồn từng ảnh:</p><ul><li><a href="https://www.shopify.com/stock-photos/photos/model-in-gold-fashion" target="_blank" rel="noopener">Shopify Photos</a></li><li><a href="https://www.shopify.com/stock-photos/photos/woman-in-orange-zip-up-jacket" target="_blank" rel="noopener">Jonas Svidras</a></li><li><a href="https://www.shopify.com/stock-photos/photos/womens-fashion-woman-in-dress-in-vineyard" target="_blank" rel="noopener">Brodie</a></li><li><a href="https://www.shopify.com/stock-photos/photos/red-purse-with-gold-chain" target="_blank" rel="noopener">Sarah Pflug</a></li><li><a href="https://www.shopify.com/stock-photos/photos/woman-shopping-for-clothes" target="_blank" rel="noopener">Matthew Henry</a></li><li><a href="https://www.shopify.com/stock-photos/photos/a-model-in-summer-fashion-with-grey-backdrop" target="_blank" rel="noopener">Sarah Pflug</a></li><li><a href="https://www.shopify.com/stock-photos/photos/metal-clothing-rack-with-warm-colored-clothing" target="_blank" rel="noopener">Tomáš Hustoles</a></li><li><a href="https://www.shopify.com/stock-photos/photos/fashion-portrait" target="_blank" rel="noopener">Shopify Photos</a></li><li><a href="https://www.shopify.com/stock-photos/photos/white-collar-shirts-on-rack-in-sun" target="_blank" rel="noopener">Low Rin</a></li><li><a href="https://www.shopify.com/stock-photos/photos/persons-torso-and-jeans-standing-on-a-balcony" target="_blank" rel="noopener">Avelino Calvar Martinez</a></li><li><a href="https://www.shopify.com/stock-photos/photos/woman-in-white-shirt-and-red-skirt-against-cloth-backdrop" target="_blank" rel="noopener">Samantha Hurley</a></li><li><a href="https://www.shopify.com/stock-photos/photos/black-and-white-sneakers-against-purple-and-white" target="_blank" rel="noopener">Sarah Pflug</a></li><li><a href="https://www.shopify.com/stock-photos/photos/tan-colored-hat-on-monochrome-background" target="_blank" rel="noopener">Thom Bradley</a></li><li><a href="https://www.shopify.com/stock-photos/photos/model-wearing-a-wooly-sweater-leans-against-a-railing" target="_blank" rel="noopener">Pegleess Barrios</a></li></ul></details><div class="copyright">© 2026 MÂY ATELIER — Mẫu demo. Không phải cửa hàng thật.</div>
+  </div>
+</footer>
+
+<div class="floating" aria-label="Liên hệ nhanh">
+  <button class="float-btn call" data-contact="Gọi điện">Gọi ngay</button>
+  <button class="float-btn zalo" data-contact="Zalo">Zalo</button>
+  <button class="float-btn fb" data-contact="Facebook">Facebook</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Giỏ hàng demo">
+  <div class="drawer-head"><h2>Giỏ hàng demo</h2><button class="close" data-close aria-label="Đóng giỏ hàng">×</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="detailModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Chi tiết sản phẩm demo"><div id="detailContent"></div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const products=[
+{id:1,name:'Áo khoác cam City',cat:'ao',catLabel:'Áo & khoác',price:649000,old:899000,rating:4.9,reviews:128,badge:'Bán chạy',type:'jacket',colors:['#dbe4ff','#2447d6','#ff5a1f'],desc:'Áo khoác khóa kéo màu cam nổi bật, phom dễ mặc cho ngày lạnh và di chuyển trong thành phố.',img:'https://burst.shopifycdn.com/photos/woman-in-orange-zip-up-jacket.jpeg?width=1000&format=pjpg&exif=0&iptc=0',alt:'Người mẫu mặc áo khoác khóa kéo màu cam',credit:'Jonas Svidras / Burst'},
+{id:2,name:'Đầm hoa dài Vườn Nắng',cat:'vay',catLabel:'Váy & đầm',price:729000,old:949000,rating:4.8,reviews:96,badge:'Mới',type:'dress',colors:['#ffe1d2','#ff5a1f','#15130f'],desc:'Đầm dài họa tiết hoa, dáng mềm và thoáng cho cuối tuần, du lịch hoặc buổi hẹn ban ngày.',img:'https://burst.shopifycdn.com/photos/womens-fashion-woman-in-dress-in-vineyard.jpg?width=1000&format=pjpg&exif=0&iptc=0',alt:'Người mẫu mặc đầm hoa dài ngoài trời',credit:'Brodie / Burst'},
+{id:3,name:'Sơ mi trắng Studio',cat:'ao',catLabel:'Áo & khoác',price:449000,old:579000,rating:4.7,reviews:84,badge:'Dễ phối',type:'shirt',colors:['#eef3ff','#ffffff','#2447d6'],desc:'Sơ mi cổ bẻ màu trắng, dễ phối quần jeans, chân váy hoặc blazer trong tủ đồ hằng ngày.',img:'https://burst.shopifycdn.com/photos/white-collar-shirts-on-rack-in-sun.jpg?width=1000&format=pjpg&exif=0&iptc=0',alt:'Sơ mi trắng treo trên giá trong nắng',credit:'Low Rin / Burst'},
+{id:4,name:'Quần jeans xanh nhạt Form',cat:'quan',catLabel:'Quần',price:559000,old:719000,rating:4.8,reviews:112,badge:'−22%',type:'pants',colors:['#e7f3b8','#34451f','#d9f36a'],desc:'Quần jeans xanh nhạt cạp vừa, dễ phối áo len, sơ mi và sneaker cho phong cách thường ngày.',img:'https://burst.shopifycdn.com/photos/persons-torso-and-jeans-standing-on-a-balcony.jpg?width=1000&format=pjpg&exif=0&iptc=0',alt:'Quần jeans xanh nhạt phối áo len xám',credit:'Avelino Calvar Martinez / Burst'},
+{id:5,name:'Túi đeo chéo đỏ Mini Pop',cat:'phu-kien',catLabel:'Phụ kiện',price:389000,old:499000,rating:4.9,reviews:143,badge:'Hot',type:'bag',colors:['#fff0c9','#ffb400','#15130f'],desc:'Túi mini màu đỏ với dây xích mảnh, đựng vừa điện thoại, ví nhỏ và son.',img:'https://burst.shopifycdn.com/photos/red-purse-with-gold-chain.jpg?width=1000&format=pjpg&exif=0&iptc=0',alt:'Túi đeo chéo đỏ dây xích vàng',credit:'Sarah Pflug / Burst'},
+{id:6,name:'Chân váy đỏ Flow',cat:'vay',catLabel:'Váy & đầm',price:519000,old:669000,rating:4.6,reviews:67,badge:'Mới',type:'skirt',colors:['#eadcff','#5b2a86','#d6a6ff'],desc:'Chân váy đỏ dáng dài tạo điểm nhấn, phối đẹp cùng áo trắng hoặc áo len mỏng.',img:'https://burst.shopifycdn.com/photos/woman-in-white-shirt-and-red-skirt-against-cloth-backdrop.jpg?width=1000&format=pjpg&exif=0&iptc=0',alt:'Người mẫu mặc áo trắng và chân váy đỏ',credit:'Samantha Hurley / Burst'},
+{id:7,name:'Sneaker đen trắng Everyday',cat:'phu-kien',catLabel:'Phụ kiện',price:899000,old:1199000,rating:4.8,reviews:158,badge:'Bán chạy',type:'shoes',colors:['#e8f6ff','#ffffff','#2447d6'],desc:'Sneaker đen trắng đế êm, thiết kế trẻ trung để đi học, đi làm và dạo phố.',img:'https://burst.shopifycdn.com/photos/black-and-white-sneakers-against-purple-and-white.jpg?width=1000&format=pjpg&exif=0&iptc=0',alt:'Đôi sneaker đen trắng trên nền caro tím',credit:'Sarah Pflug / Burst'},
+{id:8,name:'Mũ lưỡi trai nâu Color Block',cat:'phu-kien',catLabel:'Phụ kiện',price:249000,old:329000,rating:4.5,reviews:52,badge:'Giá tốt',type:'hat',colors:['#ffe8dc','#ff5a1f','#2447d6'],desc:'Mũ lưỡi trai màu nâu vàng, khóa điều chỉnh phía sau và dễ phối trang phục casual.',img:'https://burst.shopifycdn.com/photos/tan-colored-hat-on-monochrome-background.jpg?width=1000&format=pjpg&exif=0&iptc=0',alt:'Mũ lưỡi trai màu nâu vàng trên mặt bàn đen',credit:'Thom Bradley / Burst'},
+{id:9,name:'Áo len xám Pastel',cat:'ao',catLabel:'Áo & khoác',price:499000,old:649000,rating:4.7,reviews:73,badge:'Thu đông',type:'shirt',colors:['#ffe4ef','#e56aa0','#fff7fa'],desc:'Áo len cổ cao bề mặt mềm, giữ ấm vừa phải và dễ phối cùng jeans hoặc chân váy.',img:'https://burst.shopifycdn.com/photos/model-wearing-a-wooly-sweater-leans-against-a-railing.jpg?width=1000&format=pjpg&exif=0&iptc=0',alt:'Người mẫu mặc áo len xám cổ cao',credit:'Pegleess Barrios / Burst'}
+];
+const categories=[['all','Tất cả'],['ao','Áo & khoác'],['vay','Váy & đầm'],['quan','Quần'],['phu-kien','Phụ kiện']];
+let activeCat='all',cart=[],wishlist=new Set(),promoApplied=false,detailId=null,detailOption='M',detailQty=1;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>n.toLocaleString('vi-VN')+'đ';
+function art(p){return `<img src="${p.img}" alt="${p.alt}" loading="lazy" decoding="async">`}
+function renderChips(){$('#categoryChips').innerHTML=categories.map(([v,l])=>`<button class="chip ${activeCat===v?'active':''}" data-cat="${v}">${l}</button>`).join('');$$('#categoryChips .chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderChips();renderProducts()})}
+function filtered(){
+ let list=products.filter(p=>(activeCat==='all'||p.cat===activeCat)&&p.name.toLowerCase().includes($('#searchInput').value.trim().toLowerCase()));
+ const pf=$('#priceFilter').value;if(pf==='under500')list=list.filter(p=>p.price<500000);if(pf==='500to800')list=list.filter(p=>p.price>=500000&&p.price<=800000);if(pf==='over800')list=list.filter(p=>p.price>800000);
+ const sort=$('#sortSelect').value;if(sort==='price-asc')list.sort((a,b)=>a.price-b.price);if(sort==='price-desc')list.sort((a,b)=>b.price-a.price);if(sort==='rating')list.sort((a,b)=>b.rating-a.rating);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+ return list;
+}
+function renderProducts(){
+ const list=filtered();$('#resultText').textContent=`Hiển thị ${list.length} sản phẩm demo`;
+ $('#productGrid').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-media">${art(p)}<span class="badge">${p.badge}</span><button class="wish ${wishlist.has(p.id)?'active':''}" data-wish="${p.id}" aria-label="Yêu thích ${p.name}">♥</button></div><div class="product-body"><div class="product-cat">${p.catLabel}</div><h3>${p.name}</h3><div class="rating">★ ${p.rating} <span style="color:var(--muted)">(${p.reviews} đánh giá demo)</span></div><div class="product-price"><b>${money(p.price)}</b><s>${money(p.old)}</s></div><div class="product-actions"><button class="small-btn" data-detail="${p.id}">Chi tiết</button><button class="small-btn add" data-add="${p.id}">Thêm giỏ</button></div></div></article>`).join(''):'<div class="empty"><h3>Chưa tìm thấy sản phẩm</h3><p>Hãy thử từ khóa khác hoặc xóa bộ lọc.</p></div>';
+ $$('[data-detail]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.detail));$$('[data-add]').forEach(b=>b.onclick=()=>addToCart(+b.dataset.add,'M',1));$$('[data-wish]').forEach(b=>b.onclick=()=>{const id=+b.dataset.wish;wishlist.has(id)?wishlist.delete(id):wishlist.add(id);renderProducts();toast(wishlist.has(id)?'Đã thêm vào yêu thích demo':'Đã bỏ khỏi yêu thích')});
+}
+function openDetail(id){detailId=id;detailOption='M';detailQty=1;const p=products.find(x=>x.id===id);$('#detailContent').innerHTML=`<div class="detail-grid"><div class="detail-media">${art(p)}</div><div class="detail-body"><button class="close detail-close" data-close-detail aria-label="Đóng chi tiết">×</button><div class="product-cat">${p.catLabel} · Mẫu demo</div><h2>${p.name}</h2><div class="rating">★ ${p.rating} (${p.reviews} đánh giá demo)</div><div class="product-price"><b style="font-size:28px">${money(p.price)}</b><s>${money(p.old)}</s></div><p>${p.desc}</p><b>Chọn size</b><div class="option-row">${['S','M','L','XL'].map(s=>`<button class="option ${s==='M'?'active':''}" data-option="${s}">${s}</button>`).join('')}</div><b>Số lượng</b><div class="option-row"><span class="qty"><button id="detailMinus">−</button><b id="detailQty">1</b><button id="detailPlus">+</button></span></div><button class="btn primary" id="detailAdd" style="width:100%">Thêm vào giỏ · <span id="detailTotal">${money(p.price)}</span></button><p style="color:var(--muted)">Đổi size demo trong 15 ngày · Kiểm tra hàng khi nhận · Giao 2–5 ngày làm việc.</p></div></div>`;
+ $('#detailModal').classList.add('open');$('#overlay').classList.add('open');$('#detailModal').setAttribute('aria-hidden','false');
+ $$('[data-option]').forEach(b=>b.onclick=()=>{detailOption=b.dataset.option;$$('[data-option]').forEach(x=>x.classList.toggle('active',x===b))});
+ const sync=()=>{$('#detailQty').textContent=detailQty;$('#detailTotal').textContent=money(p.price*detailQty)};
+ $('#detailMinus').onclick=()=>{detailQty=Math.max(1,detailQty-1);sync()};$('#detailPlus').onclick=()=>{detailQty=Math.min(9,detailQty+1);sync()};
+ $('#detailAdd').onclick=()=>{addToCart(id,detailOption,detailQty);closeAll();openCart()};
+ $('[data-close-detail]').onclick=closeAll;
+}
+function addToCart(id,option,qty){const found=cart.find(x=>x.id===id&&x.option===option);found?found.qty+=qty:cart.push({id,option,qty});renderCart();toast('Đã thêm sản phẩm vào giỏ demo')}
+function cartTotals(){const subtotal=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);const discount=promoApplied?Math.min(200000,Math.round(subtotal*.15)):0;const shipping=subtotal===0?0:(subtotal-discount>=499000?0:30000);return{subtotal,discount,shipping,total:subtotal-discount+shipping,count:cart.reduce((s,x)=>s+x.qty,0)}}
+function renderCart(){
+ const t=cartTotals();$('#cartCount').textContent=t.count;
+ if(!cart.length){$('#cartBody').innerHTML='<div class="empty"><h3>Giỏ hàng đang trống</h3><p>Chọn một sản phẩm demo để bắt đầu.</p><button class="btn primary" data-close>Mua sắm ngay</button></div>';$('#cartFoot').innerHTML='';bindClose();return}
+ $('#cartBody').innerHTML=cart.map((x,i)=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-item"><div class="cart-thumb">${art(p)}</div><div><h4>${p.name}</h4><small>Size ${x.option} · ${money(p.price)}</small><br><span class="qty"><button data-dec="${i}">−</button><b>${x.qty}</b><button data-inc="${i}">+</button></span><br><button class="remove" data-remove="${i}">Xóa</button></div><b>${money(p.price*x.qty)}</b></div>`}).join('');
+ $('#cartFoot').innerHTML=`<div class="promo-row"><input class="field" id="promoInput" placeholder="Nhập mã MAY15" value="${promoApplied?'MAY15':''}"><button class="small-btn" id="applyPromo">Áp dụng</button></div><div class="summary-row"><span>Tạm tính</span><b>${money(t.subtotal)}</b></div><div class="summary-row"><span>Giảm giá</span><b>−${money(t.discount)}</b></div><div class="summary-row"><span>Vận chuyển demo</span><b>${t.shipping?money(t.shipping):'Miễn phí'}</b></div><div class="summary-row total"><span>Tổng cộng</span><span>${money(t.total)}</span></div><form class="checkout-form" id="checkoutForm"><input class="field" required placeholder="Họ và tên"><input class="field" required pattern="[0-9+ ]{9,15}" placeholder="Số điện thoại"><input class="field" required placeholder="Địa chỉ nhận hàng"><button class="btn orange" type="submit">Đặt hàng demo</button></form>`;
+ $$('[data-inc]').forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].qty++;renderCart()});$$('[data-dec]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dec;cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1);renderCart()});$$('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);renderCart()});
+ $('#applyPromo').onclick=()=>{promoApplied=$('#promoInput').value.trim().toUpperCase()==='MAY15';renderCart();toast(promoApplied?'Đã áp dụng mã MAY15':'Mã chưa đúng, hãy thử MAY15')};
+ $('#checkoutForm').onsubmit=e=>{e.preventDefault();const code='MAY'+Math.floor(100000+Math.random()*900000);cart=[];promoApplied=false;$('#cartCount').textContent=0;$('#cartBody').innerHTML=`<div class="success"><div class="tick">✓</div><h3>Đặt hàng demo thành công</h3><p>Mã đơn minh họa: <b>${code}</b></p><p>Form không gửi dữ liệu thật. Khi triển khai, bước này có thể nối với hệ thống quản lý đơn hàng.</p><button class="btn primary" data-close>Tiếp tục xem mẫu</button></div>`;$('#cartFoot').innerHTML='';bindClose()};
+}
+function openCart(){renderCart();$('#cartDrawer').classList.add('open');$('#overlay').classList.add('open');$('#cartDrawer').setAttribute('aria-hidden','false')}
+function closeAll(){$('#cartDrawer').classList.remove('open');$('#detailModal').classList.remove('open');$('#overlay').classList.remove('open');$('#cartDrawer').setAttribute('aria-hidden','true');$('#detailModal').setAttribute('aria-hidden','true')}
+function bindClose(){$$('[data-close]').forEach(b=>b.onclick=closeAll)}
+let toastTimer;function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+$('#openCart').onclick=openCart;$('#overlay').onclick=closeAll;bindClose();document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#hamburger').onclick=()=>$('#menu').classList.toggle('open');$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+$$('[data-scroll]').forEach(b=>b.onclick=()=>{document.querySelector(b.dataset.scroll).scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#searchInput').focus(),500)});
+$$('[data-category-jump]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.categoryJump;renderChips();renderProducts();$('#san-pham').scrollIntoView({behavior:'smooth'})});
+$('#searchInput').addEventListener('input',renderProducts);$('#priceFilter').addEventListener('change',renderProducts);$('#sortSelect').addEventListener('change',renderProducts);
+$('#resetFilters').onclick=()=>{activeCat='all';$('#searchInput').value='';$('#priceFilter').value='all';$('#sortSelect').value='featured';renderChips();renderProducts();toast('Đã xóa bộ lọc')};
+$('#copyCoupon').onclick=async()=>{try{await navigator.clipboard.writeText('MAY15');toast('Đã sao chép mã MAY15')}catch{toast('Mã ưu đãi demo: MAY15')}};
+$$('[data-contact]').forEach(b=>b.onclick=()=>toast(`Nút ${b.dataset.contact} demo — thay bằng liên hệ thật khi triển khai`));
+$('#newsletterForm').onsubmit=e=>{e.preventDefault();$('#newsletterMsg').textContent='✓ Đăng ký demo thành công. Cảm ơn bạn!';e.target.reset()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));
+renderChips();renderProducts();renderCart();
+</script>
+</body>
+</html>
