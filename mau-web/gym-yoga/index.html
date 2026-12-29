@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%23b2823f%22/></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PULSE Studio — Mẫu demo website phòng gym / yoga</title>
@@ -227,6 +228,16 @@ footer{background:#080a06;border-top:1px solid var(--line);color:var(--mut);padd
 .credits{font-size:.78rem;opacity:.75;margin-top:1rem;line-height:1.7;word-break:break-all}
 @media(max-width:700px){.gallery{grid-template-columns:1fr}}
 .cls-art img{width:100%;height:100%;object-fit:cover}.avatar{overflow:hidden;padding:0}.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* UI/UX Pro Max audit fixes */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.chip,.date-chip,.tab,.day-tab{min-height:44px}
+.dots-nav button{width:44px;height:44px;background:transparent;position:relative}
+.dots-nav button::after{content:"";position:absolute;inset:17px;border-radius:50%;background:#cdbb96}
+.dots-nav button.on::after{background:var(--gold,#b2823f)}
+.slider-ctrl{display:flex;gap:.6rem;justify-content:center;margin-top:1rem}
+.slider-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#ddd);background:#fff;font-size:1.1rem;cursor:pointer}
+:root{--cond:'Barlow Condensed','Arial Narrow',sans-serif;--sans:'Barlow',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;}
 </style>
 </head>
 <body>
