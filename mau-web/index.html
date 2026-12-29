@@ -38,6 +38,11 @@ section{padding:78px 0}.sec-head{max-width:720px;margin-bottom:34px}.sec-head.ce
 .card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}.card-body h3{margin:0;font-size:19px;letter-spacing:-.01em}.card-body p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
 .feats{display:flex;gap:6px;flex-wrap:wrap}.feats span{background:#f3efe4;color:#5b5340;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px}.from{font-size:13px;color:var(--muted)}.from b{display:block;color:var(--ink);font-size:16px}.view{background:var(--ink);color:#fff;border-radius:999px;padding:10px 17px;min-height:44px;display:inline-flex;align-items:center;font-weight:800;font-size:14px}.view:hover{background:var(--brand)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}.search{flex:1;min-width:240px;position:relative}.search input{padding:14px 16px 14px 46px;border-radius:999px;background:#fff}.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}.count{font-size:14px;color:var(--muted);font-weight:700}.empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:22px;padding:36px;text-align:center;color:var(--muted)}
+.pkg{display:inline-block;align-self:flex-start;background:#e5f3ee;color:#075c44;font-size:12px;font-weight:900;border-radius:999px;padding:4px 10px}.card-actions{display:flex;gap:8px}.choose{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;min-height:44px;display:inline-flex;align-items:center;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}.choose:hover{border-color:var(--brand);color:var(--brand)}
+.compare{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:24px;margin-top:26px}.compare table{width:100%;border-collapse:collapse;min-width:640px;font-size:14.5px}.compare th,.compare td{padding:15px 18px;text-align:left;border-bottom:1px solid #f0ead9}.compare th{background:#fbf9f4}.compare td:not(:first-child),.compare th:not(:first-child){text-align:center}.yes{color:var(--brand);font-weight:900}.no{color:#b6bdc7}
+.commit{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}.commit div{background:#e5f3ee;border:1px solid #bfe3d5;border-radius:20px;padding:20px}.commit b{display:block;margin-bottom:6px}.commit p{margin:0;color:#33524a;font-size:14px}
+@media(max-width:980px){.commit{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.commit{grid-template-columns:1fr}.card-foot{flex-wrap:wrap}}
 .soon{font-size:11px;font-weight:900;color:#8a5a00;background:#fff0cf;border-radius:999px;padding:3px 9px;margin-left:7px;vertical-align:2px}
 .why{background:var(--dark);color:#eef6f1;border-radius:34px;padding:54px}.why h2{color:#fff}.why .sec-head p{color:#b9cdc2}.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.why-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:24px}.why-card .ic{width:48px;height:48px;border-radius:14px;background:rgba(255,176,32,.16);color:var(--brand2);display:grid;place-items:center;margin-bottom:14px}.why-card .ic svg,.cline .ic svg{width:24px;height:24px}.why-card h3{margin:0 0 8px;font-size:17px}.why-card p{margin:0;color:#b9cdc2;font-size:14px}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}.price{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column;position:relative}
@@ -90,6 +95,7 @@ footer{padding:44px 0 110px;color:var(--muted);font-size:14px}.foot{display:flex
 
 <section id="mau"><div class="wrap">
 <div class="sec-head"><span class="kicker">Kho mẫu</span><h2>12 mẫu theo ngành, bấm vào xem thử</h2><p>Mỗi mẫu là một website demo hoàn chỉnh. Ưng mẫu nào, Toàn đổi tên, logo, ảnh, nội dung và màu sắc thành của bạn.</p></div>
+<div class="toolbar"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="Tìm mẫu theo ngành: cafe, spa, nha khoa..." aria-label="Tìm mẫu website"></label><span class="count" id="count" aria-live="polite"></span></div>
 <div class="filters" id="filters">
 <button class="filter active" data-f="all">Tất cả</button>
 <button class="filter" data-f="an-uong">Ăn uống</button>
@@ -125,6 +131,20 @@ footer{padding:44px 0 110px;color:var(--muted);font-size:14px}.foot{display:flex
 <a class="btn btn-ghost" href="https://zalo.me/0333041205" target="_blank" rel="noopener">Chọn gói Bán hàng</a></div>
 </div>
 <div class="note"><b>Lưu ý rõ ràng:</b> Tên miền do bạn đứng tên sở hữu (khoảng 300.000đ/năm cho đuôi .com) — Toàn hướng dẫn mua và cài đặt, không giữ tên miền của khách. Hosting tặng năm đầu, từ năm sau gia hạn theo giá nhà cung cấp hoặc chuyển về tay bạn. Bảo trì tùy chọn 199.000đ/tháng: cập nhật nội dung, kiểm tra website, hỗ trợ khi có sự cố.</div>
+<div class="compare reveal"><table><thead><tr><th>So sánh nhanh</th><th>Landing<br>2.900.000đ</th><th>Giới thiệu<br>4.900.000đ</th><th>Bán hàng<br>7.900.000đ</th></tr></thead><tbody>
+<tr><td>Số trang</td><td>1 trang dài</td><td>Nhiều trang</td><td>Nhiều trang + sản phẩm</td></tr>
+<tr><td>Thiết kế theo logo/màu riêng</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td>Danh mục sản phẩm, lọc/tìm kiếm</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+<tr><td>Form liên hệ / đặt lịch</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td>Tặng hosting năm đầu + SSL</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td>Sửa nội dung nhỏ miễn phí 30 ngày</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+</tbody></table></div>
+<div class="commit">
+<div><b>Đúng giá đã báo</b><p>Báo giá cuối cùng trước khi làm, không phát sinh ẩn giữa chừng.</p></div>
+<div><b>Xem nháp trước bàn giao</b><p>Gửi link xem thử trên điện thoại của bạn, góp ý rồi mới gắn tên miền.</p></div>
+<div><b>Tên miền của bạn</b><p>Bạn đứng tên sở hữu tên miền, không bị giữ làm con tin.</p></div>
+<div><b>Lịch bàn giao rõ ràng</b><p>Thống nhất ngày bàn giao ngay từ đầu theo lượng nội dung của bạn.</p></div>
+</div>
 </div></section>
 
 <section id="quy-trinh" style="padding-top:0"><div class="wrap">
@@ -188,22 +208,30 @@ const SAMPLES=[
 {slug:"portfolio",img:"https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=80",name:"Portfolio cá nhân",group:"doanh-nghiep",big:"Hồ sơ năng lực ấn tượng",desc:"Giới thiệu bản thân, dự án, kỹ năng và nút liên hệ cho freelancer.",feats:["Dự án","Kỹ năng","Liên hệ"]},
 {slug:"du-lich",img:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",name:"Du lịch / Homestay",group:"doanh-nghiep",big:"Nghỉ dưỡng giữa thiên nhiên",desc:"Phòng nghỉ, giá theo mùa, tiện ích và đặt phòng qua Zalo.",feats:["Phòng","Giá mùa","Đặt phòng"]}
 ];
+const PKG={"an-uong":["Gói Landing","2.900.000đ"],"dich-vu":["Gói Giới thiệu","4.900.000đ"],"doanh-nghiep":["Gói Giới thiệu","4.900.000đ"],"ban-hang":["Gói Bán hàng","7.900.000đ"]};
+let curF="all",curQ="";
 const grid=document.getElementById("grid");
-function render(f){
- grid.innerHTML=SAMPLES.filter(s=>f==="all"||s.group===f).map(s=>`
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
+function render(){
+ const list=SAMPLES.filter(s=>(curF==="all"||s.group===curF)&&(!curQ||norm(s.name+" "+s.desc+" "+s.feats.join(" ")).includes(norm(curQ))));
+ document.getElementById("count").textContent="Đang hiện "+list.length+"/12 mẫu";
+ grid.innerHTML=list.length?list.map(s=>`
  <article class="card">
   <div class="preview"><img src="${s.img}" alt="Ảnh thật minh họa mẫu website ${s.name}" loading="lazy" width="800" height="520"><span class="tag">Mẫu ${s.name}</span><span class="big">${s.big}</span></div>
-  <div class="card-body"><h3>Website ${s.name}</h3><p>${s.desc}</p>
+  <div class="card-body"><span class="pkg">${PKG[s.group][0]}</span><h3>Website ${s.name}</h3><p>${s.desc}</p>
   <div class="feats">${s.feats.map(x=>`<span>${x}</span>`).join("")}</div>
-  <div class="card-foot"><span class="from">Trọn gói từ<b>2.900.000đ</b></span><a class="view" href="/mau-web/${s.slug}/">Xem mẫu →</a></div>
-  </div></article>`).join("");
+  <div class="card-foot"><span class="from">Trọn gói<b>${PKG[s.group][1]}</b></span><span class="card-actions"><button class="choose" data-choose="${s.name}">Chọn mẫu này</button><a class="view" href="/mau-web/${s.slug}/">Xem demo →</a></span></div>
+  </div></article>`).join("")
+ :`<div class="empty"><b>Chưa có mẫu khớp “${curQ}”.</b><br>Thử tìm: cafe, spa, thời trang, nha khoa — hoặc nhắn Zalo, Toàn tư vấn mẫu gần nhất với ngành của bạn.</div>`;
 }
-render("all");
+render();
 document.getElementById("filters").addEventListener("click",e=>{
  const b=e.target.closest(".filter");if(!b)return;
  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");render(b.dataset.f);
+ b.classList.add("active");curF=b.dataset.f;render();
 });
+document.getElementById("q").addEventListener("input",e=>{curQ=e.target.value.trim();render()});
+grid.addEventListener("click",e=>{const c=e.target.closest("[data-choose]");if(!c)return;const sel=document.querySelector('select[name="mau"]');[...sel.options].forEach(o=>{if(c.dataset.choose.startsWith(o.text.split(" /")[0]))sel.value=o.value||o.text});document.getElementById("lead").scrollIntoView({behavior:"smooth",block:"center"})});
 document.getElementById("lead").addEventListener("submit",e=>{
  e.preventDefault();document.getElementById("ok").classList.add("show");
  e.target.querySelector("button").textContent="Đã gửi ✓";
