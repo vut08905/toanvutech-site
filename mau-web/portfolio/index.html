@@ -164,6 +164,56 @@ footer b{color:#fff}
   .portrait-card{transform:none}
   .form-card{padding:1.6rem}
 }
+
+/* v3: chuan ui-ux-pro-max - accessibility & interaction */
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;border-radius:4px}
+button,.chip,a.btn{cursor:pointer}
+.chip{min-height:44px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.v3-badge{position:absolute;top:12px;left:12px;background:#d64545;color:#fff;font-size:.72rem;font-weight:800;padding:.3rem .6rem;border-radius:999px;letter-spacing:.03em;z-index:2}
+.v3-search{max-width:1120px;margin:-34px auto 0;position:relative;z-index:5;background:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(10,20,40,.18);padding:16px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end}
+.v3-search label{font-size:.78rem;font-weight:700;display:block;margin-bottom:6px;color:#334155}
+.v3-search input,.v3-search select{width:100%;min-height:46px;border:1.5px solid #cbd5e1;border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+.v3-search button{min-height:46px;border:0;border-radius:10px;padding:0 26px;font-weight:800;cursor:pointer;background:#b8860b;color:#fff}
+.v3-trust{max-width:1120px;margin:26px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.v3-trust div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px}
+.v3-trust b{display:block;margin-bottom:4px}
+.v3-trust span{font-size:.88rem;color:#475569}
+.v3-loan{max-width:1120px;margin:0 auto;padding:10px 20px 70px}
+.v3-loan-card{background:#0f2440;color:#fff;border-radius:20px;padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+.v3-loan label{font-size:.82rem;font-weight:700;display:block;margin:14px 0 6px}
+.v3-loan input[type=range]{width:100%;accent-color:#e8b84b;min-height:32px}
+.v3-loan-out{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px;align-self:center}
+.v3-loan-out .big{font-size:1.9rem;font-weight:900;color:#e8b84b}
+.v3-note{font-size:.8rem;opacity:.75;margin-top:10px}
+@media(max-width:820px){.v3-search{grid-template-columns:1fr 1fr;margin:-24px 14px 0}.v3-trust{grid-template-columns:1fr 1fr}.v3-loan-card{grid-template-columns:1fr}}
+.v3-avail{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;border:2.5px solid #111;border-radius:999px;padding:.45rem 1rem;font-weight:800;box-shadow:4px 4px 0 #111}
+.v3-avail i{width:11px;height:11px;border-radius:50%;background:#22c55e;display:inline-block;animation:v3pulse 1.8s infinite}
+@keyframes v3pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.v3-clients{max-width:1120px;margin:8px auto 0;padding:0 20px;text-align:center}
+.v3-clients p{font-size:.8rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase;opacity:.65}
+.v3-clients div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}
+.v3-clients span{border:2px solid #111;background:#fff;border-radius:10px;padding:.5rem 1rem;font-weight:800;box-shadow:3px 3px 0 #111}
+.v3-modal{position:fixed;inset:0;background:rgba(10,10,20,.62);z-index:90;display:none;place-items:center;padding:18px}
+.v3-modal.open{display:grid}
+.v3-modal-card{background:#fffdf7;max-width:640px;width:100%;border:3px solid #111;border-radius:18px;box-shadow:8px 8px 0 #111;padding:26px;max-height:88vh;overflow:auto}
+.v3-modal-card img{width:100%;height:240px;object-fit:cover;border:2.5px solid #111;border-radius:12px}
+.v3-modal-card h3{margin:16px 0 8px}
+.v3-modal-card .row{margin-top:12px}
+.v3-modal-card .row b{display:block}
+.v3-close{float:right;border:2.5px solid #111;background:#ffd23f;border-radius:10px;min-width:44px;min-height:44px;font-weight:900;cursor:pointer}
+.work{cursor:pointer}
+.v3-direct{max-width:1120px;margin:-30px auto 0;position:relative;z-index:5;background:#0f766e;color:#fff;border-radius:16px;padding:18px 24px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between;box-shadow:0 18px 40px rgba(6,60,55,.28)}
+.v3-direct b{font-size:1.05rem}
+.v3-direct span{opacity:.92;font-size:.92rem}
+.v3-stickybar{display:none}
+@media(max-width:820px){.v3-direct{margin:-22px 14px 0}.v3-stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid #e2e8f0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -8px 26px rgba(0,0,0,.12)}.v3-stickybar b{font-size:1.05rem}.v3-stickybar small{display:block;color:#64748b}.v3-stickybar a{background:#0f766e;color:#fff;font-weight:800;border-radius:12px;padding:0 22px;min-height:48px;display:grid;place-items:center;text-decoration:none}body{padding-bottom:74px}}
+.v3-lightbox{position:fixed;inset:0;background:rgba(5,20,18,.9);z-index:95;display:none;place-items:center;padding:20px}
+.v3-lightbox.open{display:grid}
+.v3-lightbox img{max-width:min(920px,94vw);max-height:84vh;border-radius:16px}
+.v3-lightbox figcaption{color:#fff;text-align:center;margin-top:12px;font-weight:700}
+.card img{cursor:zoom-in}
+
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -201,7 +251,7 @@ footer b{color:#fff}
     </div>
     <div class="portrait-card">
       <span class="sticker sticker-1">⭐ Nhận dự án mới</span>
-      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1600&q=80&auto=format&fit=crop" alt="Chân dung freelancer demo (ảnh Unsplash)" style="width:100%;height:360px;object-fit:cover;object-position:top;border:var(--border);border-radius:18px">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1600&auto=format&fit=crop" alt="Chân dung freelancer demo (ảnh Unsplash)" style="width:100%;height:360px;object-fit:cover;object-position:top;border:var(--border);border-radius:18px">
       <span class="sticker sticker-2">Phản hồi trong 24h</span>
       <div class="portrait-cap"><span>Minh Anh — UI/UX Designer</span><small>Hà Nội · Làm việc online toàn quốc</small></div>
     </div>
@@ -212,6 +262,24 @@ footer b{color:#fff}
   <div class="marquee-track" id="marqueeTrack"></div>
 </div></div>
 
+
+<div class="v3-clients">
+  <p><span class="v3-avail"><i></i> Đang nhận dự án mới — phản hồi trong 24 giờ (demo)</span></p>
+  <div aria-label="Ngành khách hàng mẫu"><span>Thương mại điện tử</span><span>Cà phê &amp; F&amp;B</span><span>Thú cưng</span><span>Du lịch</span><span>Giáo dục</span><span>Làm đẹp</span></div>
+  <p style="margin-top:14px;text-transform:none;letter-spacing:0">Bấm vào từng dự án bên dưới để xem case study mẫu: vấn đề → cách làm → kết quả.</p>
+</div>
+<div class="v3-modal" id="v3modal" role="dialog" aria-modal="true" aria-label="Chi tiết case study mẫu">
+ <div class="v3-modal-card">
+  <button class="v3-close" id="v3close" aria-label="Đóng">✕</button>
+  <img id="v3mimg" alt="Ảnh dự án mẫu (Unsplash)">
+  <h3 id="v3mtitle"></h3>
+  <div class="row"><b>Vấn đề của khách (mẫu)</b><span id="v3mproblem"></span></div>
+  <div class="row"><b>Cách mình xử lý</b><span id="v3mapproach"></span></div>
+  <div class="row"><b>Kết quả hướng tới</b><span id="v3mresult"></span></div>
+  <p style="margin-top:16px"><a href="#lien-he" id="v3mcta" style="font-weight:900">Muốn kết quả tương tự? Nhắn mình →</a></p>
+ </div>
+</div>
+
 <section id="dich-vu">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -221,21 +289,21 @@ footer b{color:#fff}
     </div>
     <div class="plans">
       <article class="plan reveal">
-        <img class="p-img" loading="lazy" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><h3>Logo & nhận diện</h3>
+        <img class="p-img" loading="lazy" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1600&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><h3>Logo & nhận diện</h3>
         <p class="p-desc">Cho shop và thương hiệu mới bắt đầu.</p>
         <div class="p-price">Từ 1,5 triệu*<small> /gói</small></div>
         <ul><li>3 phương án logo</li><li>Bảng màu & font chữ</li><li>File PNG, SVG, AI gốc</li><li>Chỉnh sửa 2 vòng</li></ul>
         <a class="btn btn-white" href="#lien-he">Chọn gói này</a>
       </article>
       <article class="plan featured reveal">
-        <img class="p-img" loading="lazy" src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><h3>Landing page / Website</h3>
+        <img class="p-img" loading="lazy" src="https://images.unsplash.com/photo-1559028012-481c04fa702d?q=80&w=1600&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><h3>Landing page / Website</h3>
         <p class="p-desc">Trang giới thiệu bán hàng, portfolio, dịch vụ.</p>
         <div class="p-price">Từ 3,9 triệu*<small> /trang</small></div>
         <ul><li>Thiết kế riêng, không dùng mẫu đại trà</li><li>Chuẩn mobile + desktop</li><li>Bàn giao file HTML hoặc Figma</li><li>Hỗ trợ chỉnh sửa 14 ngày</li></ul>
         <a class="btn btn-pink" href="#lien-he">Chọn gói này</a>
       </article>
       <article class="plan reveal">
-        <img class="p-img" loading="lazy" src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1600&q=80&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><h3>UI/UX ứng dụng</h3>
+        <img class="p-img" loading="lazy" src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=1600&auto=format&fit=crop" alt="Ảnh dịch vụ mẫu (Unsplash)"><h3>UI/UX ứng dụng</h3>
         <p class="p-desc">Thiết kế giao diện app/web app theo luồng người dùng.</p>
         <div class="p-price">Từ 8 triệu*<small> /dự án</small></div>
         <ul><li>Nghiên cứu luồng người dùng</li><li>Prototype bấm thử được</li><li>Design system đầy đủ</li><li>Hỗ trợ dev khi triển khai</li></ul>
@@ -336,12 +404,12 @@ footer b{color:#fff}
 const items=['UI/UX DESIGN','LANDING PAGE','LOGO & BRANDING','MOBILE APP','SOCIAL POST','DESIGN SYSTEM'];
 document.getElementById('marqueeTrack').innerHTML=(items.concat(items)).map(t=>`<span>${t} ✦</span>`).join('');
 const works=[
- {img:'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1600&q=80&auto=format&fit=crop',cat:'web',label:'Website',name:'Landing page shop mỹ phẩm Lumière',desc:'Trang bán hàng 1 sản phẩm, tối ưu nút mua và đánh giá khách hàng.',price:'Gói 3,9tr*',bg:'#ffe3ee',accent:'#ff6b9d',shape:'browser'},
- {img:'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80&auto=format&fit=crop',cat:'branding',label:'Branding',name:'Nhận diện quán cà phê Góc Nhỏ',desc:'Logo, menu, bao bì ly và bảng màu ấm áp cho quán cà phê sân vườn.',price:'Gói 1,5tr*',bg:'#fff3c4',accent:'#f5a623',shape:'cup'},
- {img:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=1600&q=80&auto=format&fit=crop',cat:'uiux',label:'UI/UX App',name:'App đặt lịch chăm sóc thú cưng PetCare',desc:'Luồng đặt lịch 3 bước, nhắc lịch tiêm và hồ sơ thú cưng.',price:'Gói 8tr*',bg:'#e2f7ec',accent:'#3ecf8e',shape:'phone'},
- {img:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600&q=80&auto=format&fit=crop',cat:'web',label:'Website',name:'Website giới thiệu homestay Nhà Trên Đồi',desc:'Trang đặt phòng trực quan, bản đồ và thư viện ảnh phòng.',price:'Gói 4,5tr*',bg:'#e3edff',accent:'#4d96ff',shape:'browser'},
- {img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600&q=80&auto=format&fit=crop',cat:'branding',label:'Branding',name:'Bộ nhận diện tiệm bánh Mây',desc:'Logo chữ viết tay, hộp bánh và thẻ cảm ơn đồng bộ phong cách.',price:'Gói 1,8tr*',bg:'#f0e6ff',accent:'#9b5de5',shape:'cake'},
- {img:'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80&auto=format&fit=crop',cat:'uiux',label:'UI/UX App',name:'Web app quản lý lớp học ClassHub',desc:'Bảng điều khiển giáo viên, điểm danh và báo cáo phụ huynh.',price:'Gói 9,5tr*',bg:'#ffe9d6',accent:'#ff8c42',shape:'phone'}
+ {img:'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1600&auto=format&fit=crop',cat:'web',label:'Website',name:'Landing page shop mỹ phẩm Lumière',desc:'Trang bán hàng 1 sản phẩm, tối ưu nút mua và đánh giá khách hàng.',price:'Gói 3,9tr*',bg:'#ffe3ee',accent:'#ff6b9d',shape:'browser'},
+ {img:'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1600&auto=format&fit=crop',cat:'branding',label:'Branding',name:'Nhận diện quán cà phê Góc Nhỏ',desc:'Logo, menu, bao bì ly và bảng màu ấm áp cho quán cà phê sân vườn.',price:'Gói 1,5tr*',bg:'#fff3c4',accent:'#f5a623',shape:'cup'},
+ {img:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1600&auto=format&fit=crop',cat:'uiux',label:'UI/UX App',name:'App đặt lịch chăm sóc thú cưng PetCare',desc:'Luồng đặt lịch 3 bước, nhắc lịch tiêm và hồ sơ thú cưng.',price:'Gói 8tr*',bg:'#e2f7ec',accent:'#3ecf8e',shape:'phone'},
+ {img:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1600&auto=format&fit=crop',cat:'web',label:'Website',name:'Website giới thiệu homestay Nhà Trên Đồi',desc:'Trang đặt phòng trực quan, bản đồ và thư viện ảnh phòng.',price:'Gói 4,5tr*',bg:'#e3edff',accent:'#4d96ff',shape:'browser'},
+ {img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1600&auto=format&fit=crop',cat:'branding',label:'Branding',name:'Bộ nhận diện tiệm bánh Mây',desc:'Logo chữ viết tay, hộp bánh và thẻ cảm ơn đồng bộ phong cách.',price:'Gói 1,8tr*',bg:'#f0e6ff',accent:'#9b5de5',shape:'cake'},
+ {img:'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1600&auto=format&fit=crop',cat:'uiux',label:'UI/UX App',name:'Web app quản lý lớp học ClassHub',desc:'Bảng điều khiển giáo viên, điểm danh và báo cáo phụ huynh.',price:'Gói 9,5tr*',bg:'#ffe9d6',accent:'#ff8c42',shape:'phone'}
 ];
 function art(w){return `<img loading="lazy" src="${w.img}" alt="${w.name} (ảnh mẫu Unsplash)" style="width:100%;height:100%;object-fit:cover">`}
 const grid=document.getElementById('workGrid');
@@ -383,6 +451,41 @@ document.getElementById('leadForm').addEventListener('submit',e=>{
 function demoLink(n){alert('Nút '+n+' demo — khi triển khai thật sẽ gắn link '+n+' của freelancer.');return false}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+
+(function(){
+ var modal=document.getElementById('v3modal');
+ function open(card){
+   var img=card.querySelector('img'), title=card.querySelector('h3');
+   document.getElementById('v3mimg').src=img?img.src:'';
+   document.getElementById('v3mtitle').textContent=title?title.textContent:'Dự án mẫu';
+   document.getElementById('v3mproblem').textContent='Trang cũ khó đọc trên điện thoại, khách không thấy giá và nút liên hệ nên rời đi sớm.';
+   document.getElementById('v3mapproach').textContent='Rút gọn nội dung theo hành trình khách, đưa giá và CTA lên sớm, dùng ảnh thật và kiểm tra trên mobile trước khi bàn giao.';
+   document.getElementById('v3mresult').textContent='Khách hiểu dịch vụ trong vài giây đầu và biết bước tiếp theo để liên hệ. (Case study mẫu, không phải số liệu thật.)';
+   modal.classList.add('open');
+ }
+ document.querySelectorAll('#workGrid .work').forEach(function(c){
+   c.setAttribute('tabindex','0'); c.setAttribute('role','button');
+   c.addEventListener('click',function(){open(c);});
+   c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c);}});
+ });
+ function close(){modal.classList.remove('open');}
+ document.getElementById('v3close').addEventListener('click',close);
+ document.getElementById('v3mcta').addEventListener('click',close);
+ modal.addEventListener('click',function(e){if(e.target===modal)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ var form=document.getElementById('leadForm'), msg=document.getElementById('f-msg');
+ if(form&&msg){
+   var wrap=document.createElement('div');wrap.className='field';
+   wrap.innerHTML='<label for="f-budget">Ngân sách dự kiến</label><select id="f-budget"><option>Dưới 5 triệu</option><option>5 – 15 triệu</option><option>15 – 30 triệu</option><option>Trên 30 triệu</option><option>Chưa rõ — cần tư vấn</option></select>';
+   msg.closest('.field').before(wrap);
+   var wrap2=document.createElement('div');wrap2.className='field';
+   wrap2.innerHTML='<label for="f-when">Thời gian mong muốn</label><select id="f-when"><option>Càng sớm càng tốt</option><option>Trong 2 – 4 tuần</option><option>Trong 1 – 2 tháng</option><option>Chưa gấp</option></select>';
+   msg.closest('.field').before(wrap2);
+ }
+})();
+
 </script>
 </body>
 </html>

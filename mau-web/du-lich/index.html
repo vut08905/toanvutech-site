@@ -30,7 +30,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,250,240,.92);backdro
 .nav-cta:hover{background:#c95f3f;transform:translateY(-1px)}
 .burger{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .75rem;font-size:1.1rem;cursor:pointer;color:var(--teal)}
 /* Hero */
-.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(180deg,rgba(8,51,47,.42),rgba(8,51,47,.68)),url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80&auto=format&fit=crop') center/cover}
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(180deg,rgba(8,51,47,.42),rgba(8,51,47,.68)),url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1600&auto=format&fit=crop') center/cover}
 .hero-scene{position:absolute;inset:0}
 .hero-scene svg{width:100%;height:100%}
 .hero-inner{position:relative;padding:5rem 0 3rem;text-align:center}
@@ -150,6 +150,56 @@ footer b{color:#fff}
   .hero-inner{padding:3.4rem 0 2rem}
   .form-card{padding:1.6rem}
 }
+
+/* v3: chuan ui-ux-pro-max - accessibility & interaction */
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;border-radius:4px}
+button,.chip,a.btn{cursor:pointer}
+.chip{min-height:44px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.v3-badge{position:absolute;top:12px;left:12px;background:#d64545;color:#fff;font-size:.72rem;font-weight:800;padding:.3rem .6rem;border-radius:999px;letter-spacing:.03em;z-index:2}
+.v3-search{max-width:1120px;margin:-34px auto 0;position:relative;z-index:5;background:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(10,20,40,.18);padding:16px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end}
+.v3-search label{font-size:.78rem;font-weight:700;display:block;margin-bottom:6px;color:#334155}
+.v3-search input,.v3-search select{width:100%;min-height:46px;border:1.5px solid #cbd5e1;border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+.v3-search button{min-height:46px;border:0;border-radius:10px;padding:0 26px;font-weight:800;cursor:pointer;background:#b8860b;color:#fff}
+.v3-trust{max-width:1120px;margin:26px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.v3-trust div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px}
+.v3-trust b{display:block;margin-bottom:4px}
+.v3-trust span{font-size:.88rem;color:#475569}
+.v3-loan{max-width:1120px;margin:0 auto;padding:10px 20px 70px}
+.v3-loan-card{background:#0f2440;color:#fff;border-radius:20px;padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+.v3-loan label{font-size:.82rem;font-weight:700;display:block;margin:14px 0 6px}
+.v3-loan input[type=range]{width:100%;accent-color:#e8b84b;min-height:32px}
+.v3-loan-out{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px;align-self:center}
+.v3-loan-out .big{font-size:1.9rem;font-weight:900;color:#e8b84b}
+.v3-note{font-size:.8rem;opacity:.75;margin-top:10px}
+@media(max-width:820px){.v3-search{grid-template-columns:1fr 1fr;margin:-24px 14px 0}.v3-trust{grid-template-columns:1fr 1fr}.v3-loan-card{grid-template-columns:1fr}}
+.v3-avail{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;border:2.5px solid #111;border-radius:999px;padding:.45rem 1rem;font-weight:800;box-shadow:4px 4px 0 #111}
+.v3-avail i{width:11px;height:11px;border-radius:50%;background:#22c55e;display:inline-block;animation:v3pulse 1.8s infinite}
+@keyframes v3pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.v3-clients{max-width:1120px;margin:8px auto 0;padding:0 20px;text-align:center}
+.v3-clients p{font-size:.8rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase;opacity:.65}
+.v3-clients div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}
+.v3-clients span{border:2px solid #111;background:#fff;border-radius:10px;padding:.5rem 1rem;font-weight:800;box-shadow:3px 3px 0 #111}
+.v3-modal{position:fixed;inset:0;background:rgba(10,10,20,.62);z-index:90;display:none;place-items:center;padding:18px}
+.v3-modal.open{display:grid}
+.v3-modal-card{background:#fffdf7;max-width:640px;width:100%;border:3px solid #111;border-radius:18px;box-shadow:8px 8px 0 #111;padding:26px;max-height:88vh;overflow:auto}
+.v3-modal-card img{width:100%;height:240px;object-fit:cover;border:2.5px solid #111;border-radius:12px}
+.v3-modal-card h3{margin:16px 0 8px}
+.v3-modal-card .row{margin-top:12px}
+.v3-modal-card .row b{display:block}
+.v3-close{float:right;border:2.5px solid #111;background:#ffd23f;border-radius:10px;min-width:44px;min-height:44px;font-weight:900;cursor:pointer}
+.work{cursor:pointer}
+.v3-direct{max-width:1120px;margin:-30px auto 0;position:relative;z-index:5;background:#0f766e;color:#fff;border-radius:16px;padding:18px 24px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between;box-shadow:0 18px 40px rgba(6,60,55,.28)}
+.v3-direct b{font-size:1.05rem}
+.v3-direct span{opacity:.92;font-size:.92rem}
+.v3-stickybar{display:none}
+@media(max-width:820px){.v3-direct{margin:-22px 14px 0}.v3-stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid #e2e8f0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -8px 26px rgba(0,0,0,.12)}.v3-stickybar b{font-size:1.05rem}.v3-stickybar small{display:block;color:#64748b}.v3-stickybar a{background:#0f766e;color:#fff;font-weight:800;border-radius:12px;padding:0 22px;min-height:48px;display:grid;place-items:center;text-decoration:none}body{padding-bottom:74px}}
+.v3-lightbox{position:fixed;inset:0;background:rgba(5,20,18,.9);z-index:95;display:none;place-items:center;padding:20px}
+.v3-lightbox.open{display:grid}
+.v3-lightbox img{max-width:min(920px,94vw);max-height:84vh;border-radius:16px}
+.v3-lightbox figcaption{color:#fff;text-align:center;margin-top:12px;font-weight:700}
+.room img,.card img{cursor:zoom-in}
+
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -189,6 +239,19 @@ footer b{color:#fff}
   </div>
 </div>
 
+
+<div class="v3-direct">
+  <div><b>Đặt trực tiếp tại đây — giá mẫu tốt hơn qua app</b><br><span>Ưu đãi demo: miễn phí bữa sáng cho đặt từ 2 đêm · Hủy miễn phí trước 7 ngày (chính sách mẫu)</span></div>
+  <div><b>★ 4,9/5</b> <span>(đánh giá demo) · Phản hồi nhanh qua Zalo</span></div>
+</div>
+<div class="v3-lightbox" id="v3light" role="dialog" aria-modal="true" aria-label="Xem ảnh phòng lớn">
+ <figure style="margin:0"><img id="v3lightimg" alt="Ảnh phòng mẫu phóng lớn (Unsplash)"><figcaption id="v3lightcap"></figcaption></figure>
+</div>
+<div class="v3-stickybar">
+  <div><small>Giá mẫu từ</small><b>650.000đ / đêm</b></div>
+  <a href="#lien-he">Kiểm tra phòng</a>
+</div>
+
 <section id="trai-nghiem">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -197,10 +260,10 @@ footer b{color:#fff}
       <p>Giá dưới đây là giá mẫu để trưng bày bố cục — khi triển khai thật, thay bằng bảng giá của cơ sở.</p>
     </div>
     <div class="exp">
-      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=1600&q=80&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Cà phê & bữa sáng</h3><p>Bữa sáng nhà làm và cà phê rang xay tại chỗ, phục vụ trên hiên ngắm đồi.</p><div class="from">Đã gồm trong giá phòng*</div></div></article>
-      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1600&q=80&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Tour đi bộ bản làng</h3><p>Đi bộ cùng hướng dẫn viên địa phương, thăm ruộng bậc thang và nhà dân.</p><div class="from">Từ 250 nghìn/người*</div></div></article>
-      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1600&q=80&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Lửa trại & BBQ tối</h3><p>Đốt lửa trại, nướng BBQ và ngắm sao trong khuôn viên vườn.</p><div class="from">Từ 350 nghìn/người*</div></div></article>
-      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Đưa đón tận nơi</h3><p>Xe đưa đón từ trung tâm thị trấn, hỗ trợ thuê xe máy khám phá xung quanh.</p><div class="from">Từ 150 nghìn/lượt*</div></div></article>
+      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1493770348161-369560ae357d?q=80&w=1600&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Cà phê & bữa sáng</h3><p>Bữa sáng nhà làm và cà phê rang xay tại chỗ, phục vụ trên hiên ngắm đồi.</p><div class="from">Đã gồm trong giá phòng*</div></div></article>
+      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1600&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Tour đi bộ bản làng</h3><p>Đi bộ cùng hướng dẫn viên địa phương, thăm ruộng bậc thang và nhà dân.</p><div class="from">Từ 250 nghìn/người*</div></div></article>
+      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Lửa trại & BBQ tối</h3><p>Đốt lửa trại, nướng BBQ và ngắm sao trong khuôn viên vườn.</p><div class="from">Từ 350 nghìn/người*</div></div></article>
+      <article class="exp-card reveal"><img class="exp-img" loading="lazy" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1600&auto=format&fit=crop" alt="Ảnh trải nghiệm mẫu (Unsplash)"><div class="exp-body"><h3>Đưa đón tận nơi</h3><p>Xe đưa đón từ trung tâm thị trấn, hỗ trợ thuê xe máy khám phá xung quanh.</p><div class="from">Từ 150 nghìn/lượt*</div></div></article>
     </div>
   </div>
 </section>
@@ -294,12 +357,12 @@ footer b{color:#fff}
 
 <script>
 const rooms=[
- {img:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=80&auto=format&fit=crop',cat:'doi',badge:'Phòng đôi',name:'Phòng Đồi Mây',desc:'Phòng đôi ấm cúng, ban công riêng nhìn ra đồi, giường king và góc đọc sách.',amen:['Giường king','Ban công','Bữa sáng','Wifi'],price:650000,sky:['#a8d8c8','#2e8b7a'],hill:'#0d5c55',roof:'#e07856'},
- {img:'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=80&auto=format&fit=crop',cat:'doi',badge:'Phòng đôi',name:'Phòng Vườn Sương',desc:'Nằm giữa vườn hoa, cửa sổ lớn đón nắng sớm, bồn tắm nhìn ra vườn.',amen:['Giường queen','Bồn tắm','Vườn hoa','Wifi'],price:790000,sky:['#f6d9c8','#e8a37c'],hill:'#7a5a3b',roof:'#0d5c55'},
- {img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=80&auto=format&fit=crop',cat:'gia-dinh',badge:'Gia đình',name:'Nhà Gia Đình Hoa Ban',desc:'Nhà nguyên căn 2 phòng ngủ, bếp riêng và sân chơi cho bé.',amen:['4–6 khách','Bếp riêng','Sân chơi','Đậu xe'],price:1450000,sky:['#cfe4ff','#6bb3d9'],hill:'#1a7268',roof:'#c95f3f'},
- {img:'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1600&q=80&auto=format&fit=crop',cat:'view-dep',badge:'View đẹp',name:'Bungalow Hoàng Hôn',desc:'Bungalow gỗ trên sườn đồi, hiên rộng ngắm hoàng hôn, giường nhìn thẳng ra thung lũng.',amen:['View hoàng hôn','Giường king','Lửa trại','Bữa sáng'],price:980000,sky:['#ffd9a8','#e07856'],hill:'#5f3a4a',roof:'#08332f'},
- {img:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1600&q=80&auto=format&fit=crop',cat:'view-dep',badge:'View đẹp',name:'Phòng Gác Mái Thung Lũng',desc:'Gác mái lãng mạn với cửa sổ trời ngắm sao, phù hợp cặp đôi thích yên tĩnh.',amen:['Cửa sổ trời','Giường đôi','Trà chiều','Wifi'],price:720000,sky:['#3a4a7a','#7a6bb3'],hill:'#21312e',roof:'#e6c877'},
- {img:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1600&q=80&auto=format&fit=crop',cat:'gia-dinh',badge:'Nhóm bạn',name:'Villa Đồi Thông',desc:'Villa 3 phòng ngủ cho nhóm bạn, phòng khách lớn, BBQ ngoài trời.',amen:['6–10 khách','BBQ','Karaoke','Đậu xe'],price:2400000,sky:['#d9ecd2','#5da85f'],hill:'#0d5c55',roof:'#8a5a3b'}
+ {img:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1600&auto=format&fit=crop',cat:'doi',badge:'Phòng đôi',name:'Phòng Đồi Mây',desc:'Phòng đôi ấm cúng, ban công riêng nhìn ra đồi, giường king và góc đọc sách.',amen:['Giường king','Ban công','Bữa sáng','Wifi'],price:650000,sky:['#a8d8c8','#2e8b7a'],hill:'#0d5c55',roof:'#e07856'},
+ {img:'https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1600&auto=format&fit=crop',cat:'doi',badge:'Phòng đôi',name:'Phòng Vườn Sương',desc:'Nằm giữa vườn hoa, cửa sổ lớn đón nắng sớm, bồn tắm nhìn ra vườn.',amen:['Giường queen','Bồn tắm','Vườn hoa','Wifi'],price:790000,sky:['#f6d9c8','#e8a37c'],hill:'#7a5a3b',roof:'#0d5c55'},
+ {img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1600&auto=format&fit=crop',cat:'gia-dinh',badge:'Gia đình',name:'Nhà Gia Đình Hoa Ban',desc:'Nhà nguyên căn 2 phòng ngủ, bếp riêng và sân chơi cho bé.',amen:['4–6 khách','Bếp riêng','Sân chơi','Đậu xe'],price:1450000,sky:['#cfe4ff','#6bb3d9'],hill:'#1a7268',roof:'#c95f3f'},
+ {img:'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?q=80&w=1600&auto=format&fit=crop',cat:'view-dep',badge:'View đẹp',name:'Bungalow Hoàng Hôn',desc:'Bungalow gỗ trên sườn đồi, hiên rộng ngắm hoàng hôn, giường nhìn thẳng ra thung lũng.',amen:['View hoàng hôn','Giường king','Lửa trại','Bữa sáng'],price:980000,sky:['#ffd9a8','#e07856'],hill:'#5f3a4a',roof:'#08332f'},
+ {img:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=1600&auto=format&fit=crop',cat:'view-dep',badge:'View đẹp',name:'Phòng Gác Mái Thung Lũng',desc:'Gác mái lãng mạn với cửa sổ trời ngắm sao, phù hợp cặp đôi thích yên tĩnh.',amen:['Cửa sổ trời','Giường đôi','Trà chiều','Wifi'],price:720000,sky:['#3a4a7a','#7a6bb3'],hill:'#21312e',roof:'#e6c877'},
+ {img:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1600&auto=format&fit=crop',cat:'gia-dinh',badge:'Nhóm bạn',name:'Villa Đồi Thông',desc:'Villa 3 phòng ngủ cho nhóm bạn, phòng khách lớn, BBQ ngoài trời.',amen:['6–10 khách','BBQ','Karaoke','Đậu xe'],price:2400000,sky:['#d9ecd2','#5da85f'],hill:'#0d5c55',roof:'#8a5a3b'}
 ];
 function art(r){return `<img loading="lazy" src="${r.img}" alt="${r.name} (ảnh mẫu Unsplash)" style="width:100%;height:100%;object-fit:cover">`}
 const fmt=n=>n.toLocaleString('vi-VN')+'đ';
@@ -371,6 +434,37 @@ document.getElementById('leadForm').addEventListener('submit',e=>{
 function demoLink(n){alert('Nút '+n+' demo — khi triển khai thật sẽ gắn link '+n+' của homestay.');return false}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+
+(function(){
+ var light=document.getElementById('v3light');
+ document.querySelectorAll('#roomGrid .room img').forEach(function(img){
+   img.addEventListener('click',function(){
+     document.getElementById('v3lightimg').src=img.src;
+     var card=img.closest('.room'), t=card?card.querySelector('h3'):null;
+     document.getElementById('v3lightcap').textContent=(t?t.textContent+' — ':'')+'Ảnh mẫu Unsplash, bấm để đóng';
+     light.classList.add('open');
+   });
+ });
+ light.addEventListener('click',function(){light.classList.remove('open');});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')light.classList.remove('open');});
+ var form=document.getElementById('bookingForm');
+ if(form){form.addEventListener('submit',function(){
+   setTimeout(function(){
+     var res=document.getElementById('bookingResult');
+     if(res&&res.textContent.indexOf('còn phòng')>-1&&res.textContent.indexOf('phí dọn dẹp')<0){
+       var m=res.textContent.match(/(\d+) đêm/); var nights=m?+m[1]:1;
+       var base=650000*nights, clean=100000;
+       var div=document.createElement('div');
+       div.style.cssText='margin-top:10px;background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;text-align:left;font-size:.92rem';
+       div.innerHTML='Chi tiết giá mẫu: 650.000đ × '+nights+' đêm = '+base.toLocaleString('vi-VN')+'đ<br>Phí dọn dẹp mẫu: '+clean.toLocaleString('vi-VN')+'đ<br><b>Tổng tạm tính: '+(base+clean).toLocaleString('vi-VN')+'đ</b> — không phí ẩn, hủy miễn phí trước 7 ngày (chính sách demo).';
+       res.appendChild(div);
+     }
+   },60);
+ });}
+})();
+
 </script>
 </body>
 </html>
