@@ -79,9 +79,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
 
 .cat-card>img.cat-photo,.room-card>img.room-photo,.material>img.material-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.material>img.material-photo{height:165px}
+
+/* UI/UX Pro Max v2.15.0 applied: accessibility, touch, forms, focus */
+html{scroll-padding-top:112px}
+.skip-link{position:fixed;left:16px;top:-80px;z-index:200;background:#111;color:#fff;padding:12px 18px;border-radius:999px;font-weight:900;transition:top .2s ease}.skip-link:focus{top:16px}
+button{cursor:pointer}button:active{transform:scale(.98)}
+.field{min-height:48px;font-size:16px}
+.product-price,.summary-row,.price,.cart-count{font-variant-numeric:tabular-nums}
+.checkout-form label,.promo-row label{display:block;font-weight:850;margin:10px 0 6px;text-align:left}
+.promo-row{align-items:end}.promo-row>div{flex:1}
+@media(max-width:640px){.floating{max-width:calc(100vw - 24px)}.float-btn{min-height:48px}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#san-pham">Bỏ qua tới sản phẩm</a>
 <div class="demo-note"><div class="wrap"><span><b>MẪU DEMO</b> · Thương hiệu hư cấu, không bán hàng thật</span><span>Miễn phí vận chuyển demo cho đơn từ 499.000đ</span></div></div>
 <header>
   <div class="wrap nav">
@@ -92,7 +103,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
     <div class="nav-actions">
       <button class="icon-btn" data-scroll="#san-pham">Tìm kiếm</button>
       <button class="cart-btn" id="openCart">Giỏ hàng <span class="cart-count" id="cartCount">0</span></button>
-      <button class="hamburger" id="hamburger" aria-label="Mở menu">☰</button>
+      <button class="hamburger" id="hamburger" aria-label="Mở menu" aria-controls="menu" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
@@ -249,8 +260,8 @@ const categories=[['all','Tất cả'],['ao','Áo & khoác'],['vay','Váy & đ�
 let activeCat='all',cart=[],wishlist=new Set(),promoApplied=false,detailId=null,detailOption='M',detailQty=1;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const money=n=>n.toLocaleString('vi-VN')+'đ';
-function art(p){return `<img src="${p.img}" alt="${p.alt}" loading="lazy" decoding="async">`}
-function renderChips(){$('#categoryChips').innerHTML=categories.map(([v,l])=>`<button class="chip ${activeCat===v?'active':''}" data-cat="${v}">${l}</button>`).join('');$$('#categoryChips .chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderChips();renderProducts()})}
+function art(p){const small=p.img.replace('width=1000','width=600');return `<img src="${p.img}" srcset="${small} 600w, ${p.img} 1000w" sizes="(max-width:720px) 50vw, 33vw" alt="${p.alt}" loading="lazy" decoding="async">`}
+function renderChips(){$('#categoryChips').innerHTML=categories.map(([v,l])=>`<button class="chip ${activeCat===v?'active':''}" data-cat="${v}" aria-pressed="${activeCat===v}">${l}</button>`).join('');$$('#categoryChips .chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderChips();renderProducts()})}
 function filtered(){
  let list=products.filter(p=>(activeCat==='all'||p.cat===activeCat)&&p.name.toLowerCase().includes($('#searchInput').value.trim().toLowerCase()));
  const pf=$('#priceFilter').value;if(pf==='under500')list=list.filter(p=>p.price<500000);if(pf==='500to800')list=list.filter(p=>p.price>=500000&&p.price<=800000);if(pf==='over800')list=list.filter(p=>p.price>800000);
@@ -259,15 +270,15 @@ function filtered(){
 }
 function renderProducts(){
  const list=filtered();$('#resultText').textContent=`Hiển thị ${list.length} sản phẩm demo`;
- $('#productGrid').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-media">${art(p)}<span class="badge">${p.badge}</span><button class="wish ${wishlist.has(p.id)?'active':''}" data-wish="${p.id}" aria-label="Yêu thích ${p.name}">♥</button></div><div class="product-body"><div class="product-cat">${p.catLabel}</div><h3>${p.name}</h3><div class="rating">★ ${p.rating} <span style="color:var(--muted)">(${p.reviews} đánh giá demo)</span></div><div class="product-price"><b>${money(p.price)}</b><s>${money(p.old)}</s></div><div class="product-actions"><button class="small-btn" data-detail="${p.id}">Chi tiết</button><button class="small-btn add" data-add="${p.id}">Thêm giỏ</button></div></div></article>`).join(''):'<div class="empty"><h3>Chưa tìm thấy sản phẩm</h3><p>Hãy thử từ khóa khác hoặc xóa bộ lọc.</p></div>';
+ $('#productGrid').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-media">${art(p)}<span class="badge">${p.badge}</span><button class="wish ${wishlist.has(p.id)?'active':''}" data-wish="${p.id}" aria-pressed="${wishlist.has(p.id)}" aria-label="Yêu thích ${p.name}">♥</button></div><div class="product-body"><div class="product-cat">${p.catLabel}</div><h3>${p.name}</h3><div class="rating">★ ${p.rating} <span style="color:var(--muted)">(${p.reviews} đánh giá demo)</span></div><div class="product-price"><b>${money(p.price)}</b><s>${money(p.old)}</s></div><div class="product-actions"><button class="small-btn" data-detail="${p.id}">Chi tiết</button><button class="small-btn add" data-add="${p.id}">Thêm giỏ</button></div></div></article>`).join(''):'<div class="empty"><h3>Chưa tìm thấy sản phẩm</h3><p>Hãy thử từ khóa khác hoặc xóa bộ lọc.</p></div>';
  $$('[data-detail]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.detail));$$('[data-add]').forEach(b=>b.onclick=()=>addToCart(+b.dataset.add,'M',1));$$('[data-wish]').forEach(b=>b.onclick=()=>{const id=+b.dataset.wish;wishlist.has(id)?wishlist.delete(id):wishlist.add(id);renderProducts();toast(wishlist.has(id)?'Đã thêm vào yêu thích demo':'Đã bỏ khỏi yêu thích')});
 }
-function openDetail(id){detailId=id;detailOption='M';detailQty=1;const p=products.find(x=>x.id===id);$('#detailContent').innerHTML=`<div class="detail-grid"><div class="detail-media">${art(p)}</div><div class="detail-body"><button class="close detail-close" data-close-detail aria-label="Đóng chi tiết">×</button><div class="product-cat">${p.catLabel} · Mẫu demo</div><h2>${p.name}</h2><div class="rating">★ ${p.rating} (${p.reviews} đánh giá demo)</div><div class="product-price"><b style="font-size:28px">${money(p.price)}</b><s>${money(p.old)}</s></div><p>${p.desc}</p><b>Chọn size</b><div class="option-row">${['S','M','L','XL'].map(s=>`<button class="option ${s==='M'?'active':''}" data-option="${s}">${s}</button>`).join('')}</div><b>Số lượng</b><div class="option-row"><span class="qty"><button id="detailMinus">−</button><b id="detailQty">1</b><button id="detailPlus">+</button></span></div><button class="btn primary" id="detailAdd" style="width:100%">Thêm vào giỏ · <span id="detailTotal">${money(p.price)}</span></button><p style="color:var(--muted)">Đổi size demo trong 15 ngày · Kiểm tra hàng khi nhận · Giao 2–5 ngày làm việc.</p></div></div>`;
- $('#detailModal').classList.add('open');$('#overlay').classList.add('open');$('#detailModal').setAttribute('aria-hidden','false');
- $$('[data-option]').forEach(b=>b.onclick=()=>{detailOption=b.dataset.option;$$('[data-option]').forEach(x=>x.classList.toggle('active',x===b))});
+let lastFocus=null;function openDetail(id){lastFocus=document.activeElement;detailId=id;detailOption='M';detailQty=1;const p=products.find(x=>x.id===id);$('#detailContent').innerHTML=`<div class="detail-grid"><div class="detail-media">${art(p)}</div><div class="detail-body"><button class="close detail-close" data-close-detail aria-label="Đóng chi tiết">×</button><div class="product-cat">${p.catLabel} · Mẫu demo</div><h2>${p.name}</h2><div class="rating">★ ${p.rating} (${p.reviews} đánh giá demo)</div><div class="product-price"><b style="font-size:28px">${money(p.price)}</b><s>${money(p.old)}</s></div><p>${p.desc}</p><b>Chọn size</b><div class="option-row">${['S','M','L','XL'].map(s=>`<button class="option ${s==='M'?'active':''}" data-option="${s}">${s}</button>`).join('')}</div><b>Số lượng</b><div class="option-row"><span class="qty"><button id="detailMinus">−</button><b id="detailQty">1</b><button id="detailPlus">+</button></span></div><button class="btn primary" id="detailAdd" style="width:100%">Thêm vào giỏ · <span id="detailTotal">${money(p.price)}</span></button><p style="color:var(--muted)">Đổi size demo trong 15 ngày · Kiểm tra hàng khi nhận · Giao 2–5 ngày làm việc.</p></div></div>`;
+ $('#detailModal').classList.add('open');$('#overlay').classList.add('open');$('#detailModal').setAttribute('aria-hidden','false');$$('[data-option]').forEach(x=>x.setAttribute('aria-pressed',x.classList.contains('active')?'true':'false'));setTimeout(()=>$('.detail-close')?.focus(),40);
+ $$('[data-option]').forEach(b=>b.onclick=()=>{detailOption=b.dataset.option;$$('[data-option]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')})});
  const sync=()=>{$('#detailQty').textContent=detailQty;$('#detailTotal').textContent=money(p.price*detailQty)};
  $('#detailMinus').onclick=()=>{detailQty=Math.max(1,detailQty-1);sync()};$('#detailPlus').onclick=()=>{detailQty=Math.min(9,detailQty+1);sync()};
- $('#detailAdd').onclick=()=>{addToCart(id,detailOption,detailQty);closeAll();openCart()};
+ $('#detailAdd').onclick=()=>{addToCart(id,detailOption,detailQty);closeAll(false);openCart()};
  $('[data-close-detail]').onclick=closeAll;
 }
 function addToCart(id,option,qty){const found=cart.find(x=>x.id===id&&x.option===option);found?found.qty+=qty:cart.push({id,option,qty});renderCart();toast('Đã thêm sản phẩm vào giỏ demo')}
@@ -276,17 +287,17 @@ function renderCart(){
  const t=cartTotals();$('#cartCount').textContent=t.count;
  if(!cart.length){$('#cartBody').innerHTML='<div class="empty"><h3>Giỏ hàng đang trống</h3><p>Chọn một sản phẩm demo để bắt đầu.</p><button class="btn primary" data-close>Mua sắm ngay</button></div>';$('#cartFoot').innerHTML='';bindClose();return}
  $('#cartBody').innerHTML=cart.map((x,i)=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-item"><div class="cart-thumb">${art(p)}</div><div><h4>${p.name}</h4><small>Size ${x.option} · ${money(p.price)}</small><br><span class="qty"><button data-dec="${i}">−</button><b>${x.qty}</b><button data-inc="${i}">+</button></span><br><button class="remove" data-remove="${i}">Xóa</button></div><b>${money(p.price*x.qty)}</b></div>`}).join('');
- $('#cartFoot').innerHTML=`<div class="promo-row"><input class="field" id="promoInput" placeholder="Nhập mã MAY15" value="${promoApplied?'MAY15':''}"><button class="small-btn" id="applyPromo">Áp dụng</button></div><div class="summary-row"><span>Tạm tính</span><b>${money(t.subtotal)}</b></div><div class="summary-row"><span>Giảm giá</span><b>−${money(t.discount)}</b></div><div class="summary-row"><span>Vận chuyển demo</span><b>${t.shipping?money(t.shipping):'Miễn phí'}</b></div><div class="summary-row total"><span>Tổng cộng</span><span>${money(t.total)}</span></div><form class="checkout-form" id="checkoutForm"><input class="field" required placeholder="Họ và tên"><input class="field" required pattern="[0-9+ ]{9,15}" placeholder="Số điện thoại"><input class="field" required placeholder="Địa chỉ nhận hàng"><button class="btn orange" type="submit">Đặt hàng demo</button></form>`;
+ $('#cartFoot').innerHTML=`<div class="promo-row"><div><label for="promoInput">Mã khuyến mãi</label><input class="field" id="promoInput" autocomplete="off" placeholder="Nhập mã MAY15" value="${promoApplied?'MAY15':''}"></div><button class="small-btn" id="applyPromo">Áp dụng</button></div><div class="summary-row"><span>Tạm tính</span><b>${money(t.subtotal)}</b></div><div class="summary-row"><span>Giảm giá</span><b>−${money(t.discount)}</b></div><div class="summary-row"><span>Vận chuyển demo</span><b>${t.shipping?money(t.shipping):'Miễn phí'}</b></div><div class="summary-row total"><span>Tổng cộng</span><span>${money(t.total)}</span></div><form class="checkout-form" id="checkoutForm"><label for="checkoutName">Họ và tên</label><input class="field" id="checkoutName" name="name" autocomplete="name" required placeholder="Ví dụ: Nguyễn Văn A"><label for="checkoutPhone">Số điện thoại</label><input class="field" id="checkoutPhone" name="tel" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+ ]{9,15}" placeholder="Ví dụ: 0900 000 000"><label for="checkoutAddress">Địa chỉ nhận hàng</label><input class="field" id="checkoutAddress" name="street-address" autocomplete="street-address" required placeholder="Số nhà, đường, phường/xã, tỉnh/thành"><button class="btn orange" type="submit">Đặt hàng demo</button></form>`;
  $$('[data-inc]').forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].qty++;renderCart()});$$('[data-dec]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dec;cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1);renderCart()});$$('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);renderCart()});
  $('#applyPromo').onclick=()=>{promoApplied=$('#promoInput').value.trim().toUpperCase()==='MAY15';renderCart();toast(promoApplied?'Đã áp dụng mã MAY15':'Mã chưa đúng, hãy thử MAY15')};
  $('#checkoutForm').onsubmit=e=>{e.preventDefault();const code='MAY'+Math.floor(100000+Math.random()*900000);cart=[];promoApplied=false;$('#cartCount').textContent=0;$('#cartBody').innerHTML=`<div class="success"><div class="tick">✓</div><h3>Đặt hàng demo thành công</h3><p>Mã đơn minh họa: <b>${code}</b></p><p>Form không gửi dữ liệu thật. Khi triển khai, bước này có thể nối với hệ thống quản lý đơn hàng.</p><button class="btn primary" data-close>Tiếp tục xem mẫu</button></div>`;$('#cartFoot').innerHTML='';bindClose()};
 }
-function openCart(){renderCart();$('#cartDrawer').classList.add('open');$('#overlay').classList.add('open');$('#cartDrawer').setAttribute('aria-hidden','false')}
-function closeAll(){$('#cartDrawer').classList.remove('open');$('#detailModal').classList.remove('open');$('#overlay').classList.remove('open');$('#cartDrawer').setAttribute('aria-hidden','true');$('#detailModal').setAttribute('aria-hidden','true')}
-function bindClose(){$$('[data-close]').forEach(b=>b.onclick=closeAll)}
+function openCart(){lastFocus=document.activeElement;renderCart();$('#cartDrawer').classList.add('open');$('#overlay').classList.add('open');$('#cartDrawer').setAttribute('aria-hidden','false');setTimeout(()=>$('#cartDrawer [data-close]')?.focus(),40)}
+function closeAll(restore=true){$('#cartDrawer').classList.remove('open');$('#detailModal').classList.remove('open');$('#overlay').classList.remove('open');$('#cartDrawer').setAttribute('aria-hidden','true');$('#detailModal').setAttribute('aria-hidden','true');if(restore&&lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+function bindClose(){$$('[data-close]').forEach(b=>b.onclick=()=>closeAll())}
 let toastTimer;function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
-$('#openCart').onclick=openCart;$('#overlay').onclick=closeAll;bindClose();document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-$('#hamburger').onclick=()=>$('#menu').classList.toggle('open');$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+$('#openCart').onclick=openCart;$('#overlay').onclick=()=>closeAll();bindClose();document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#hamburger').onclick=()=>{const open=$('#menu').classList.toggle('open');$('#hamburger').setAttribute('aria-expanded',open?'true':'false');$('#hamburger').setAttribute('aria-label',open?'Đóng menu':'Mở menu')};$$('#menu a').forEach(a=>a.onclick=()=>{$('#menu').classList.remove('open');$('#hamburger').setAttribute('aria-expanded','false')});
 $$('[data-scroll]').forEach(b=>b.onclick=()=>{document.querySelector(b.dataset.scroll).scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#searchInput').focus(),500)});
 $$('[data-category-jump]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.categoryJump;renderChips();renderProducts();$('#san-pham').scrollIntoView({behavior:'smooth'})});
 $('#searchInput').addEventListener('input',renderProducts);$('#priceFilter').addEventListener('change',renderProducts);$('#sortSelect').addEventListener('change',renderProducts);
@@ -295,6 +306,8 @@ $('#copyCoupon').onclick=async()=>{try{await navigator.clipboard.writeText('MAY1
 $$('[data-contact]').forEach(b=>b.onclick=()=>toast(`Nút ${b.dataset.contact} demo — thay bằng liên hệ thật khi triển khai`));
 $('#newsletterForm').onsubmit=e=>{e.preventDefault();$('#newsletterMsg').textContent='✓ Đăng ký demo thành công. Cảm ơn bạn!';e.target.reset()};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));
+
+document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const box=$('#detailModal').classList.contains('open')?$('#detailModal'):($('#cartDrawer').classList.contains('open')?$('#cartDrawer'):null);if(!box)return;const items=[...box.querySelectorAll('button,input,select,a[href],[tabindex]:not([tabindex="-1"])')].filter(el=>!el.disabled&&el.offsetParent!==null);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
 renderChips();renderProducts();renderCart();
 </script>
 </body>
