@@ -6,6 +6,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%23b2823f%22/></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUMIÈRE Hair &amp; Spa — Mẫu demo website salon tóc / spa</title>
+<meta property="og:title" content="LUMIÈRE Hair & Spa — Mẫu demo">
+<meta property="og:description" content="Mẫu demo website salon tóc/spa: đặt lịch chọn stylist, bảng giá minh bạch.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17120d">
 <meta name="description" content="Mẫu demo website salon tóc và spa làm đẹp. Thương hiệu hư cấu, chỉ dùng để trưng bày giao diện.">
 <style>
 :root{
@@ -221,6 +225,26 @@ footer .logo{color:var(--cream)}
 .slider-ctrl{display:flex;gap:.6rem;justify-content:center;margin-top:1rem}
 .slider-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#ddd);background:#fff;font-size:1.1rem;cursor:pointer}
 :root{--serif:'Playfair Display',Georgia,serif;--sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;}
+
+/* v3 competitor lessons */
+.mobile-cta{display:none}
+.offer-strip{border-radius:20px;padding:1.6rem 1.8rem;display:flex;justify-content:space-between;gap:1.4rem;align-items:center;flex-wrap:wrap;margin-bottom:2.6rem}
+.offer-strip h3{font-size:1.35rem;margin-bottom:.3rem}
+.offer-strip p{opacity:.85;max-width:42rem}
+.steps-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.6rem}
+.steps-strip>div{border-radius:18px;padding:1.4rem}
+.steps-strip b{display:block;font-size:1.05rem;margin-bottom:.35rem}
+@media(max-width:700px){
+ .steps-strip{grid-template-columns:1fr}
+ .floats{display:none}
+ body{padding-bottom:72px}
+ .mobile-cta{display:grid;grid-template-columns:1fr 1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:80;
+   background:rgba(20,20,20,.94);backdrop-filter:blur(10px);padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));gap:.55rem}
+ .mobile-cta a,.mobile-cta button{min-height:48px;border-radius:12px;display:grid;place-items:center;font-weight:800;border:0;cursor:pointer;font-size:.92rem}
+ .mobile-cta .mc-call{background:#2fbf71;color:#fff}
+ .mobile-cta .mc-zalo{background:#0068ff;color:#fff}
+ .mobile-cta .mc-book{background:#fff;color:#141414}
+}
 </style>
 </head>
 <body>
@@ -321,6 +345,10 @@ footer .logo{color:var(--cream)}
         <h2>Giữ chỗ <em>trong 30 giây</em></h2>
         <p>Form demo hoạt động hoàn toàn trên trình duyệt, không gửi dữ liệu đi đâu.</p>
       </div>
+      <div class="offer-strip reveal" style="background:linear-gradient(135deg,#2a2016,#17120d);color:#f7f1e7">
+        <div><h3>Ưu đãi lần đầu ghé salon (minh họa)</h3>
+        <p>Giảm 20% dịch vụ đầu tiên khi đặt lịch online. Điều kiện rõ ràng: áp dụng một lần cho khách mới, không cộng dồn khuyến mãi khác, giá sau giảm được xác nhận trước khi làm. Không neo giá gốc ảo.</p></div>
+        <a class="btn" href="#dat-lich" style="background:var(--gold);border-color:var(--gold);color:#fff">Giữ ưu đãi</a></div>
       <div class="book-grid">
         <aside class="book-info reveal">
           <h3>Lịch hẹn của bạn</h3>
@@ -328,6 +356,7 @@ footer .logo{color:var(--cream)}
             <li><span>Dịch vụ</span><b id="sumSvc">Chưa chọn</b></li>
             <li><span>Ngày</span><b id="sumDate">Chưa chọn</b></li>
             <li><span>Giờ</span><b id="sumTime">Chưa chọn</b></li>
+            <li><span>Stylist</span><b id="sumStylist">Salon sắp xếp</b></li>
             <li><span>Giá minh họa</span><b id="sumPrice">—</b></li>
           </ul>
           <p style="margin-top:1.2rem;color:#cfc2ab;font-size:.92rem">Đến trước giờ hẹn 5 phút để được tư vấn và chọn màu/ kiểu ưng ý nhất.</p>
@@ -337,6 +366,8 @@ footer .logo{color:var(--cream)}
             <label for="svcSelect">Dịch vụ</label>
             <select id="svcSelect"></select>
           </div>
+          <div class="field"><label for="stylistSelect">Stylist yêu thích (không bắt buộc)</label>
+            <select id="stylistSelect"><option value="">Salon sắp xếp giúp tôi</option><option>Minh Anh — Stylist trưởng</option><option>Thu Hằng — Chuyên viên màu nhuộm</option><option>Khánh Linh — Kỹ thuật viên spa</option><option>Phương Vy — Nghệ nhân làm móng</option></select></div>
           <div class="field">
             <label>Chọn ngày</label>
             <div class="chips" id="dateChips"></div>
@@ -350,7 +381,7 @@ footer .logo{color:var(--cream)}
             <div class="field"><label for="phone">Số điện thoại</label><input id="phone" placeholder="09xx xxx xxx" inputmode="tel" autocomplete="tel"></div>
           </div>
           <div class="field"><label for="note">Ghi chú (không bắt buộc)</label><textarea id="note" rows="2" placeholder="Mong muốn về kiểu tóc, màu nhuộm..."></textarea></div>
-          <p class="err" id="formErr"></p>
+          <p class="err" id="formErr" role="alert" tabindex="-1"></p>
           <button class="btn" type="submit" style="width:100%;justify-content:center">Xác nhận đặt lịch demo</button>
         </form>
       </div>
@@ -424,6 +455,11 @@ footer .logo{color:var(--cream)}
   </div>
 </footer>
 
+<nav class="mobile-cta" aria-label="Liên hệ nhanh">
+  <button class="mc-call" data-toast="Nút gọi demo — khi bán thật sẽ gắn số hotline.">Gọi ngay</button>
+  <button class="mc-zalo" data-toast="Nút Zalo demo — khi bán thật sẽ gắn link Zalo OA.">Zalo</button>
+  <a class="mc-book" href="#dat-lich">Đặt lịch hẹn</a>
+</nav>
 <div class="floats">
   <button class="f-call" data-toast="Nút gọi demo — khi bán thật sẽ gắn số hotline của khách.">GỌI</button>
   <button class="f-zalo" data-toast="Nút Zalo demo — khi bán thật sẽ gắn link Zalo OA của khách.">Zalo</button>
@@ -528,6 +564,7 @@ function syncSummary(){
   $('#sumDate').textContent=chosenDate===null?'Chưa chọn':days[chosenDate].toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'});
   $('#sumTime').textContent=chosenTime||'Chưa chọn';
 }
+$('#stylistSelect').onchange=e=>{$('#sumStylist').textContent=e.target.value||'Salon sắp xếp'};
 $('#bookForm').onsubmit=e=>{e.preventDefault();
   const name=$('#name').value.trim(),phone=$('#phone').value.replace(/\D/g,'');
   const err=$('#formErr');let msg='';
@@ -537,7 +574,7 @@ $('#bookForm').onsubmit=e=>{e.preventDefault();
   else if(name.length<2)msg='Vui lòng nhập họ tên.';
   else if(phone.length<9||phone.length>11)msg='Số điện thoại chưa đúng định dạng.';
   err.textContent=msg;err.style.display=msg?'block':'none';
-  if(msg)return;
+  if(msg){err.focus();return;}
   $('#modalText').innerHTML=`Cảm ơn <b>${name}</b>! Lịch demo: <b>${SVC[chosenSvc].n}</b> lúc <b>${chosenTime}</b>, ${days[chosenDate].toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'})}.<br>Đây là bản demo nên chưa có lịch thật được tạo.`;
   $('#modal').classList.add('on');
 };
