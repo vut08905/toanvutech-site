@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%23b2823f%22/></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUMIÈRE Hair &amp; Spa — Mẫu demo website salon tóc / spa</title>
@@ -210,6 +211,16 @@ footer .logo{color:var(--cream)}
 .credits{font-size:.78rem;opacity:.75;margin-top:1rem;line-height:1.7;word-break:break-all}
 @media(max-width:700px){.gallery{grid-template-columns:1fr}}
 .svc-art img{width:100%;height:100%;object-fit:cover}.avatar{overflow:hidden;padding:0}.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* UI/UX Pro Max audit fixes */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.chip,.date-chip,.tab,.day-tab{min-height:44px}
+.dots-nav button{width:44px;height:44px;background:transparent;position:relative}
+.dots-nav button::after{content:"";position:absolute;inset:17px;border-radius:50%;background:#cdbb96}
+.dots-nav button.on::after{background:var(--gold,#b2823f)}
+.slider-ctrl{display:flex;gap:.6rem;justify-content:center;margin-top:1rem}
+.slider-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#ddd);background:#fff;font-size:1.1rem;cursor:pointer}
+:root{--serif:'Playfair Display',Georgia,serif;--sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;}
 </style>
 </head>
 <body>
@@ -298,7 +309,7 @@ footer .logo{color:var(--cream)}
       </div>
       <div class="slider reveal">
         <div id="slides"></div>
-        <div class="dots-nav" id="dotsNav"></div>
+        <div class="dots-nav" id="dotsNav"></div><div class="slider-ctrl"><button id="revPrev" aria-label="Đánh giá trước">‹</button><button id="revPause" aria-label="Tạm dừng tự chuyển đánh giá">❚❚</button><button id="revNext" aria-label="Đánh giá tiếp theo">›</button></div>
       </div>
     </div>
   </section>
@@ -482,6 +493,14 @@ let cur=0,timer;
 function goSlide(i){cur=i;$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===i));$$('#dotsNav button').forEach((d,j)=>d.classList.toggle('on',j===i))}
 function autoSlide(){clearInterval(timer);timer=setInterval(()=>goSlide((cur+1)%REV.length),4500)}
 $$('#dotsNav button').forEach(d=>d.onclick=()=>{goSlide(+d.dataset.slide);autoSlide()});autoSlide();
+let paused=false;
+$('#revPrev').onclick=()=>{goSlide((cur-1+REV.length)%REV.length);autoSlide()};
+$('#revNext').onclick=()=>{goSlide((cur+1)%REV.length);autoSlide()};
+$('#revPause').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'▶':'❚❚';paused?clearInterval(timer):autoSlide()};
+const sliderEl=document.querySelector('.slider');
+sliderEl.addEventListener('mouseenter',()=>clearInterval(timer));
+sliderEl.addEventListener('mouseleave',()=>{if(!paused)autoSlide()});
+sliderEl.addEventListener('focusin',()=>clearInterval(timer));
 /* booking */
 const sel=$('#svcSelect');
 sel.innerHTML='<option value="">— Chọn dịch vụ —</option>'+SVC.map((s,i)=>`<option value="${i}">${s.n} · ${money(s.p)}</option>`).join('');
